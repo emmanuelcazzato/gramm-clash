@@ -34,6 +34,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .nm{font:20px Bungee,Impact,sans-serif;text-shadow:0 3px 0 var(--dk),2px 0 0 var(--dk),-2px 0 0 var(--dk),0 -2px 0 var(--dk);display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden}
 .r .nm{flex-direction:row-reverse}
 .nm em{font-style:normal;color:var(--au)}
+.lv{color:#ff4f79;letter-spacing:2px;text-shadow:none}.lv s{opacity:.3;text-decoration:none}
 .hp{position:relative;height:26px;margin-top:6px;background:var(--dk);border:3px solid var(--dk);border-radius:6px;overflow:hidden;box-shadow:0 4px 0 rgba(27,11,34,.35)}
 .hp b,.hp i{position:absolute;top:0;bottom:0;left:0;width:100%}
 .hp b{background:#fff;transition:width .9s .25s}
@@ -185,9 +186,9 @@ th{color:var(--au)}
 <body>
 <div class="stage" id="stage">
   <header class="hud">
-    <div class="l"><div class="nm"><span id="n0">Joueur 1</span><em id="c0"></em></div><div class="hp"><b id="hb0"></b><i id="hi0"></i></div></div>
+    <div class="l"><div class="nm"><span id="n0">Joueur 1</span><span class="lv" id="lv0"></span><em id="c0"></em></div><div class="hp"><b id="hb0"></b><i id="hi0"></i></div></div>
     <div class="clock" id="clock">–</div>
-    <div class="r"><div class="nm"><span id="n1">Joueur 2</span><em id="c1"></em></div><div class="hp"><b id="hb1"></b><i id="hi1"></i></div></div>
+    <div class="r"><div class="nm"><span id="n1">Joueur 2</span><span class="lv" id="lv1"></span><em id="c1"></em></div><div class="hp"><b id="hb1"></b><i id="hi1"></i></div></div>
   </header>
   <section class="mid">
     <div class="sun"></div>
@@ -219,9 +220,11 @@ th{color:var(--au)}
         <div class="row"><span>Partie</span><div class="seg"><button id="hostBtn">Créer une partie</button><input id="code" maxlength="4" placeholder="Code" aria-label="Code de la partie" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="joinBtn">Rejoindre</button><button id="quitBtn" hidden>Se déconnecter</button></div></div>
         <p class="nst" id="nst" aria-live="polite"></p>
       </div>
-      <div class="row" id="rowTh"><span>Thème</span><div class="seg" data-k="th"><button data-v="all">Tout mélangé</button><button data-v="h">Homophones</button><button data-v="p">Participe passé</button><button data-v="c">Complément du nom</button><button data-v="f">Figures de style</button></div></div>
+      <div class="row" id="rowTh"><span>Thème</span><div class="seg" data-k="th"><button data-v="all">Tout mélangé</button><button data-v="h">Homophones</button><button data-v="p">Participe passé</button><button data-v="c">Complément du nom</button><button data-v="f">Figures de style</button><button data-v="a">Accords piégeux</button><button data-v="j">Conjugaison</button><button data-v="k">Classes et fonctions</button></div></div>
       <div class="row" id="rowT"><span>Temps</span><div class="seg" data-k="t"><button data-v="30">Tranquille · 30 s</button><button data-v="20">Normal · 20 s</button><button data-v="12">Rapide · 12 s</button></div></div>
       <div class="row" id="rowD"><span>Durée</span><div class="seg" data-k="dur"><button data-v="5">Court · 5 coups</button><button data-v="10">Long · 10 coups</button></div></div>
+      <div class="row" id="rowL"><span>Niveau</span><div class="seg" data-k="lvl"><button data-v="n">Normal</button><button data-v="h">Difficile</button><button data-v="b">Boss · 10 questions</button></div></div>
+      <p class="help" id="lvHelp"></p>
       <div class="row" id="namesRow"><span>Noms</span><div class="names"><input id="in0" maxlength="14" aria-label="Nom du joueur 1"><input id="in1" maxlength="14" aria-label="Nom du joueur 2"></div></div>
       <p class="help" id="help"></p>
       <button class="big" id="start">Combattre ! (Entrée)</button>
@@ -249,6 +252,16 @@ th{color:var(--au)}
       <p><b>Métaphore</b> : la même image, sans outil.</p>
       <p><b>Personnification</b> : une chose ou un animal agit comme un humain.</p>
       <p><b>Hyperbole</b> : exagération. <b>Oxymore</b> : deux mots contraires côte à côte.</p>
+      <p><b>Antithèse</b> : deux idées opposées dans la phrase (le matin il rit, le soir il pleure). <b>Litote</b> : dire moins pour dire plus (ce n'est pas mauvais). <b>Euphémisme</b> : adoucir (il nous a quittés). <b>Anaphore</b> : même mot répété en début de phrase. <b>Chiasme</b> : mots en miroir A B B A (manger pour vivre, vivre pour manger).</p>
+      <h3>Accords piégeux</h3>
+      <p><b>Sujet inversé ou éloigné</b> : cherche qui fait l'action (dans la cour jouent les élèves). <b>La plupart</b> → verbe au pluriel.</p>
+      <p><b>Couleurs</b> : composées (bleu clair) ou venant d'un nom (orange, marron) → invariables. <b>Demi, nu</b> : invariables devant le nom avec trait d'union (une demi-heure, nu-pieds) ; après le nom, demi s'accorde en genre (deux heures et demie), nu en genre et en nombre (pieds nus).</p>
+      <h3>Conjugaison</h3>
+      <p><b>Bien que, il faut que, avant que, vouloir que</b> → subjonctif. <b>Après que</b> → indicatif.</p>
+      <p><b>Futur ou conditionnel ?</b> Remplace par « nous » : nous irons (futur, j'irai) / nous irions (conditionnel, j'irais). <b>Si + imparfait</b> → conditionnel. Jamais de conditionnel après si.</p>
+      <h3>Classes et fonctions</h3>
+      <p><b>Attribut du sujet</b> : après un verbe d'état (être, sembler, devenir, rester, paraître), il désigne le sujet. Sinon, c'est un <b>COD</b>.</p>
+      <p><b>Complément d'agent</b> : dans une phrase passive, celui qui fait l'action (par le chat). <b>Apposition</b> : groupe détaché par des virgules. <b>Relative</b> : introduite par qui, que, dont, où ; elle complète un nom.</p>
     </div><button class="big" id="fBack">Retour</button></div>
   </div>
   <div class="ov" id="end" hidden>
@@ -363,10 +376,170 @@ const RAW=[
 ['f','Donner des actions humaines à un objet, c\'est…','Personnification','Exemple : le vent hurle.','Définition'],
 ['f','Une exagération volontaire, c\'est…','Hyperbole','Exemple : je meurs de faim !','Définition'],
 ];
-const FIG=['Comparaison','Métaphore','Personnification','Hyperbole','Oxymore'];
-const BANK=RAW.map((r,i)=>{const [t,s,o,e,p]=r;
- if(t==='f'){const others=FIG.filter(x=>x!==o);others.splice(i%4,1);return {t,s,o:[o,...others],e,p:p||PR.f}}
- return {t,s,o,e,p:p||PR[t]}});
+// ===== Nouveaux cas (même format : [thème, phrase, [bonne réponse, pièges…], règle, consigne?]) =====
+TH.a='Accords piégeux';TH.j='Conjugaison';TH.k='Classes et fonctions';
+PR.a='Choisis la bonne forme';PR.j='Choisis la bonne forme du verbe';PR.k='Quelle est la fonction du groupe en MAJUSCULES ?';
+const FN='Quelle est la fonction du groupe en MAJUSCULES ?',F2='Fonctions des deux groupes en MAJUSCULES ?';
+const CF=["Complément du nom","COI","Complément circonstanciel"];
+RAW.push(
+// --- Homophones : leur/leurs, quand/quant/qu'en, quel/qu'elle, ni/n'y, davantage/d'avantage
+["h","Les élèves ont rendu ___ devoirs.",["leurs","leur"],"Devant un nom au pluriel (devoirs), c'est un déterminant → leurs."],
+["h","Ces enfants, je ___ téléphone chaque soir.",["leur","leurs"],"Devant un verbe, c'est le pronom (= à eux) → leur, toujours sans s."],
+["h","Mes voisins promènent ___ chien tous les matins.",["leur","leurs"],"Ils ont un seul chien : déterminant singulier → leur, sans s."],
+["h","Ce ne sont pas nos cahiers, ce sont les ___.",["leurs","leur"],"Le pronom possessif « les leurs » prend un s au pluriel."],
+["h","___ penses-tu ?",["Qu'en","Quand","Quant"],"= Que penses-tu de cela ? → qu'en (que + en)."],
+["h","Je ne sais pas ___ il arrivera.",["quand","quant","qu'en"],"= à quel moment → quand."],
+["h","___ aux résultats, ils seront affichés lundi.",["Quant","Quand","Qu'en"],"« Quant à » = en ce qui concerne ; toujours suivi de à, au ou aux → quant."],
+["h","Je ne mange ___ viande ni poisson.",["ni","n'y"],"Ni relie deux éléments d'une négation (ni… ni…). N'y = ne + y (à cet endroit)."],
+["h","Ce musée ? Je ___ suis jamais allé.",["n'y","ni"],"= je ne suis jamais allé là → n'y (ne + y)."],
+["h","___ heure est-il ?",["Quelle","Qu'elle"],"Devant un nom (heure) → quelle, déterminant interrogatif."],
+["h","Je crois ___ a raison.",["qu'elle","quelle"],"On peut dire « qu'il a raison » → qu'elle (que + elle)."],
+["h","___ belle journée !",["Quelle","Qu'elle"],"Exclamation devant un nom → quelle."],
+["h","Je me demande ___ chemin prendre.",["quel","qu'elle","quelle"],"Devant un nom masculin (chemin) → quel."],
+["h","Il faut que tu travailles ___ pour réussir.",["davantage","d'avantage"],"= plus → davantage, en un seul mot."],
+["h","Ce choix n'a pas ___ pour toi.",["d'avantage","davantage"],"= pas de bénéfice (un avantage) → d'avantage, en deux mots."],
+["h","Elles ___ sont allées en courant.",["s'en","sans","cent"],"Verbe « s'en aller » → s'en."],
+// --- Participe passé : être, pronominaux, COD avant, ci-joint / excepté
+["p","Les chanteuses sont ___ sur scène.",["montées","monté","montés"],"Avec être → accord avec le sujet « les chanteuses » (féminin pluriel)."],
+["p","La neige est ___ toute la nuit.",["tombée","tombé","tombées"],"Avec être → accord avec le sujet « la neige » (féminin singulier)."],
+["p","Nous sommes ___ très tôt, mes parents et moi.",["partis","parti","parties"],"Avec être → accord avec « nous » (= mes parents et moi : masculin pluriel)."],
+["p","Ils se sont ___ dans la forêt.",["perdus","perdu","perdues"],"Verbe en « se » sans COD → accord avec le sujet « ils »."],
+["p","Les vacances se sont bien ___.",["passées","passé","passés"],"Verbe en « se » sans COD → accord avec le sujet « les vacances »."],
+["p","Elles se sont ___ des cadeaux.",["offert","offertes","offerts"],"Le COD « des cadeaux » est placé APRÈS → pas d'accord."],
+["p","Les cadeaux qu'elles se sont ___ étaient beaux.",["offerts","offert","offertes"],"Le COD « qu' » (= les cadeaux, masculin pluriel) est placé AVANT → accord."],
+["p","Elles se sont ___ au téléphone.",["parlé","parlées","parlés"],"Piège : on parle À quelqu'un, « se » n'est pas un COD et il n'y a pas d'autre COD → pas d'accord."],
+["p","Elle s'est ___ le genou.",["cassé","cassée"],"Le COD « le genou » est placé APRÈS → pas d'accord."],
+["p","Les photos que j'ai ___ sont floues.",["prises","pris","prise"],"Le COD « que » (= les photos) est placé AVANT → accord féminin pluriel."],
+["p","Ta sœur, je l'ai ___ hier.",["vue","vu","vues"],"Le COD « l' » (= ta sœur) est placé AVANT → accord féminin singulier."],
+["p","Combien de livres as-tu ___ ?",["lus","lu","lues"],"Le COD « combien de livres » est placé AVANT → accord masculin pluriel."],
+["p","Les règles que le prof nous a ___ sont claires.",["expliquées","expliqué","expliqués"],"Le COD « que » (= les règles) est placé AVANT → accord féminin pluriel."],
+["p","___ les documents demandés.",["Ci-joint","Ci-joints","Ci-jointes"],"En tête de phrase, devant le nom, ci-joint reste invariable."],
+["p","Les factures ___ sont à payer avant lundi.",["ci-jointes","ci-joint"],"Placé APRÈS le nom, ci-joint s'accorde comme un adjectif : les factures ci-jointes."],
+["p","Tous les élèves sont venus, ___ Paul.",["excepté","exceptés"],"Placé AVANT le nom, excepté (= sauf) reste invariable."],
+["p","Toutes les filles sont parties, les plus jeunes ___.",["exceptées","excepté"],"Placé APRÈS le nom, excepté s'accorde : les plus jeunes exceptées."],
+// --- Complément du nom contre COI et complément circonstanciel
+["c","Il boit dans une tasse EN PORCELAINE.",CF,"« en porcelaine » complète le nom « tasse » et ne peut pas être déplacé → CDN.",FN],
+["c","Elle mange une tarte AUX POMMES.",CF,"« aux pommes » complète le nom « tarte » → CDN.",FN],
+["c","Elle mange sa tarte DANS LE JARDIN.",["Complément circonstanciel","Complément du nom","COI"],"Il dit où et peut être déplacé (Dans le jardin, elle mange sa tarte) → complément circonstanciel de lieu.",FN],
+["c","Elle parle DE SES VACANCES.",["COI","Complément du nom","Complément circonstanciel"],"Parler de quelque chose : il complète le verbe et ne se déplace pas → COI.",FN],
+["c","Le récit DE SES VACANCES était drôle.",CF,"Ici le groupe complète le nom « récit » → CDN. Même groupe, autre fonction !",FN],
+["c","Nous partirons APRÈS LE REPAS.",["Complément circonstanciel","Complément du nom","COI"],"Il dit quand et peut être déplacé → complément circonstanciel de temps.",FN],
+["c","La salle DE GYM est fermée.",CF,"« de gym » complète le nom « salle » → CDN.",FN],
+["c","Il obéit À SES PARENTS.",["COI","Complément du nom","Complément circonstanciel"],"Obéir à quelqu'un : il complète le verbe → COI.",FN],
+["c","Le stress DE L'EXAMEN l'empêche de dormir.",CF,"« de l'examen » complète le nom « stress » → CDN.",FN],
+["c","Il pense À SON EXAMEN.",["COI","Complément du nom","Complément circonstanciel"],"Penser à quelque chose : il complète le verbe → COI.",FN],
+["c","Il a réussi GRÂCE À SON TRAVAIL.",["Complément circonstanciel","COI","Complément du nom"],"Il dit pourquoi et peut être déplacé → complément circonstanciel de cause.",FN],
+["c","Un homme AUX CHEVEUX BLANCS attend.",CF,"« aux cheveux blancs » complète le nom « homme » → CDN.",FN],
+["c","Elle se souvient DE CE VOYAGE.",["COI","Complément du nom","Complément circonstanciel"],"Se souvenir de quelque chose : il complète le verbe → COI.",FN],
+["c","Le train DE 8 HEURES est en retard.",CF,"« de 8 heures » complète le nom « train » → CDN.",FN],
+["c","Le train part À 8 HEURES.",["Complément circonstanciel","Complément du nom","COI"],"Il dit quand et peut être déplacé (À 8 heures, le train part) → CC de temps.",FN],
+["c","Elle téléphone DEPUIS LA GARE.",["Complément circonstanciel","COI","Complément du nom"],"Il dit d'où et peut être déplacé → complément circonstanciel de lieu.",FN],
+// --- Figures de style avancées
+["f","Je vis, je meurs ; je me brûle et me noie.","Antithèse","Idées opposées mises face à face dans la phrase (vivre / mourir, brûler / se noyer) → antithèse (vers de Louise Labé)."],
+["f","Le matin il rit, le soir il pleure.","Antithèse","Deux idées contraires opposées dans la phrase (matin / soir, rire / pleurer) → antithèse."],
+["f","Ici tout est noir, là-bas tout n'est que lumière.","Antithèse","Opposition de deux idées (noir / lumière) dans deux parties de phrase → antithèse. Si les deux mots contraires étaient collés, ce serait un oxymore."],
+["f","Ce n'est pas mauvais du tout !","Litote","On dit moins (pas mauvais) pour faire comprendre plus (c'est très bon) → litote."],
+["f","« Va, je ne te hais point. »","Litote","= je t'aime : on dit moins pour faire comprendre plus → litote (Corneille, Le Cid)."],
+["f","Il n'est pas bête, ce garçon.","Litote","= il est très intelligent : on dit moins pour dire plus → litote."],
+["f","Mon grand-père nous a quittés l'an dernier.","Euphémisme","« Nous a quittés » adoucit « est mort » → euphémisme."],
+["f","Il a été remercié par son entreprise.","Euphémisme","« Remercié » adoucit « renvoyé » → euphémisme."],
+["f","Rome, l'unique objet de mon ressentiment ! Rome, à qui vient ton bras d'immoler mon amant !","Anaphore","Le même mot (Rome) est répété au début de chaque phrase → anaphore (Corneille, Horace)."],
+["f","Chaque jour je travaille, chaque jour je progresse, chaque jour j'apprends.","Anaphore","« Chaque jour » est répété en début de groupe → anaphore."],
+["f","Il faut manger pour vivre et non pas vivre pour manger.","Chiasme","Manger / vivre puis vivre / manger : les mots se croisent en miroir (A B B A) → chiasme (Molière, L'Avare)."],
+["f","Un roi chantait en bas, en haut mourait un dieu.","Chiasme","Roi chantait / en bas puis en haut / mourait un dieu : construction en miroir (A B B A) → chiasme (Victor Hugo)."],
+["f","Dire moins pour faire comprendre plus, c'est…","Litote","Exemple : « Ce n'est pas mauvais » = c'est très bon.","Définition"],
+["f","Adoucir une réalité dure ou choquante, c'est…","Euphémisme","Exemple : « Il nous a quittés » = il est mort.","Définition"],
+["f","Répéter le même mot au début de plusieurs phrases ou vers, c'est…","Anaphore","Exemple : « Chaque jour je travaille, chaque jour je progresse. »","Définition"],
+["f","Opposer deux idées contraires dans une même phrase, c'est…","Antithèse","Exemple : « Le matin il rit, le soir il pleure. » Différence avec l'oxymore : là, les deux contraires sont collés (un silence assourdissant).","Définition"],
+["f","Placer des mots en miroir (A B B A), c'est…","Chiasme","Exemple : « Manger pour vivre et non vivre pour manger. »","Définition"],
+// --- Accords piégeux
+["a","Dans la cour ___ les élèves de 10e.",["jouent","joue"],"Le sujet « les élèves » est placé APRÈS le verbe (sujet inversé) → pluriel."],
+["a","Que ___ tes parents de ton bulletin ?",["pensent","pense"],"Qui pense ? « tes parents » : sujet inversé, pluriel."],
+["a","Sur la table ___ les clés de la maison.",["traînaient","traînait"],"Qu'est-ce qui traînait ? « les clés » : sujet inversé, pluriel."],
+["a","Les cahiers que mon frère a oubliés à l'école ___ neufs.",["étaient","était"],"Le sujet est « les cahiers », loin du verbe (pas « mon frère », pas « l'école ») → pluriel."],
+["a","Le bruit des voitures ___ les voisins.",["dérange","dérangent"],"Le noyau du sujet est « le bruit » (singulier) ; « des voitures » n'est qu'un complément du nom."],
+["a","Les amis de mon cousin ___ demain.",["arrivent","arrive"],"Le noyau du sujet est « les amis » (pluriel) ; « de mon cousin » est un complément du nom."],
+["a","La plupart des élèves ___ réussi.",["ont","a"],"Après « la plupart des… », le verbe se met au pluriel."],
+["a","La plupart ___ venus en bus.",["sont","est"],"« La plupart » employé seul → pluriel."],
+["a","Elle porte des chaussures ___.",["bleu clair","bleues claires","bleus clairs"],"Un adjectif de couleur composé de deux mots (bleu clair) reste invariable."],
+["a","Il a les yeux ___.",["vert foncé","verts foncés","verts foncé"],"Couleur composée (vert foncé) → invariable."],
+["a","Il a acheté des pulls ___.",["orange","oranges"],"Orange vient d'un nom (le fruit) → invariable. Exceptions à connaître : rose, mauve, fauve, écarlate s'accordent."],
+["a","Elle collectionne les robes ___.",["bleu-vert","bleues-vertes","bleus-verts"],"Deux couleurs réunies par un trait d'union → invariable."],
+["a","Il a attendu une ___-heure.",["demi","demie"],"Devant le nom, avec un trait d'union, demi reste invariable."],
+["a","Il est midi et ___.",["demi","demie"],"Après le nom, demi s'accorde en genre seulement. Midi est masculin → midi et demi."],
+["a","Il est deux heures et ___.",["demie","demi","demies"],"Après le nom, demi s'accorde en genre (heure → féminin) mais jamais en nombre → et demie."],
+["a","Il marche ___-pieds dans le sable.",["nu","nus"],"Devant le nom, avec un trait d'union, nu reste invariable : nu-pieds."],
+["a","Il marche pieds ___ dans le sable.",["nus","nu"],"Après le nom, nu s'accorde : pieds nus."],
+// --- Conjugaison
+["j","Bien qu'il ___ malade, il est venu.",["soit","est","sera"],"« Bien que » est toujours suivi du subjonctif : bien qu'il soit."],
+["j","Bien que tu ___ raison, je ne suis pas d'accord.",["aies","as","auras"],"« Bien que » + subjonctif : bien que tu aies."],
+["j","Il faut que tu ___ tes devoirs.",["fasses","fais","feras"],"« Il faut que » + subjonctif : que tu fasses."],
+["j","Je veux que vous ___ à l'heure.",["soyez","êtes","serez"],"« Vouloir que » + subjonctif : que vous soyez."],
+["j","Avant qu'il ___, range ta chambre.",["arrive","arrivera","arrivait"],"« Avant que » + subjonctif : avant qu'il arrive."],
+["j","Après qu'il ___ parti, nous avons mangé.",["est","soit"],"Piège : « après que » est suivi de l'indicatif (l'action a vraiment eu lieu), contrairement à « avant que »."],
+["j","Je doute qu'il ___ la réponse.",["sache","sait","saura"],"« Douter que » + subjonctif : qu'il sache."],
+["j","Demain, j'___ au cinéma.",["irai","irais"],"Action certaine dans l'avenir → futur : j'irai (sans s). Astuce : avec « nous » → nous irons."],
+["j","Si j'avais le temps, j'___ au cinéma.",["irais","irai"],"Après « si + imparfait », on met le conditionnel : j'irais (avec s). Astuce : avec « nous » → nous irions."],
+["j","Je ___ bien un chocolat chaud, s'il te plaît.",["voudrais","voudrai"],"Demande polie → conditionnel : je voudrais."],
+["j","Quand je serai grand, je ___ pilote.",["serai","serais"],"Certitude dans l'avenir → futur : je serai (nous serons)."],
+["j","Il m'a dit qu'il ___ demain.",["viendrait","viendra"],"Après un verbe au passé (il m'a dit), le futur devient conditionnel : il viendrait."],
+["j","Si tu ___ plus, tu aurais de meilleures notes.",["révisais","réviserais","réviseras"],"Jamais de conditionnel après « si » : si + imparfait, puis conditionnel."],
+["j","Si j'___ riche, je voyagerais.",["étais","serais"],"Si + imparfait (étais), puis conditionnel (voyagerais)."],
+["j","S'il pleut, nous ___ à la maison.",["resterons","resterions"],"Si + présent → futur dans l'autre partie de la phrase."],
+["j","Si nous ___ plus tôt, nous aurions eu le bus.",["étions partis","serions partis","sommes partis"],"Si + plus-que-parfait, puis conditionnel passé. Jamais de conditionnel après si."],
+// --- Classes et fonctions
+["k","Mon frère est UN BON JOUEUR.",["Attribut du sujet","COD","Complément d'agent"],"Après le verbe d'état être, le groupe désigne le sujet lui-même → attribut du sujet."],
+["k","Mon frère regarde UN BON FILM.",["COD","Attribut du sujet","Complément d'agent"],"Regarder quoi ? un bon film. Ce n'est pas le frère → COD."],
+["k","Elle semble FATIGUÉE.",["Attribut du sujet","COD","Épithète"],"Sembler est un verbe d'état (être, paraître, sembler, devenir, rester…) → attribut du sujet."],
+["k","Il est devenu MÉDECIN.",["Attribut du sujet","COD","Apposition"],"Devenir est un verbe d'état : il = médecin → attribut du sujet."],
+["k","Il a rencontré UN MÉDECIN.",["COD","Attribut du sujet","Apposition"],"Rencontrer qui ? un médecin. Ce n'est pas lui → COD."],
+["k","La souris a été attrapée PAR LE CHAT.",["Complément d'agent","Complément circonstanciel","COI"],"Phrase passive : le chat fait l'action → complément d'agent, introduit par « par »."],
+["k","Il est passé PAR LA FENÊTRE.",["Complément circonstanciel","Complément d'agent","COI"],"Phrase active : « par la fenêtre » dit par où → CC de lieu. « Par » n'annonce pas toujours un complément d'agent."],
+["k","Ce prof est apprécié DE TOUS SES ÉLÈVES.",["Complément d'agent","Complément du nom","COI"],"Phrase passive : ses élèves apprécient le prof → complément d'agent, introduit ici par « de »."],
+["k","Paul, MON MEILLEUR AMI, habite à Genève.",["Apposition","Attribut du sujet","COD"],"Groupe détaché par des virgules qui précise « Paul » → apposition."],
+["k","Genève, VILLE INTERNATIONALE, accueille de nombreuses organisations.",["Apposition","Complément du nom","Attribut du sujet"],"Groupe entre virgules qui précise « Genève » → apposition."],
+["k","FURIEUX, il claqua la porte.",["Apposition","Épithète","Attribut du sujet"],"Adjectif détaché par une virgule, qui se rapporte à « il » → apposition (épithète détachée)."],
+["k","Elle porte une jupe COURTE.",["Épithète","Attribut du sujet","Apposition"],"Adjectif collé au nom, sans verbe d'état ni virgule → épithète."],
+["k","Le livre QUE TU M'AS PRÊTÉ est passionnant.",["Proposition subordonnée relative","Proposition subordonnée complétive","COD"],"Introduite par le pronom relatif « que », elle complète le nom « livre » → relative."],
+["k","La ville OÙ J'HABITE est calme.",["Proposition subordonnée relative","Complément circonstanciel","Proposition subordonnée complétive"],"Introduite par le pronom relatif « où », elle complète le nom « ville » → relative."],
+["k","Le film DONT JE T'AI PARLÉ sort demain.",["Proposition subordonnée relative","Complément du nom","Proposition subordonnée complétive"],"Introduite par le pronom relatif « dont », elle complète le nom « film » → relative."],
+["k","Je pense QUE TU AS RAISON.",["Proposition subordonnée complétive","Proposition subordonnée relative","Apposition"],"Piège : ici « que » ne reprend aucun nom, c'est une conjonction. La proposition est COD de « je pense » → complétive."],
+["k","Il marche LENTEMENT.",["Adverbe","Adjectif","Verbe"],"Il modifie le verbe « marche » et ne s'accorde jamais → adverbe (classe du mot).","Quelle est la classe (nature) du mot en MAJUSCULES ?"]
+);
+// ===== Mode difficile : phrases à deux pièges (même format, réponse « x / y ») =====
+const HARD_FROM=RAW.length;
+RAW.push(
+["h","Il ___ allé ___ Paris.",["est / à","et / à","est / a","et / a"],"« Il était allé » → est ; on ne peut pas dire « avait Paris » → à."],
+["h","___ ont-ils mis ___ affaires ?",["Où / leurs","Ou / leurs","Où / leur","Ou / leur"],"Un lieu → où (accent) ; devant un nom pluriel → leurs."],
+["h","Il ___ va ___ dire un mot.",["s'en / sans","sans / s'en","s'en / s'en","sans / sans"],"Verbe « s'en aller » → s'en ; le contraire de « avec » → sans."],
+["h","___ tu ___ fini, appelle-moi.",["Quand / auras","Quant / auras","Quand / aura","Quant / aura"],"À quel moment → quand ; avec « tu », le verbe avoir s'écrit auras (avec s)."],
+["h","Je crois ___ ne sait pas ___ heure il est.",["qu'elle / quelle","quelle / quelle","qu'elle / qu'elle","quelle / qu'elle"],"« qu'il ne sait pas » → qu'elle ; devant le nom « heure » → quelle."],
+["h","Ce parc ? Je ___ vais jamais, ___ seul ni avec des amis.",["n'y / ni","ni / ni","n'y / n'y","ni / n'y"],"Je ne vais jamais là → n'y ; deux négations reliées (ni… ni…) → ni."],
+["p","Les lettres qu'elle a ___ sont ___ hier.",["écrites / arrivées","écrit / arrivées","écrites / arrivé","écrit / arrivé"],"COD « qu' » (= les lettres) placé avant → écrites ; avec être, accord avec le sujet → arrivées."],
+["p","Elles se sont ___ les mains puis se sont ___.",["lavé / séchées","lavées / séchées","lavé / séché","lavées / séché"],"COD « les mains » après → lavé ; « se sont séchées » sans COD → accord avec « elles »."],
+["p","___ les photos que j'ai ___.",["Ci-joint / prises","Ci-jointes / prises","Ci-joint / pris","Ci-jointes / pris"],"En tête de phrase, ci-joint est invariable ; COD « que » (= les photos) placé avant → prises."],
+["p","Tous sont venus, ___ mes cousines, qui sont ___ malades.",["excepté / tombées","exceptées / tombées","excepté / tombé","exceptées / tombé"],"Excepté devant le nom → invariable ; avec être, accord avec « qui » (= mes cousines) → tombées."],
+["c","La boîte À BIJOUX est posée SUR LA COMMODE.",["CDN / CC de lieu","CC de lieu / CDN","CDN / CDN","COI / CC de lieu"],"« à bijoux » complète le nom « boîte » → CDN ; « sur la commode » dit où → CC de lieu.",F2],
+["c","Il parle DE SON VOYAGE avec le guide DU MUSÉE.",["COI / CDN","CDN / CDN","COI / COI","CDN / COI"],"Parler de quelque chose → COI ; « du musée » complète le nom « guide » → CDN.",F2],
+["f","Le vent hurlait comme un loup affamé.",["Personnification + comparaison","Personnification + métaphore","Hyperbole + comparaison","Métaphore + comparaison"],"Le vent qui hurle → personnification ; « comme un loup » → comparaison (outil « comme »)."],
+["f","Ce petit géant a couru mille kilomètres.",["Oxymore + hyperbole","Antithèse + hyperbole","Oxymore + litote","Métaphore + hyperbole"],"« petit géant » : deux contraires collés → oxymore ; « mille kilomètres » : exagération → hyperbole."],
+["f","Il n'est pas bête : c'est un vrai dictionnaire.",["Litote + métaphore","Euphémisme + métaphore","Litote + comparaison","Antithèse + métaphore"],"« pas bête » = très intelligent → litote ; « c'est un dictionnaire », sans outil → métaphore."],
+["a","La plupart des filles ___ des robes ___.",["portaient / bleu clair","portait / bleu clair","portaient / bleues claires","portait / bleues claires"],"« La plupart des » → verbe au pluriel ; couleur composée → invariable."],
+["a","Dans le jardin ___ les enfants, ___-pieds.",["couraient / nu","courait / nu","couraient / nus","courait / nus"],"Sujet inversé « les enfants » → pluriel ; nu devant le nom avec trait d'union → invariable."],
+["j","Si tu ___ plus, tu ___ moins stressé.",["révisais / serais","réviserais / serais","révisais / seras","réviserais / seras"],"Si + imparfait (révisais), puis conditionnel (serais). Jamais de conditionnel après si."],
+["j","Bien qu'il ___ tard, je ___ te voir demain.",["soit / viendrai","est / viendrai","soit / viendrais","est / viendrais"],"Bien que + subjonctif (soit) ; action certaine demain → futur (viendrai, sans s)."],
+["k","Mon voisin, UN VIEUX MARIN, est resté CALME.",["Apposition / attribut du sujet","Apposition / COD","Attribut du sujet / attribut du sujet","COD / attribut du sujet"],"Groupe entre virgules qui précise « mon voisin » → apposition ; après le verbe d'état « rester » → attribut du sujet.",F2],
+["k","Le gâteau QUE MA SŒUR A FAIT a été mangé PAR LES INVITÉS.",["Relative / complément d'agent","Complétive / complément d'agent","Relative / CC de moyen","COD / complément d'agent"],"« que » reprend « le gâteau » → proposition relative ; phrase passive, les invités font l'action → complément d'agent.",F2]
+);
+
+const FIG=['Comparaison','Métaphore','Personnification','Hyperbole','Oxymore'],ADV=['Antithèse','Litote','Euphémisme','Anaphore','Chiasme'];
+const BANK=RAW.map((r,i)=>{const [t,s,o,e,p]=r,hard=i>=HARD_FROM;
+ if(t==='f'&&typeof o==='string'){const fam=FIG.includes(o)?FIG:ADV,others=fam.filter(x=>x!==o);others.splice(i%4,1);if(o==='Antithèse')others[2]='Oxymore';return {t,s,o:[o,...others],e,p:p||PR.f,hard}}
+ return {t,s,o,e,p:p||PR[t],hard}});
+const THK=['all','h','p','c','f','a','j','k'];
+const MK='grammclash-miss';
+const loadMiss=()=>{try{const a=JSON.parse(localStorage.getItem(MK)||'[]');return Array.isArray(a)?[...new Set(a.filter(x=>Number.isInteger(x)&&x>=0&&x<BANK.length))]:[]}catch(e){return []}};
+const saveMiss=a=>{try{localStorage.setItem(MK,JSON.stringify(a.slice(-200)))}catch(e){}};
 
 const OP=[['KeyA','KeyS','KeyD','KeyF'],['KeyH','KeyJ','KeyK','KeyL']];
 const SK={p0:['#17c3b2','#0b5f5a','#b9fff4'],p1:['#ff4f79','#8a1d3c','#ffd0dc'],cpu:['#e23b3b','#7a1414','#ff9a9a']};
@@ -380,10 +553,10 @@ const clean=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,14)||'Adversaire
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const TOUCH=matchMedia('(pointer:coarse)').matches;if(TOUCH)document.documentElement.classList.add('touch');
 const kb=t=>TOUCH?'':' ('+t+')';
-const cfg={mode:TOUCH?'tap':'duel',th:'all',t:'20',dur:'5',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false};
+const cfg={mode:TOUCH?'tap':'duel',th:'all',t:'20',dur:'5',lvl:'n',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('grammclash')||'{}'))}catch(e){}
 if(!['duel','tap','online','solo'].includes(cfg.mode)||(TOUCH&&cfg.mode==='duel'))cfg.mode=TOUCH?'tap':'duel';
-if(!['all','h','p','c','f'].includes(cfg.th))cfg.th='all';if(!['30','20','12'].includes(cfg.t))cfg.t='20';if(!['5','10'].includes(cfg.dur))cfg.dur='5';
+if(!THK.includes(cfg.th))cfg.th='all';if(!['n','h','b'].includes(cfg.lvl))cfg.lvl='n';if(!['30','20','12'].includes(cfg.t))cfg.t='20';if(!['5','10'].includes(cfg.dur))cfg.dur='5';
 const save=()=>{try{localStorage.setItem('grammclash',JSON.stringify(cfg))}catch(e){}};
 let S=null,timer=null,ac=null;
 const net={role:null,peer:null,conn:null,code:'',other:''};
@@ -435,12 +608,20 @@ ${mouth}${hat}${fx}
 <g transform="rotate(30 100 104)"><path d="M100 108 C88 80 92 40 104 18 C116 40 116 80 100 108Z" fill="#fff" style="filter:drop-shadow(0 0 6px ${e})"/><path d="M100 108 L104 20" stroke="#cfc6d8" stroke-width="1.5"/><path d="M98 104 l2 14 l2 -14z" fill="${ink}"/></g>
 <circle cx="98" cy="100" r="7" fill="${sk}" stroke="${d}" stroke-width="2"/>
 </svg>`};
-const SAY={dumb:['Wesh j parl bien la fransse','Sa va ou koi ? jé tou conpri lol','Le partisipe ? Cé ki lui ?','Jé fé zéro fote, tkt'],smart:['Que nenni, Monsieur ! Votre participe ne s’accorde point.','Diantre ! Quelle ignorance règne céans !','Ma plume, Monsieur, est plus vive que votre esprit.','Sachez qu’on accorde avec le COD placé avant, faquin !']};
-const say=(i,L)=>{const f=$('F'+i);f.querySelectorAll('.bub').forEach(x=>x.remove());const k=L>0?'smart':'dumb',a=SAY[k];
- f.insertAdjacentHTML('beforeend',`<div class="bub ${k}">${esc(a[Math.floor(Math.random()*a.length)])}</div>`);const b=f.lastElementChild;setTimeout(()=>b.remove(),3500)};
+const SAY={dumb:['Wesh j parl bien la fransse','Sa va ou koi ? jé tou conpri lol','Le partisipe ? Cé ki lui ?','Jé fé zéro fote, tkt',
+ 'Jé raizon, cé le corekteur ki sé trompé','Le COD ? Cé pa une marque de téléfone ?','Moi jécri comme jé envi, cé de lar','Ortograf ? Connai pa, il é dan ma classe ?',
+ 'Sé pa ma fote, cé le clavié','Lé omofone, cé des téléfone pour omme ?','Gé rézon a 100 %, kom dab','Le subjonktif cé tro sur coté',
+ 'Atten, je révize dan ma tête… nan, ya rien','Lé acor du partisipe, sa sert a koi en vré ?','Jé lu un livre une foi, cété long','Bocou de fote ? Nan, sé du stile',
+ 'Une litote ? Cé pa un dinosore ?','Kan je seré grand je seré bon en fransé, promi','Cé normal, gé pa dormi, jété sur mon tél','Le prof a di « relis-toi », jé relu, cé pariel'],smart:['Que nenni, Monsieur ! Votre participe ne s’accorde point.','Diantre ! Quelle ignorance règne céans !','Ma plume, Monsieur, est plus vive que votre esprit.','Sachez qu’on accorde avec le COD placé avant, faquin !',
+ 'Votre orthographe, Monsieur, est un crime contre la langue.','Je vous prie de bien vouloir réviser avant de m’affronter.','Ô rage ! Ô désespoir ! Ô accord ennemi !','Il eût fallu que vous révisassiez, mon cher.',
+ 'Je ne vous hais point, mais votre grammaire, si.','Le subjonctif vous salue bien bas.','Voilà qui est envoyé, et correctement accordé.','Votre copie, très cher, appelle le stylo rouge.',
+ 'Point n’est besoin de crier : il suffit de conjuguer.','Mes hommages, et mes accords.','Votre talent ? Disons, par euphémisme, qu’il est discret.','Plaît-il ? Vous écrivez « sa va » ? Ciel !',
+ 'Je vous laisse le dictionnaire : j’en connais déjà le contenu.','Que de fautes ! On dirait un champ de bataille.','Révisez, très cher, révisez : la plume n’attend point.','Cet accord fut parfait. Le vôtre, beaucoup moins.']};
+const say=(i,L,n)=>{const f=$('F'+i);f.querySelectorAll('.bub').forEach(x=>x.remove());const k=L>0?'smart':'dumb',a=SAY[k],j=Number.isInteger(n)&&n>=0&&n<a.length?n:Math.floor(Math.random()*a.length);
+ f.insertAdjacentHTML('beforeend',`<div class="bub ${k}">${esc(a[j])}</div>`);const b=f.lastElementChild;setTimeout(()=>b.remove(),3500)};
 const lvl=(i)=>{const df=S.hp[i]-S.hp[1-i];return df>=40?2:df>=15?1:df<=-40?-2:df<=-15?-1:0};
 const skin=i=>i===0?SK.p0:(S&&S.mode==='solo'?SK.cpu:SK.p1);
-const drawF=i=>{const L=S?lvl(i):0,f=$('F'+i);if(f.dataset.l===String(L)&&f.dataset.s===skin(i)[0])return;const was=f.dataset.l;f.dataset.l=L;if(was!==''&&was!==undefined&&L!==0&&Math.abs(L)>Math.abs(+was||0))say(i,L);f.dataset.s=skin(i)[0];f.querySelector('.spr').innerHTML=writer(...skin(i),L)};
+const drawF=i=>{const L=S?lvl(i):0,f=$('F'+i);if(f.dataset.l===String(L)&&f.dataset.s===skin(i)[0])return;const was=f.dataset.l;f.dataset.l=L;if(was!==''&&was!==undefined&&L!==0&&Math.abs(L)>Math.abs(+was||0)&&!f.querySelector('.bub'))say(i,L);f.dataset.s=skin(i)[0];f.querySelector('.spr').innerHTML=writer(...skin(i),L)};
 
 {let h='';const tree=(x,y,r)=>`<rect x="${x-4}" y="${y}" width="8" height="${300-y}" fill="#3a1530"/><circle cx="${x}" cy="${y}" r="${r}" fill="#4a1c45"/><circle cx="${x-r*.4}" cy="${y+r*.25}" r="${r*.7}" fill="#5e2552"/>`;
  for(const [x,y,r] of [[40,170,42],[150,190,34],[1080,175,40],[1170,160,46]])h+=tree(x,y,r);
@@ -457,7 +638,9 @@ function paintMenu(){
  document.querySelectorAll('.seg[data-k]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(cfg[s.dataset.k])===b.dataset.v)));
  const m=cfg.mode,on=m==='online',gu=on&&net.role==='guest';
  $('namesRow').hidden=!(m==='duel'||m==='tap');$('netBox').hidden=!on;
- for(const r of ['rowTh','rowT','rowD'])$(r).hidden=gu;
+ for(const r of ['rowTh','rowT','rowD','rowL','lvHelp'])$(r).hidden=gu;
+ const nm=loadMiss().length;
+ $('lvHelp').textContent={n:'Normal : le jeu habituel.',h:'Difficile : moins de temps, phrases à deux pièges, 3 vies chacun (une erreur ou un temps écoulé coûte une vie), combo qui rapporte de plus en plus mais retombe à zéro à la première erreur.',b:`Boss : 10 questions tirées de ta liste « À revoir » (${nm} erreur${nm>1?'s':''} enregistrée${nm>1?'s':''})${nm<10?', complétée par des questions difficiles':''}. Une seule vie : la moindre erreur, et c'est K.O.`}[cfg.lvl];
  $('in0').value=cfg.n0;$('in1').value=cfg.n1;$('inMe').value=cfg.me;
  $('hostBtn').hidden=$('joinBtn').hidden=$('code').hidden=!!net.role;$('quitBtn').hidden=!net.role;
  $('help').textContent={
@@ -473,10 +656,11 @@ function start(d){
  const m=d?'online':cfg.mode;
  if(m==='online'&&!d&&!(net.role==='host'&&linked()))return;
  if(!d){cfg.n0=$('in0').value.trim()||'Joueur 1';cfg.n1=$('in1').value.trim()||'Joueur 2';save()}
- const c=d&&d.cfg||{},G=d?{th:['all','h','p','c','f'].includes(c.th)?c.th:'all',t:['30','20','12'].includes(c.t)?c.t:'20',dur:c.dur==='10'?'10':'5'}:{th:cfg.th,t:cfg.t,dur:cfg.dur};
+ const c=d&&d.cfg||{},G=d?{th:THK.includes(c.th)?c.th:'all',t:['30','20','12'].includes(c.t)?c.t:'20',dur:c.dur==='10'?'10':'5',lvl:['n','h','b'].includes(c.lvl)?c.lvl:'n'}:{th:cfg.th,t:cfg.t,dur:cfg.dur,lvl:cfg.lvl};
  const nm=d&&Array.isArray(d.names)?d.names:[];
  const names=m==='solo'?['Toi','Stylo Rouge']:m==='online'?(d?[clean(nm[0]),clean(nm[1])]:[myName(),net.other]):[cfg.n0,cfg.n1];
- S={mode:m,G,dmg:G.dur==='10'?10:20,names,hp:[100,100],fz:[0,0],pick:[-1,-1],st:[0,0],best:[0,0],ok:[0,0],err:[0,0],tm:[[],[]],miss:[[],[]],deck:[],q:null,ph:'wait',t0:0,lim:0};
+ S={mode:m,G,dmg:G.lvl==='b'?10:G.dur==='10'?10:20,names,hp:[100,100],fz:[0,0],pick:[-1,-1],st:[0,0],best:[0,0],ok:[0,0],err:[0,0],tm:[[],[]],miss:[[],[]],right:[[],[]],deck:[],qn:0,lives:G.lvl==='h'?[3,3]:G.lvl==='b'?[1,1]:null,q:null,ph:'wait',t0:0,lim:0};
+ if(G.lvl==='b'&&!guest())S.deck=bossDeck();
  if(m==='online'&&net.role==='host')send({t:'start',cfg:G,names});
  $('stage').className='stage m-'+m+(TOUCH&&m!=='duel'?' m-tap':'')+(m==='solo'||m==='online'?' m-one':'');
  $('n0').textContent=names[0];$('n1').textContent=names[1];
@@ -484,30 +668,41 @@ function start(d){
  for(const i of [0,1]){$('F'+i).dataset.l='';drawF(i)}
  const vis=m==='solo'?[0]:m==='online'?[meIdx()]:[0,1];
  for(const i of [0,1]){$('P'+i).hidden=!vis.includes(i);$('P'+i).innerHTML='';$('P'+i).classList.remove('stun')}
- $('bo0').hidden=$('bo1').hidden=m!=='duel';
+ $('bo0').hidden=$('bo1').hidden=m!=='duel'||G.lvl==='b';
  $('menu').hidden=true;$('end').hidden=true;$('again').textContent='Revanche'+kb('R');
  if(document.activeElement)document.activeElement.blur();
- bars();$('qp').textContent='Prêts ?';$('qv').textContent=G.th==='all'?'Tous les thèmes':TH[G.th];$('qr').textContent='';
- banner('Combat !','',900);SFX.go();
+ bars();$('qp').textContent='Prêts ?';$('qv').textContent=(G.th==='all'?'Tous les thèmes':TH[G.th])+{n:'',h:' · Difficile',b:' · Boss'}[G.lvl];$('qr').textContent='';
+ banner(G.lvl==='b'?'Boss !':'Combat !','',900);SFX.go();
  clearInterval(timer);timer=setInterval(tick,100);
  if(!guest())later(nextQ,800)}
 
+const inTh=i=>S.G.th==='all'||BANK[i].t===S.G.th;
+function buildDeck(){const all=BANK.map((b,i)=>i).filter(inTh),N=shuffle(all.filter(i=>!BANK[i].hard)),H=shuffle(all.filter(i=>BANK[i].hard));
+ if(S.G.lvl==='n')return N;
+ const d=[];while(N.length||H.length){if(H.length)d.push(H.pop());if(N.length)d.push(N.pop());if(N.length)d.push(N.pop())}return d.reverse()}
+function bossDeck(){const miss=shuffle(loadMiss().filter(inTh)),fill=buildDeck().filter(i=>!miss.includes(i));
+ const pick=[...miss.slice(0,10)];const hard=fill.filter(i=>BANK[i].hard),rest=fill.filter(i=>!BANK[i].hard);
+ for(const i of [...hard,...rest]){if(pick.length>=10)break;pick.push(i)}return shuffle(pick)}
 function nextQ(){
- if(!S.deck.length)S.deck=shuffle(BANK.map((b,i)=>i).filter(i=>S.G.th==='all'||BANK[i].t===S.G.th));
- const id=S.deck.pop(),q={id,ord:shuffle(BANK[id].o.map((x,j)=>j))},lim=+S.G.t+(S.mode==='solo'?5:0);
+ if(!S.deck.length)S.deck=buildDeck();
+ S.qn++;
+ const L=S.G.lvl,id=S.deck.pop(),q={id,ord:shuffle(BANK[id].o.map((x,j)=>j))},
+  lim=L==='h'?Math.max(7,Math.round(+S.G.t*.6))+(S.mode==='solo'?3:0):L==='b'?Math.round(+S.G.t*.75)+(S.mode==='solo'?3:0):+S.G.t+(S.mode==='solo'?5:0);
  if(S.mode==='online')send({t:'q',q,lim});
  showQ(q,lim)}
 function showQ(q,lim){S.q=q;S.fz=[0,0];S.pick=[-1,-1];S.lim=lim;S.t0=performance.now();S.ph='play';
  for(const i of [0,1]){$('F'+i).classList.remove('dizzy');$('P'+i).classList.remove('stun')}
  drawQ(false);drawPanels()}
 
-const sent=b=>b.s?(b.s.includes('___')?b.s.replace('___','____'):b.s):'';
-const qline=()=>{const b=BANK[S.q.id];return S.ph==='reveal'?(b.s?(b.s.includes('___')?b.s.replace('___',b.o[0].toUpperCase()):b.s+' → '+b.o[0]):'✔ '+b.o[0])+` — ${b.e}`:(b.s?`${b.p} : ${sent(b)}`:b.p)};
+const sent=b=>b.s?b.s.split('___').join('____'):'';
+const parts=b=>{const n=b.s.split('___').length-1,a=b.o[0].split(' / ');return n>1&&a.length===n?a:[b.o[0]]};
+const fillT=(b,f)=>{const a=parts(b);let k=0;return b.s.split('___').map((x,j)=>j?f(a[Math.min(k++,a.length-1)])+x:x).join('')};
+const qline=()=>{const b=BANK[S.q.id];return S.ph==='reveal'?(b.s?(b.s.includes('___')?fillT(b,x=>x.toUpperCase()):b.s+' → '+b.o[0]):'✔ '+b.o[0])+` — ${b.e}`:(b.s?`${b.p} : ${sent(b)}`:b.p)};
 function drawQ(rv){const b=BANK[S.q.id];
  $('qp').textContent=TH[b.t]+' · '+b.p;
  const s=b.s||'Choisis la bonne phrase.';
- if(rv&&b.s.includes('___')){const [x,y]=b.s.split('___');$('qv').innerHTML=esc(x)+'<mark>'+esc(b.o[0])+'</mark>'+esc(y)}
- else $('qv').textContent=rv&&!b.s?b.o[0]:s.replace('___','____');
+ if(rv&&b.s.includes('___')){const a=parts(b);let k=0;$('qv').innerHTML=b.s.split('___').map((x,j)=>(j?'<mark>'+esc(a[Math.min(k++,a.length-1)])+'</mark>':'')+esc(x)).join('')}
+ else $('qv').textContent=rv&&!b.s?b.o[0]:s.split('___').join('____');
  $('qr').textContent=rv?(b.s.includes('___')?'':'Réponse : '+b.o[0]+'. ')+b.e:''}
 
 function panel(i){const q=S.q,b=BANK[q.id],t=touchable(i),tag=t?'button':'div',rv=S.ph==='reveal';
@@ -525,15 +720,23 @@ function act(i,k){
  submit(i,a)}
 
 function submit(i,a){if(a===0)win(i);else lose(i,S.q.ord.indexOf(a))}
-function win(i){S.ok[i]++;S.st[i]++;S.st[1-i]=0;S.best[i]=Math.max(S.best[i],S.st[i]);S.tm[i].push((performance.now()-S.t0)/1000);
- const c=S.st[i]>=3;attack(i,S.dmg+(c?5:0),c?`Combo x${S.st[i]}`:'');reveal(4200)}
-function lose(i,k){S.err[i]++;S.st[i]=0;S.miss[i].push(S.q.id);
+function win(i){S.ok[i]++;S.st[i]++;S.st[1-i]=0;S.best[i]=Math.max(S.best[i],S.st[i]);S.tm[i].push((performance.now()-S.t0)/1000);S.right[i].push(S.q.id);
+ const L=S.G.lvl,bon=L==='h'?(S.st[i]>=2?Math.min(20,5*(S.st[i]-1)):0):L==='b'?0:(S.st[i]>=3?5:0);
+ attack(i,S.dmg+bon,bon?`Combo x${S.st[i]} · +${bon}`:'');quip(i,'smart');reveal(4200)}
+function quip(i,k){fx('say',i,k,Math.floor(Math.random()*SAY[k].length))}
+function hurt(i){if(!S.lives)return;S.lives[i]=Math.max(0,S.lives[i]-1);fx('lv',S.lives.slice())}
+function lose(i,k){S.err[i]++;S.st[i]=0;S.miss[i].push(S.q.id);hurt(i);quip(i,'dumb');
  if(S.mode==='solo'){S.pick[0]=k;SFX.bad();attack(1,S.dmg,'Raté !');reveal(5000);return}
  fx('stun',i,S.st.slice(),k);
  if(S.fz[1-i]===Infinity){fx('ban','Personne !','sm',900);reveal(5000)}}
 function attack(a,dmg,label){const d=1-a;S.hp[d]=Math.max(0,S.hp[d]-dmg);fx('atk',a,dmg,label,S.hp.slice(),S.st.slice())}
-function reveal(ms){fx('reveal');later(()=>{if(S.hp[0]<=0||S.hp[1]<=0)ko();else nextQ()},ms)}
-function ko(){fx('ko',S.hp[0]<=0?0:1,{ok:S.ok,err:S.err,best:S.best,tm:S.tm,miss:S.miss})}
+const dead=()=>S.lives?[S.lives[0]<=0,S.mode!=='solo'&&S.lives[1]<=0]:[false,false];
+function reveal(ms){fx('reveal');later(()=>{const d=dead();if(S.hp[0]<=0||S.hp[1]<=0||d[0]||d[1]||(S.G.lvl==='b'&&S.qn>=10))ko();else nextQ()},ms)}
+function ko(){const d=dead();let l;
+ if(d[0]&&!d[1])l=0;else if(d[1]&&!d[0])l=1;
+ else if(S.hp[0]<=0&&S.hp[1]>0)l=0;else if(S.hp[1]<=0&&S.hp[0]>0)l=1;
+ else l=S.hp[0]<S.hp[1]?0:S.hp[1]<S.hp[0]?1:-1;
+ fx('ko',l,{ok:S.ok,err:S.err,best:S.best,tm:S.tm,miss:S.miss,right:S.right})}
 function fx(n,...a){FX[n](...a);if(S&&S.mode==='online'&&net.role==='host')send({t:'fx',n,a})}
 
 const FX={
@@ -549,24 +752,28 @@ const FX={
  reveal(){S.ph='reveal';drawQ(true);for(const i of [0,1])$('P'+i).classList.remove('stun');drawPanels();$('clock').classList.remove('low')},
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
- ko(l,r){l=l?1:0;r=r||{};S.ph='end';clearInterval(timer);
+ say(i,k,n){if(!S)return;say(i?1:0,k==='smart'?1:-1,num(n)|0)},
+ lv(a){if(!S)return;S.lives=Array.isArray(a)?[num(a[0]),num(a[1])]:null;bars();if(S.lives&&(S.lives[0]<=0||S.lives[1]<=0))SFX.bad()},
+ ko(l,r){l=(l===-1||l==='-1')?-1:(l?1:0);r=r||{};S.ph='end';clearInterval(timer);
   const two=x=>[0,1].map(j=>Array.isArray(x)?x[j]:0);
   S.miss=two(r.miss).map(a=>Array.isArray(a)?a.map(x=>num(x)|0).filter(x=>x>=0&&x<BANK.length):[]);S.ok=two(r.ok).map(num);S.err=two(r.err).map(num);S.best=two(r.best).map(num);S.tm=two(r.tm).map(a=>Array.isArray(a)?a.map(num):[]);
-  $('F'+l).classList.remove('dizzy','hit');$('F'+l).classList.add('down');$('clock').textContent='–';$('clock').classList.remove('low');
-  SFX.ko();banner('K.O. !','stay',2600);later(()=>showEnd(1-l),1700)}};
+  {const ids=a=>Array.isArray(a)?a.map(x=>num(x)|0).filter(x=>x>=0&&x<BANK.length):[],R=two(r.right).map(ids),loc=S.mode==='solo'?[0]:S.mode==='online'?[meIdx()]:[0,1];
+   let m=loadMiss();for(const i of loc)m=m.filter(x=>!R[i].includes(x));for(const i of loc)for(const x of S.miss[i])if(!m.includes(x))m.push(x);saveMiss(m)}
+  if(l>=0){$('F'+l).classList.remove('dizzy','hit');$('F'+l).classList.add('down')}$('clock').textContent='–';$('clock').classList.remove('low');
+  SFX.ko();banner(l<0?'Égalité !':'K.O. !','stay',2600);later(()=>showEnd(l<0?-1:1-l),1700)}};
 
-function bars(){for(const i of [0,1]){$('hi'+i).style.width=S.hp[i]+'%';$('hb'+i).style.width=S.hp[i]+'%';$('c'+i).textContent=S.st[i]>=2?'x'+S.st[i]:''}for(const i of [0,1])drawF(i)}
+function bars(){for(const i of [0,1]){$('hi'+i).style.width=S.hp[i]+'%';$('hb'+i).style.width=S.hp[i]+'%';$('c'+i).textContent=S.st[i]>=2?'x'+S.st[i]:'';const L=S.lives,show=L&&!(S.mode==='solo'&&i===1),full=S.G&&S.G.lvl==='b'?1:3;$('lv'+i).innerHTML=show?'♥'.repeat(L[i])+'<s>'+'♥'.repeat(Math.max(0,full-L[i]))+'</s>':''}for(const i of [0,1])drawF(i)}
 
 function tick(){if(!S||S.ph!=='play')return;
  const r=S.lim-(performance.now()-S.t0)/1000,c=$('clock');c.textContent=Math.max(0,Math.ceil(r));c.classList.toggle('low',r<=3);
  if(r>0||guest())return;
  S.st=[0,0];fx('ban','Temps !','sm',900,'bad');
- for(const i of (S.mode==='solo'?[0]:[0,1]))if(S.fz[i]!==Infinity)S.miss[i].push(S.q.id);
- if(S.mode==='solo'){S.err[0]++;attack(1,S.dmg,'');reveal(5000)}else{fx('st',[0,0]);reveal(4500)}}
+ for(const i of (S.mode==='solo'?[0]:[0,1]))if(S.fz[i]!==Infinity){S.miss[i].push(S.q.id);hurt(i)}
+ if(S.mode==='solo'){S.err[0]++;attack(1,S.dmg,'');quip(0,'dumb');reveal(5000)}else{fx('st',[0,0]);reveal(4500)}}
 
 function showEnd(w){const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)+' s':'–',nm=S.names,m=S.mode,cols=m==='solo'?[0]:[0,1];
- $('et').textContent=m==='solo'?(w===0?'Victoire ! Le Stylo Rouge est K.O.':'Le Stylo Rouge gagne… Revanche ?'):m==='online'?(w===meIdx()?'Victoire ! Bien joué.':`${nm[w]} gagne… Revanche ?`):`Victoire : ${nm[w]} !`;
- const rows=[['Bonnes réponses',S.ok],['Erreurs',S.err],['Meilleur combo',S.best],['Temps moyen d’une bonne réponse',S.tm.map(avg)]];
+ $('et').textContent=w<0?'Égalité !':m==='solo'?(w===0?'Victoire ! Le Stylo Rouge est K.O.':'Le Stylo Rouge gagne… Revanche ?'):m==='online'?(w===meIdx()?'Victoire ! Bien joué.':`${nm[w]} gagne… Revanche ?`):`Victoire : ${nm[w]} !`;
+ const rows=[...(S.lives?[['Vies restantes',S.lives]]:[]),['Bonnes réponses',S.ok],['Erreurs',S.err],['Meilleur combo',S.best],['Temps moyen d’une bonne réponse',S.tm.map(avg)]];
  $('es').innerHTML=`<table>${m==='solo'?'':`<thead><tr><th></th>${cols.map(i=>`<th>${esc(nm[i])}</th>`).join('')}</tr></thead>`}<tbody>${rows.map(([l,v])=>`<tr><td>${l}</td>${cols.map(i=>`<td>${esc(v[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  const rv=cols.map(i=>{const ids=[...new Set(S.miss[i])];if(!ids.length)return `<h3>${m==='solo'?'':esc(nm[i])+' : '}aucune erreur, bravo !</h3>`;
   return `<h3>À revoir${m==='solo'?'':' · '+esc(nm[i])}</h3><ul class="rv">`+ids.map(id=>{const b=BANK[id];return `<li>${b.s?esc(b.s)+' → ':''}<b>${esc(b.o[0])}</b><small>${esc(b.e)}</small></li>`}).join('')+'</ul>'}).join('');

@@ -4,12 +4,21 @@ Un jeu de combat arcade pour réviser la grammaire française (niveau 10e) : cha
 
 **Jouer en ligne : https://emmanuelcazzato.github.io/gramm-clash/**
 
-## Thèmes (100 questions)
+## Thèmes (236 questions)
 
-- Homophones (a/à, et/est, on/ont, son/sont, ou/où, ces/ses/c'est/s'est, ce/se, la/là/l'a, peu/peut/peux, quand/quant, leur/leurs, sans/s'en)
-- Accord du participe passé (sans auxiliaire, avec être, avec avoir, verbes pronominaux)
-- Complément du nom
-- Figures de style (comparaison, métaphore, personnification, hyperbole, oxymore)
+- Homophones (a/à, et/est, on/ont, son/sont, ou/où, ces/ses/c'est/s'est, ce/se, la/là/l'a, peu/peut/peux, quand/quant/qu'en, leur/leurs, quel/qu'elle, ni/n'y, davantage/d'avantage, sans/s'en)
+- Accord du participe passé (sans auxiliaire, avec être, avec avoir et COD placé avant, verbes pronominaux, ci-joint, excepté)
+- Complément du nom (et comment le distinguer du COI et du complément circonstanciel)
+- Figures de style (comparaison, métaphore, personnification, hyperbole, oxymore, antithèse, litote, euphémisme, anaphore, chiasme)
+- Accords piégeux (sujet inversé ou éloigné, la plupart, couleurs composées, demi, nu)
+- Conjugaison (subjonctif après bien que, futur ou conditionnel, si + imparfait)
+- Classes et fonctions (attribut ou COD, complément d'agent, apposition, proposition relative)
+
+## Niveaux
+
+- **Normal** : le jeu habituel.
+- **Difficile** : temps réduit, phrases à deux pièges, 3 vies par joueur, combo qui rapporte de plus en plus mais retombe à zéro à la première erreur.
+- **Boss** : 10 questions tirées des erreurs enregistrées (liste « À revoir »), une seule vie.
 
 ## Pour apprendre, pas seulement jouer
 
