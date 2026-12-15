@@ -1,0 +1,128 @@
+# Gramm'Clash — Direction artistique
+
+Ce document fixe l'identité visuelle et sonore du jeu. Toute nouvelle page, tout personnage, tout effet doit le respecter.
+
+## 1. L'idée
+
+**Un duel littéraire, la nuit, sur le parvis d'une cathédrale.** Le décor est en pierre bleu-violet, éclairé par la lune et par deux projecteurs de théâtre qui découpent le centre de la scène. L'or sert d'accent : titres, combos, coups spéciaux, réponses justes. Les personnages viennent du domaine public de la littérature française. On les dessine à notre manière, sans jamais imiter une adaptation existante (Disney, comédies musicales, films).
+
+Trois exigences guident chaque choix :
+
+- **Lisible au fond d'une classe**, projeté sur un écran clair ou délavé.
+- **Lisible sur téléphone en portrait**, à deux joueurs face à face.
+- **Jamais d'information par la seule couleur.** Toute couleur s'accompagne d'une forme, d'une icône ou d'un mot.
+
+## 2. Palette (fixe)
+
+| Rôle | Nom | Hex | Usage |
+|---|---|---|---|
+| Fond profond | Nuit | `#0d0c24` | ciel haut, fond des panneaux |
+| Fond | Violet de vitrail | `#241f52` | ciel bas, cartes |
+| Surface | Pierre sombre | `#3a3570` | murs, bordures de panneaux |
+| Surface claire | Pierre de lune | `#8f8ab4` | arêtes de pierre, texte secondaire sur fond sombre |
+| Lumière | Lune | `#f4eed8` | texte principal, halos |
+| Accent | Or | `#f2c14e` | titres, focus, combo, bonne réponse (avec ✓) |
+| Accent sombre | Or brûlé | `#b07d14` | ombre des éléments dorés |
+| Danger | Cramoisi | `#d6344f` | erreur (avec ✗ et fissure), vie perdue |
+| Réussite | Vert-de-gris | `#36c29a` | bonne réponse (toujours avec ✓ et pulsation) |
+| Encre | Encre | `#0e0b1f` | tous les contours (4 px à l'échelle du sprite) |
+
+Chaque personnage a en plus **une couleur signature**, utilisée pour ses particules et sa traînée de combo (voir §6).
+
+Contrastes à respecter : texte Lune sur Violet ≥ 10:1 ; texte Encre sur Or ≥ 9:1 ; jamais de texte or sur pierre claire.
+
+## 3. Typographie (deux familles maximum)
+
+- **Display — Cinzel** (900 et 700), lettres d'inscription lapidaire. Pour : titre du jeu, noms des personnages, bannières (« K.O. », « Boss »), numéros de combo. Toujours en capitales, interlettrage +2 %.
+- **Lecture — Atkinson Hyperlegible** (400 et 700), conçue pour la lisibilité. Pour : questions, réponses, règles, menus, bulles.
+
+Échelle (téléphone → projection, via `clamp`) :
+
+| Élément | Taille |
+|---|---|
+| Titre du jeu | 40 → 72 px |
+| Bannière | 44 → 96 px |
+| Question | 20 → 38 px, gras |
+| Réponses | 16 → 24 px |
+| Règle | 16 → 22 px |
+| Bulles | 13 → 18 px |
+| Plancher absolu | 13 px |
+
+## 4. Espacements, rayons, traits
+
+- Espacements : multiples de 4 — `4, 8, 12, 16, 24, 32, 48`.
+- Rayons : `8` (touches, étiquettes), `14` (boutons, réponses), `22` (cartes, panneaux).
+- Contours : 4 px d'encre pour tout ce qui est illustré ; 2 px pour l'interface (bordures de cartes en Pierre sombre, Or au focus).
+- Ombres : une seule ombre « portée de BD », décalée de 0 × 6 px, opaque, couleur Encre à 60 %. Pas de flous mous sur l'interface.
+- Cibles tactiles : 48 px minimum.
+
+## 5. Décor
+
+Couches, de l'arrière vers l'avant :
+
+1. Ciel en dégradé Nuit → Violet, étoiles fixes.
+2. Lune pleine, en haut à gauche, avec halo.
+3. Façade de cathédrale : deux tours, rosace centrale (lueur dorée faible), blocs de pierre tracés en Pierre sombre, gargouilles en silhouette.
+4. Deux cônes de projecteur dorés, depuis les coins hauts, qui se croisent au centre de la scène.
+5. Sol : dalles de pierre en perspective, bord avant en Or brûlé (le « plateau »).
+
+Le décor ne bouge pas, sauf la lueur de la rosace et l'entrée des boss (projecteur unique, voir §8).
+
+## 6. Personnages
+
+### Style commun
+
+Bande dessinée : contours d'encre épais, aplats, une ombre portée par volume (côté gauche), un reflet (côté droit, celui de la lune), visages expressifs. Proportions trapues et lisibles en silhouette noire. Chaque personnage a **quatre poses cohérentes** : repos, attaque, touché, K.O. Tous sont tournés vers la droite ; celui de droite est retourné en miroir (le texte n'est jamais en miroir).
+
+### Roster
+
+| Personnage | Thème | Accessoire | Coup spécial (combo ×5) | Couleur signature |
+|---|---|---|---|---|
+| Quasimodo | Participe passé | cloche de bronze | onde sonore | bronze `#c98a2b` |
+| Cyrano | Figures de style | plume et rapière | tirade (rafale de ponctuation) | cramoisi `#a3233a` |
+| Tartuffe | Homophones | masque | le masque tombe | noir et violet |
+| Arsène Lupin | Accords piégeux | haut-de-forme, monocle | déguisement éclair | bleu nuit |
+| Gavroche | Conjugaison | casquette | barricade | gris pavé |
+| Esmeralda | Classes et fonctions | tambourin, chèvre Djali | danse tournoyante | rouge et or |
+| Milady | Boss Difficile | éventail, lettres cachetées | sceau de cire | bleu glacé |
+| Carmen | Boss final | éventail rouge, castagnettes | rideau rouge | rouge vif |
+| Candide | Accueil (entraînement) | bêche de jardin | — | vert jardin |
+| d'Artagnan | Accueil (débutant) | rapière, casaque | — | bleu mousquetaire |
+
+Interdits : reprendre la coiffure, les couleurs ou les costumes d'une adaptation connue (ex. pas de Quasimodo roux en tunique verte, pas de Esmeralda en robe violette de dessin animé).
+
+## 7. Animation et retour
+
+Règle d'or : **une conséquence visible en moins de 300 ms, puis la règle se lit au calme.**
+
+| Événement | Séquence | Durée |
+|---|---|---|
+| Bonne réponse | micro-gel 70 ms → bond de l'attaquant → recul de l'adversaire en écrasement-étirement → éclats de lettres et de ponctuation (couleur signature) → barre de vie : segment blanc qui fond avec retard → bulle de réplique → carte « règle » qui monte du bas | 0 → 1 200 ms |
+| Mauvaise réponse | secousse d'écran 150 ms → trébuchement → l'option choisie se fissure (✗) → la bonne pulse (✓) → réplique de l'adversaire → la question s'envole vers « À revoir » | 0 → 1 000 ms |
+| Combo ×2, ×3 | traînée lumineuse derrière l'attaquant, son qui monte d'un demi-ton | — |
+| Combo ×5 | coup spécial du personnage, plein écran, 900 ms | — |
+| Boss | noir, un projecteur, nom en Cinzel 96 px, réplique d'entrée, musique propre | 2 500 ms |
+| K.O. | chute comique, pages qui volent, puis bilan « À revoir » | 1 800 ms |
+
+Courbes : départs vifs (`cubic-bezier(.2,.8,.2,1)`), retours souples. Rien ne clignote plus de 3 fois par seconde.
+
+Réglages joueur, mémorisés : **Son** oui/non, **Vibration** oui/non (téléphones compatibles), **Animations réduites** oui/non. Par défaut, ce dernier suit `prefers-reduced-motion`. En mode réduit : pas de secousse, pas de gel, pas de particules. Les états restent visibles par icônes et textes.
+
+## 8. Son
+
+Sons courts (moins de 400 ms), synthétisés, désactivables : frappe, erreur, combo (note qui monte), K.O., entrée de boss. Chaque boss a un motif musical distinct.
+
+Voix : emplacements prévus pour des répliques enregistrées plus tard, avec le nom de fichier `voix/<personnage>-<évènement>-<n>.mp3` (évènements : `reussite`, `faute`, `marque`, `combo`, `defaite`, `entree`). Si le fichier manque, le jeu affiche seulement la bulle.
+
+## 9. Répliques
+
+- Le ton est piquant mais scolaire : **on se moque de l'erreur, jamais de l'élève**.
+- Le perdant parle en fautes volontaires ; le gagnant en français soutenu.
+- Toutes les répliques sont inventées pour le jeu. Aucune n'est présentée comme une citation réelle : les conseils des écrivains-coachs s'affichent sous la forme « Le coach Hugo te souffle : … », avec la mention « réplique inventée » dans l'écran d'aide.
+
+## 10. Pédagogie visible
+
+- **La règle passe avant le spectacle** : la carte règle reste lisible, sans effet par-dessus.
+- **Indice gradué** : trois niveaux (piste, règle, méthode), jamais la réponse. Chaque indice coûte un cran de combo, affiché sur le bouton.
+- **Mode prédiction** : l'élève écrit ou choisit la règle avant de voir les réponses.
+- **Erreurs** : visibles mais jamais humiliantes. Pas de rire enregistré, pas de mot dévalorisant.
