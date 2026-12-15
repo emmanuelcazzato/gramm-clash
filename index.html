@@ -355,7 +355,32 @@ html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:
 .tz{margin:4px 0 0;font-size:13px;color:var(--lune)}.bc:not(.diva) .tz{font-style:italic;opacity:.85}
 .bc.diva ul{margin:4px 0 0;padding-left:16px;font-size:14px;color:#ffd1ec}.bc.diva li{margin:2px 0}
 @media(max-width:600px){.bossp{grid-template-columns:1fr}.bc:not(.diva) .tz{display:none}}
+
+/* ===== planches dessinées : vie en continu, réaction, tension, coachs */
+.spr{animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 95%}
+.f1 .spr{animation-delay:-1.3s}
+@keyframes breathe{0%,100%{translate:0 0;rotate:-.7deg;scale:1 1}35%{translate:0 -6px;rotate:.8deg;scale:1.012 .996}65%{translate:0 -2px;rotate:-.3deg;scale:.998 1.008}}
+.fighter.pick .spr{animation:pickhop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pickhop{30%{translate:0 -14px;scale:.97 1.04}60%{translate:0 0;scale:1.03 .97}}
+.stage.tense .spr{animation:breathe .9s ease-in-out infinite,shiver .14s linear infinite}
+@keyframes shiver{50%{translate:1.5px 0}}
+.stage.tense .fighter:not(.down) .fx::before{content:'💧';position:absolute;top:8%;left:58%;font-size:clamp(14px,1.6vw,22px);animation:sweat 1s ease-in infinite;pointer-events:none}
+.f1 .fx{position:absolute;inset:0}.f0 .fx{position:absolute;inset:0}
+@keyframes sweat{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:4px 22px}}
+.fighter.dizzy .spr{animation:wob .4s infinite alternate}
+.fighter.hit .spr{animation:squash .5s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+.fighter.stum .spr{animation:stum .5s ease-out}
+.stage.frz .spr{animation-play-state:paused}
+html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.tense .fx::before{display:none}
+#rule .cch{display:flex;gap:10px;align-items:flex-end;margin:-4px 0 6px}
+#rule .cfig{width:88px;height:116px;flex:none}#rule .cfig svg{width:100%;height:100%}
+#rule .cbub{position:relative;flex:1;background:var(--lune);color:var(--encre);border:3px solid var(--encre);border-radius:14px;padding:6px 10px;font:700 .82em/1.3 'Atkinson Hyperlegible',sans-serif;margin-bottom:34px}
+#rule .cbub::after{content:'';position:absolute;left:-11px;bottom:10px;width:14px;height:14px;background:var(--lune);border-left:3px solid var(--encre);border-bottom:3px solid var(--encre);rotate:45deg}
+#rule .cbub b{display:block;font:900 12px Cinzel,Georgia,serif;color:#5a3519}
+#rule .cbub small{display:block;font-weight:400;font-size:11px;opacity:.75;margin-top:2px}
+.hint .hc{float:left;width:42px;height:56px;margin:0 8px 2px 0}.hint .hc svg{width:100%;height:100%}.hint::after{content:'';display:block;clear:both}
 </style>
+<script src="sprites/poses.js"></script>
 </head>
 <body>
 <div class="stage" id="stage">
@@ -370,7 +395,7 @@ html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:
     <div class="q" id="q" aria-live="polite"><p class="qp" id="qp">Prêts ?</p><p class="qv" id="qv">Homophones, participe passé, complément du nom, figures de style</p><p class="qr" id="qr"></p></div>
     <div class="fighter f0" id="F0"><div class="spr"></div><div class="fx"></div></div>
     <div class="fighter f1" id="F1"><div class="spr"></div><div class="fx"></div></div>
-    <div id="rule" hidden><span class="lbl">Règle</span><span id="ruleT"></span><p id="coach"></p></div>
+    <div id="rule" hidden><div class="cch" id="cch"></div><span class="lbl">Règle</span><span id="ruleT"></span><p id="coach"></p></div>
   </section>
   <footer class="ctrl">
     <div class="pan" id="P0"></div>
@@ -857,6 +882,15 @@ function diva(pose) {
 }
 
 Object.assign(CHARS, { tartuffe, lupin, gavroche, esmeralda, milady, carmen, candide, dartagnan, diva });
+// ---------------------------------------------------------------- PLANCHES DESSINÉES (validées)
+// Poses découpées sur fond transparent (sprites/*.webp, manifeste sprites/poses.js), comme Bit Clash.
+// Elles remplacent les SVG ; Quasimodo reste en SVG en attendant sa planche. Échelle commune : repos = 480 px → 230 unités.
+const GCP=window.GCPOSES||{},PMAP={idle:'repos',attack:'attaque',hit:'touche',ko:'ko'},SPK=230/480;
+function sprImg(id,p){const P=GCP[id][p],s=SPK;return `<image href="sprites/${P.f}" x="${(130-P.ax*s).toFixed(1)}" y="${(262-P.ay*s).toFixed(1)}" width="${(P.w*s).toFixed(1)}" height="${(P.h*s).toFixed(1)}" preserveAspectRatio="none"/>`}
+for(const id of ['cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan','milady','carmen','diva'])
+ if(GCP[id]&&GCP[id].attaque)CHARS[id]=pose=>wrap(`<ellipse cx="130" cy="262" rx="${pose==='ko'?110:58}" ry="8" fill="rgba(0,0,0,.4)"/>`+sprImg(id,PMAP[pose]||'repos'));
+// Écrivains coachs : repos, encourage, erreur, bravo
+function coachSvg(id,p){const P=GCP[id]&&GCP[id][p];if(!P)return '';return `<svg viewBox="0 0 ${P.w} ${P.h}" aria-hidden="true"><image href="sprites/${P.f}" width="${P.w}" height="${P.h}"/></svg>`}
 
 
 </script>
@@ -1284,13 +1318,26 @@ const RO={
    subcombo:['Doucement, pookie de la grammaire, doucement.','Trois de suite ? Calme-toi, c\'est MON concert.','Tu enchaînes comme un tube de l\'été. C\'est vexant.'],
    ok:['Accord parfait. Applaudissements, merci, merci.','Ça, c\'est ce qu\'on appelle une performance.'],faute:['Même les divas ratent une note. Je reprends du début.'],
    defaite:['Je pars, mais mon flow reste dans ta tête.','Rideau. Mais je reviens en tournée : révise tes accords.','Je m\'incline… avec style, évidemment.']}}};
-for(const k in RO)RO[k].id=k;
+for(const k in RO){RO[k].id=k;const P=GCP[k]&&GCP[k].repos;if(P&&GCP[k].attaque)RO[k].head={x:+(130+(P.hx-P.ax)*SPK).toFixed(1),y:+(262-P.ay*SPK+20).toFixed(1)}}
 const UNL=()=>{try{const a=JSON.parse(localStorage.getItem('grammclash-unlock')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const unlock=id=>{const a=UNL();if(a.includes(id))return false;a.push(id);try{localStorage.setItem('grammclash-unlock',JSON.stringify(a))}catch(e){}return true};
 const PLAY=()=>['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan',...(UNL().includes('diva')?['diva']:[])];
 const CH=[RO.quasimodo,RO.cyrano];
 const soloFoe=G=>G.lvl==='h'?'milady':G.lvl==='b'?(G.boss==='diva'?'diva':'carmen'):null;
 // Écrivains-coachs : répliques inventées, dans l'esprit de chaque auteur (jamais de vraies citations)
+// Écrivains coachs. Répliques inventées « dans l'esprit de » chaque auteur, jamais de vraies citations.
+const COA={hugo:{nm:'Victor Hugo',err:['Un accord héroïque commence par regarder le sujet en face.','Même la plus petite faute a droit à une seconde chance : relis, et relève-toi.'],ok:['Magnifique ! Notre-Dame en sonne encore.','Voilà une phrase qui mérite d’être gravée dans la pierre.']},
+ moliere:{nm:'Molière',err:['Les homophones sont des Tartuffe : démasque-les avant qu’ils parlent.','Une faute démasquée ne fait plus peur à personne.'],ok:['Bravo ! Voilà une réplique qui mérite le rideau.','Le public est debout : ta réponse a fait salle comble.']},
+ voltaire:{nm:'Voltaire',err:['Doute du mot qui paraît évident : vérifie-le avec la règle.','Chaque erreur nous instruit : cultivons nos accords.'],ok:['Tout est pour le mieux dans la meilleure des réponses !','Voilà de la raison bien employée.']},
+ dumas:{nm:'Alexandre Dumas',err:['Un duel se gagne à la préparation : relis la règle, puis frappe.','Un mousquetaire tombe, se relève et retourne au combat.'],ok:['Touché ! Un pour tous, et cette réponse pour toi.','Quelle botte ! Même d’Artagnan n’aurait pas mieux fait.']},
+ rostand:{nm:'Edmond Rostand',err:['Une figure de style, c’est du panache : cherche ce qui brille dans la phrase.','Une rime ratée ? On la reprend, avec panache.'],ok:['Quel panache ! La plume approuve.','Touché ! Et avec élégance, s’il vous plaît.']},
+ merimee:{nm:'Prosper Mérimée',err:['Ne te laisse pas charmer par la première réponse : regarde ce qu’elle cache.','Prends garde : le piège avait l’air si joli.'],ok:['Juste et élégant : Séville applaudit.','Juste du premier coup : un vrai coup d’éventail.']},
+ leblanc:{nm:'Maurice Leblanc',err:['Comme un détective : relève les indices (sujet, auxiliaire, COD) avant d’accuser une réponse.','Le coupable était déguisé. Regarde mieux les indices.'],ok:['Affaire résolue ! Tu as démasqué le coupable.','Élégant comme un gentleman, précis comme un détective.']},
+ flaubert:{nm:'Gustave Flaubert',err:['Cherche le mot juste : chaque mot a une fonction précise.','Relis la phrase à voix haute : le mot faux se trahit à l’oreille.'],ok:['Le mot juste ! Je pourrais le relire cent fois.','Précis, net, exact : du travail d’orfèvre.']},
+ baudelaire:{nm:'Charles Baudelaire',err:['Écoute la musique de la phrase : une faute d’accord sonne faux.','Même une fausse note peut devenir une leçon.'],ok:['Accord parfait : le sujet et le verbe se répondent.','Luxe, calme et bonne réponse.']}};
+const COACH_TH={h:'moliere',p:'hugo',c:'voltaire',f:'rostand',a:'leblanc',j:'dumas',k:'flaubert'},COACH_BOSS={carmen:'merimee',diva:'baudelaire',milady:'dumas'};
+const coachFor=b=>(S&&S.mode==='solo'&&COACH_BOSS[CH[1].id])||COACH_TH[b.t]||'hugo';
+const pick1=a=>a[Math.floor(Math.random()*a.length)];
 const COACH={h:['Molière','Les homophones sont des Tartuffe : démasque-les avant qu\'ils parlent.'],p:['Zola','Observe le détail : c\'est là que la faute se cache, et que la vérité se voit.'],
  a:['Hugo','Un accord héroïque commence par regarder le sujet en face.'],j:['Colette','Écoute la phrase : l\'oreille entend souvent la faute avant l\'œil.'],
  k:['George Sand','Chaque mot a sa classe et sa place, comme chaque être son rôle.'],c:['George Sand','Chaque mot a sa classe et sa place, comme chaque être son rôle.'],
@@ -1353,7 +1400,9 @@ function bossIntro(c){const o=$('bossov'),nm=c?c.nm:BOSS.nm,ln=c?c.lines.entree[
 function showRule(coach){const b=BANK[S.q.id],r=$('rule'),c=COACH[b.t];
  $('ruleT').innerHTML=`<span class="ok">✓ Réponse : <b>${esc(b.o[0])}</b></span> ${esc(b.e)}`;
  {const me=S.mode==='solo'?0:S.mode==='online'?meIdx():-1,po=me>=0&&S.G.pred?predOk(me):null;$('ruleT').insertAdjacentHTML('beforeend',(po!==null?`<span class="prd ${po?'y':'n'}">Ta prédiction « ${esc(S.pred[me])} » : ${po?'juste, bravo !':'différente : compare-la avec la règle.'}</span>`:'')+(b.pg?`<span class="prd pg">Piège assumé : ${S.qerr?'tomber dedans fait partie de l’apprentissage.':'bien déjoué !'}</span>`:'')+(b.tr?`<span class="prd tr">Transfert : même règle, ${esc(b.ctx)}.</span>`:''))}
- $('coach').innerHTML=coach&&c?`Le coach ${esc(c[0])} te souffle : « ${esc(c[1])} » <small>Réplique inventée, dans l'esprit de ${esc(c[0])}.</small>`:'';
+ {const cid=coachFor(b),C=COA[cid],err=!!S.qerr,line=pick1(err?C.err:C.ok);
+  $('cch').innerHTML=`<div class="cfig">${coachSvg(cid,err?'erreur':'bravo')}</div><div class="cbub"><b>${esc(C.nm)}</b> « ${esc(line)} »<small>Réplique inventée, dans l'esprit de ${esc(C.nm)}.</small></div>`}
+ $('coach').innerHTML='';
  r.hidden=false;r.classList.remove('up');void r.offsetWidth;r.classList.add('up')}
 
 {let h='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0c24"/><stop offset="1" stop-color="#2c2663"/></linearGradient>'+
@@ -1429,7 +1478,7 @@ function hintText(i){const b=BANK[S.q.id],n=S.hint[i];if(!n)return '';
  const out=[HINT1[b.t]||''];
  if(n>=2){let h2=HINT2[b.t]||'';if(b.t==='h'){const w=[...new Set(b.o.flatMap(x=>x.split(' / ')).map(x=>x.toLowerCase()))].map(x=>TEST[x]).filter(Boolean);if(w.length)h2='Teste : '+w.join(' · ')}out.push(h2)}
  if(n>=3)out.push(S.elim[i]>=0?'Une mauvaise réponse a été retirée.':'Relis la phrase à voix basse avec chaque réponse.');
- return out.map((x,k)=>`<p><b>Indice ${k+1}</b> ${esc(x)}</p>`).join('')}
+ const cid=coachFor(b);return `<span class="hc" title="${esc(COA[cid].nm)}">${coachSvg(cid,'encourage')}</span>`+out.map((x,k)=>`<p><b>Indice ${k+1}</b> ${esc(x)}</p>`).join('')}
 function payHint(i){if(!S)return;if(S.st[i]>0)S.st[i]--;else S.debt[i]=(S.debt[i]||0)+1;S.hintN[i]=(S.hintN[i]||0)+1;fx('st',S.st.slice())}
 function useHint(i){if(!S||S.ph!=='play'||!S.G.hint||S.fz[i]>performance.now())return;if(S.G.pred&&!S.eng[i])return;if(S.hint[i]>=hmax(i))return;
  S.hint[i]++;
@@ -1440,7 +1489,8 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/[’`´]/g,"
 const ALIAS={'cdn':'complément du nom','cc':'complément circonstanciel','coi':'coi','cod':'cod','compa':'comparaison','perso':'personnification'};
 function predOk(i){const p=norm(S.pred[i]);if(!p)return null;const b=BANK[S.q.id],c=norm(b.o[0]),pp=ALIAS[p]||p;
  return pp===c||pp===c.replace(/ \/ /g,' ')||pp===parts(b).map(norm).join(' ')?1:0}
-function engage(i,c){if(!S||S.ph!=='play'||S.eng[i])return;const inp=$('P'+i).querySelector('.pin');if(inp)S.pred[i]=inp.value.trim().slice(0,40);
+function react(i){const f=$('F'+i);if(!f||RM())return;f.classList.remove('pick');void f.offsetWidth;f.classList.add('pick');setTimeout(()=>f.classList.remove('pick'),420)}
+function engage(i,c){if(!S||S.ph!=='play'||S.eng[i])return;react(i);const inp=$('P'+i).querySelector('.pin');if(inp)S.pred[i]=inp.value.trim().slice(0,40);
  S.eng[i]=true;S.conf[i]=c;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();SFX.tick();drawPanels()}
 function predHTML(i,t){const solo=S.mode==='solo';
  return `<div class="pred"><p><b>Prédis avant de voir les choix.</b> ${solo?'Écris ta réponse (facultatif), puis engage-toi :':'Trouve la réponse dans ta tête, puis engage-toi :'}</p>
@@ -1573,7 +1623,7 @@ function nextQ(){
  const lp=lim+(S.G.pred?8:0);S.used.push(id);{const b=BANK[id];if(b.tr)fx('ban','Transfert !','sm',1000);else if(b.pg)fx('ban','Piège assumé !','sm',1200)}
  if(S.mode==='online')send({t:'q',q,lim:lp});
  showQ(q,lp)}
-function showQ(q,lim){S.q=q;S.fz=[0,0];S.pick=[-1,-1];S.lim=lim;S.t0=performance.now();S.ph='play';S.qerr=false;$('rule').hidden=true;S.qc=(S.qc||0)+1;S.eng=[false,false];S.conf=[null,null];S.pred=['',''];S.hint=[0,0];S.elim=[-1,-1];S.gAns=null;S.gAt=0;
+function showQ(q,lim){S.q=q;S.fz=[0,0];S.pick=[-1,-1];S.lim=lim;S.t0=performance.now();S.ph='play';S.qerr=false;$('rule').hidden=true;$('stage').classList.remove('tense');S.qc=(S.qc||0)+1;S.eng=[false,false];S.conf=[null,null];S.pred=['',''];S.hint=[0,0];S.elim=[-1,-1];S.gAns=null;S.gAt=0;
  for(const i of [0,1]){$('F'+i).classList.remove('dizzy');$('P'+i).classList.remove('stun')}
  drawQ(false);drawPanels()}
 
@@ -1601,7 +1651,7 @@ function drawPanels(){for(const i of [0,1])if(!$('P'+i).hidden)$('P'+i).innerHTM
 function act(i,k){
  if(!S||S.ph!=='play'||!S.q||S.fz[i]>performance.now())return;
  if(S.G.pred&&!S.eng[i]){engage(i,null);return}if(S.elim[i]===k)return;
- const a=S.q.ord[k];if(a==null)return;
+ const a=S.q.ord[k];if(a==null)return;react(i);
  if(guest()){S.gAns=a;S.gAt=performance.now();send({t:'ans',a});S.fz[i]=performance.now()+500;return}
  submit(i,a)}
 
@@ -1641,7 +1691,7 @@ const FX={
  boss(){bossIntro()},
  stun(i,st,k){i=i?1:0;S.st=[num(st[0]),num(st[1])];bars();
   S.fz[i]=Infinity;S.pick[i]=num(k)|0;$('F'+i).classList.add('dizzy');$('P'+i).classList.add('stun');drawPanels();FX.err(i,k)},
- reveal(c){if(guest()&&S.ph==='play')logQ(meIdx(),S.gAns==null?-1:S.gAns===0?1:0);S.ph='reveal';drawQ(true);for(const i of [0,1])$('P'+i).classList.remove('stun');drawPanels();$('clock').classList.remove('low');showRule(!!c)},
+ reveal(c){$('stage').classList.remove('tense');if(guest()&&S.ph==='play')logQ(meIdx(),S.gAns==null?-1:S.gAns===0?1:0);S.ph='reveal';drawQ(true);for(const i of [0,1])$('P'+i).classList.remove('stun');drawPanels();$('clock').classList.remove('low');showRule(!!c)},
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
  say(i,k,n){if(!S)return;if(!['ok','marque','faute','combo','defaite','smart','dumb','contre','subcombo','entree','piege'].includes(k))return;say(i?1:0,k,num(n)|0)},
@@ -1657,7 +1707,7 @@ const FX={
 function bars(){for(const i of [0,1]){$('hi'+i).style.width=S.hp[i]+'%';$('hb'+i).style.width=S.hp[i]+'%';$('c'+i).textContent=S.st[i]>=2?'x'+S.st[i]:'';const L=S.lives,show=L&&!(S.mode==='solo'&&i===1),full=S.G&&S.G.lvl==='b'?1:3;$('lv'+i).innerHTML=show?'♥'.repeat(L[i])+'<s>'+'♥'.repeat(Math.max(0,full-L[i]))+'</s>':''}for(const i of [0,1])drawF(i)}
 
 function tick(){if(!S||S.ph!=='play')return;
- const r=S.lim-(performance.now()-S.t0)/1000,c=$('clock');c.textContent=Math.max(0,Math.ceil(r));c.classList.toggle('low',r<=3);
+ const r=S.lim-(performance.now()-S.t0)/1000,c=$('clock');c.textContent=Math.max(0,Math.ceil(r));c.classList.toggle('low',r<=3);$('stage').classList.toggle('tense',r<=Math.max(4,S.lim*.3));
  if(r>0||guest())return;
  S.st=[0,0];fx('ban','Temps !','sm',900,'bad');
  for(const i of (S.mode==='solo'?[0]:[0,1]))if(S.fz[i]!==Infinity){S.miss[i].push(S.q.id);hurt(i);logQ(i,-1)}
