@@ -169,21 +169,15 @@ Entre deux duels (Revanche ou nouveau combat depuis le menu, jamais pendant un c
 
 Bouton « Passer › » à tout moment (ou Échap / Entrée au clavier). 14 posts dans la banque, tirés au hasard.
 
-## Visages animés (rigs OpenBone)
+## Médaillons et corps (correction honnête, 15 décembre soir)
 
-Planches en couches d'Emmanuel (15 décembre), découpées et montées en rigs **OpenBone** (licence MIT), exportés en atlas WebP + JSON dans `faces/`. Le lecteur web OpenBone est embarqué (`faces/openbone-player.js`, licence dans `faces/LICENSE-openbone.txt`) : aucun appel extérieur, zéro token.
-
-- **Couches** (tête vierge + blancs, pupilles, paupières mi-closes et fermées, bouches fermée/parole/panique, sourcils neutre/inquiet/content, têtes lauriers et bonnet d'âne) : Quasimodo, Cyrano, Tartuffe, Arsène Lupin, Milady, Carmen, La Diva ; coachs Hugo, Molière, Voltaire, Dumas, Rostand, Leblanc, Baudelaire.
-- **Visages entiers** (on change d'expression image par image) : Gavroche, Esmeralda, Candide, d'Artagnan ; coachs Mérimée, Flaubert.
-- 20 personnages sur 20 animés (planches régénérées du 15 décembre au soir pour Cyrano, Lupin, La Diva, Voltaire, Rostand). Têtes manquantes intégrées le 15 décembre au soir : Cyrano lauriers autour du chapeau à plume, Lupin bonnet d'âne à longues oreilles (monocle conservé), rigs et atlas mis à jour, transitions tenue 0/1/2 complètes pour les deux.
-
-Machine à états `visage` : entrées `talk` (la bouche parle tant que la bulle est affichée), `mood` (0 calme, 1 inquiet, 2 panique, 3 soulagé), `tenue` (0 normal, 1 lauriers, 2 bonnet d'âne), `lookX`/`lookY` (regard). Clignement automatique. Le stress monte quand la vie baisse et quand le chrono passe sous 30 % (panique sous 3 s) ; un coup reçu fait paniquer un instant, un coup porté soulage. Lauriers à 15 points d'avance, bonnet d'âne à 40 de retard ; en fin de partie, lauriers et soulagement pour le gagnant, bonnet d'âne pour le perdant.
-
-Où : médaillons ronds sous chaque barre de vie pendant le duel, portraits de l'écran « Choisis ton duelliste », coach de la carte Règle (il parle pendant sa bulle, inquiet après une erreur, content après une bonne réponse).
-
+Les visages animés en surcouche (yeux blancs, pupilles, paupières, bouche superposés au sprite, rigs OpenBone en médaillon) étaient ratés, notamment Candide et La Diva : **retirés, arrêt du bricolage**.
+- **Médaillon** : image **fixe** taillée dans le sprite en pied (pose repos) du même personnage, même costume, aucune déformation, aucun œil ni bouche superposés, aucune animation de visage. Coach de la carte Règle : même principe.
+- **Corps animés en code**, réutilisable pour tous, zéro génération ensuite : respiration, balancement, saut à la réponse, tension, attaque, touché, trébuchement, K.O., victoire qui saute, défaite affaissée. Les poses victoire (lauriers dessinés) et défaite (bonnet d'âne dessiné) restent celles des sprites.
+- Les fichiers `faces/` (rigs OpenBone) ne sont plus chargés par le jeu.
 
 ## 15 décembre soir — visages et corps animés, Instagrammaire
-- Rigs OpenBone recalibrés : tête taillée dans le sprite du personnage lui-même (même costume), pièces paupières/pupilles/sourcils/bouches redessinées propres, lecteur MIT, machines à états talk/mood/tenue/lookX/lookY. Médaillons en OpenBone, overlay visage mesuré sur le corps en pied.
+- Visages en surcouche retirés (ratés) : médaillons fixes taillés dans le sprite en pied, aucune animation de visage.
 - Corps animés en code réutilisable, zéro génération ensuite : respiration, balancement, saut à la réponse, tension, attaque, touché, trébuchement, K.O., victoire qui saute, défaite affaissée.
 - Poses victoire/défaite en pied pour Quasimodo, Cyrano, Tartuffe, Milady, Carmen, La Diva (Carmen victoire : repos en pied + lauriers dessinés, génération refusée par l'outil).
 - Interlude Instagrammaire (pas Insta-grammaire) : une info à la fois, bouton Suivant, Passer toujours visible, notifications vivantes (cœur, la prof a liké, mention), logo original dégradé appareil photo stylisé + texte Instagrammaire, aucun logo Instagram copié.

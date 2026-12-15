@@ -410,11 +410,7 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
 .hud>.l .fc{left:0}.hud>.r .fc{right:0}.fc canvas,.fcm canvas{width:100%;height:100%;display:block}.fc svg,.fcm svg{width:100%;height:100%}
 .fcm{width:100%;height:100%;position:relative;overflow:hidden;border-radius:50%}
 .fc img,.fcm img{position:absolute;max-width:none;pointer-events:none}
-.fcm.talk img{animation:fctalk .28s ease-in-out infinite alternate}
-.fcm.panic img{animation:fcpanic .12s linear infinite}
-@keyframes fctalk{from{translate:0 0}to{translate:0 -2.5%}}
-@keyframes fcpanic{0%{translate:-1.5% 0}50%{translate:1.5% .8%}100%{translate:-1.5% 0}}
-.rm .fcm.talk img,.rm .fcm.panic img{animation:none}
+/* Médaillon : image fixe, aucune animation de visage. */
 #rule .cfig.face{width:92px;height:92px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4a3d86,#1a1430 75%);border:3px solid var(--or,#f2c14e);align-self:center;margin-bottom:30px}
 .chp .fcm{display:block;width:100%;height:100%}
 .hint .hc{float:left;width:42px;height:56px;margin:0 8px 2px 0}.hint .hc svg{width:100%;height:100%}.hint::after{content:'';display:block;clear:both}
@@ -433,24 +429,8 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
 .chcard.lock .chp i{position:absolute;left:50%;top:50%;translate:-50% -50%;font:900 34px Cinzel,Georgia,serif;font-style:normal;color:#ff4fb3;-webkit-text-stroke:2px var(--encre)}
 @media(max-width:600px){.chgrid{grid-template-columns:1fr 1fr}.chcard .chp{width:74px;height:104px}.chcard .bio{font-size:12px}}
 
-/* ===== corps + visages animés en code, tous personnages, zéro génération ===== */
-.spr{position:relative}
-.spr .fov{pointer-events:none}
-.fov .flid{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0);animation:blink 3.9s infinite}
-.f1 .fov .flid{animation-delay:-1.7s}
-@keyframes blink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
-.fov .fpup{transform:translate(calc(var(--lx,0)*2.2px),calc(var(--ly,0)*1.6px));transition:transform .18s}
-.fov .fmouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.12);opacity:0}
-.talk .fov .fmouth,.fcm.talk .fov .fmouth{opacity:1;animation:mouthTalk .17s ease-in-out infinite alternate}
-@keyframes mouthTalk{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
-.mood2 .fov .fmouth,.fcm.panic .fov .fmouth{opacity:1;animation:mouthPanic .11s linear infinite}
-@keyframes mouthPanic{0%{transform:scale(1,1.15) translateX(-.6px)}50%{transform:scale(1.12,1.3) translateX(.6px)}100%{transform:scale(1,1.15) translateX(-.6px)}}
-.fov .fbrow,.fov .fsmile,.fov .fsweat{opacity:0;transition:opacity .2s}
-.mood1 .fov .fbrow,.mood2 .fov .fbrow,.fcm.panic .fov .fbrow{opacity:1}
-.mood2 .fov .fsweat,.fcm.panic .fov .fsweat{opacity:1;animation:sweatDrop .8s ease-in infinite}
-@keyframes sweatDrop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(7px);opacity:0}}
-.mood3 .fov .fsmile{opacity:1}
-.mood3 .fov .flid{animation:none;transform:scaleY(.55)}
+/* ===== corps animés en code, tous personnages, zéro génération.
+   Aucune surcouche visage : ni yeux, ni bouche, ni paupières superposés. ===== */
 /* corps : respiration + balancement en continu, plus vivant */
 .spr{animation:bodyIdle 2.4s ease-in-out infinite;transform-origin:50% 96%}
 .f1 .spr{animation-delay:-1.2s}
@@ -477,27 +457,11 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
 .f1.down .spr{animation-name:bodyKoR}
 @keyframes bodyKo{60%{rotate:-72deg;translate:-18% 8%}82%{rotate:-84deg;translate:-22% 13%}100%{rotate:-80deg;translate:-21% 12%}}
 @keyframes bodyKoR{60%{rotate:72deg;translate:18% 8%}82%{rotate:84deg;translate:22% 13%}100%{rotate:80deg;translate:21% 12%}}
-html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
+html.rm .spr{animation:none!important}
 
 
-/* ===== corps + visages animés en code, tous personnages, zéro génération ===== */
-.spr{position:relative}
-.spr .fov{pointer-events:none}
-.fov .flid{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0);animation:blink 3.9s infinite}
-.f1 .fov .flid{animation-delay:-1.7s}
-@keyframes blink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
-.fov .fpup{transform:translate(calc(var(--lx,0)*2.2px),calc(var(--ly,0)*1.6px));transition:transform .18s}
-.fov .fmouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.12);opacity:0}
-.talk .fov .fmouth,.fcm.talk .fov .fmouth{opacity:1;animation:mouthTalk .17s ease-in-out infinite alternate}
-@keyframes mouthTalk{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
-.mood2 .fov .fmouth,.fcm.panic .fov .fmouth{opacity:1;animation:mouthPanic .11s linear infinite}
-@keyframes mouthPanic{0%{transform:scale(1,1.15) translateX(-.6px)}50%{transform:scale(1.12,1.3) translateX(.6px)}100%{transform:scale(1,1.15) translateX(-.6px)}}
-.fov .fbrow,.fov .fsmile,.fov .fsweat{opacity:0;transition:opacity .2s}
-.mood1 .fov .fbrow,.mood2 .fov .fbrow,.fcm.panic .fov .fbrow{opacity:1}
-.mood2 .fov .fsweat,.fcm.panic .fov .fsweat{opacity:1;animation:sweatDrop .8s ease-in infinite}
-@keyframes sweatDrop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(7px);opacity:0}}
-.mood3 .fov .fsmile{opacity:1}
-.mood3 .fov .flid{animation:none;transform:scaleY(.55)}
+/* ===== corps animés en code, tous personnages, zéro génération.
+   Aucune surcouche visage : ni yeux, ni bouche, ni paupières superposés. ===== */
 /* corps : respiration + balancement en continu, plus vivant */
 .spr{animation:bodyIdle 2.4s ease-in-out infinite;transform-origin:50% 96%}
 .f1 .spr{animation-delay:-1.2s}
@@ -524,7 +488,7 @@ html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
 .f1.down .spr{animation-name:bodyKoR}
 @keyframes bodyKo{60%{rotate:-72deg;translate:-18% 8%}82%{rotate:-84deg;translate:-22% 13%}100%{rotate:-80deg;translate:-21% 12%}}
 @keyframes bodyKoR{60%{rotate:72deg;translate:18% 8%}82%{rotate:84deg;translate:22% 13%}100%{rotate:80deg;translate:21% 12%}}
-html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
+html.rm .spr{animation:none!important}
 
 
 .iglogo{display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
@@ -588,7 +552,6 @@ html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
 }
 </style>
 <script src="sprites/poses.js"></script>
-<script src="faces/openbone-player.js"></script>
 </head>
 <body>
 <div class="stage" id="stage">
@@ -1571,10 +1534,7 @@ function overlay_old(i,L){const h=CH[i].head,x=h.x,y=h.y,ink='#0e0b1f';
 const lvl=i=>{const df=S.hp[i]-S.hp[1-i];return df>=40?2:df>=15?1:df<=-40?-2:df<=-15?-1:0};
 function drawF(i){const f=$('F'+i),p0=f.dataset.pose||'idle',L=S&&p0!=='ko'?lvl(i):0,G=GCP[CH[i].id]||{},p=p0==='idle'&&L>=1&&G.victoire?'win':p0==='idle'&&L<=-2&&G.defaite?'lose':p0,key=p+CH[i].id;if(f.dataset.k===key)return;f.dataset.k=key;
  f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=CHARS[CH[i].id](p);
- f.classList.toggle('winpose',p==='win');f.classList.toggle('losepose',p==='lose');
- const sp=f.querySelector('.spr svg'),G2=GCP[CH[i].id]||{},pp=PMAP[p];
- if(sp&&G2[pp]&&['repos','victoire','defaite'].includes(pp)){const P2=G2[pp],s2=SPK;
-  sp.insertAdjacentHTML('beforeend',faceOverlay(CH[i].id,pp,pt=>[130+(pt[0]*P2.w-P2.ax)*s2,262+(pt[1]*P2.h-P2.ay)*s2]))}}
+ f.classList.toggle('winpose',p==='win');f.classList.toggle('losepose',p==='lose')}
 function setPose(i,p,ms){const f=$('F'+i);if(f.dataset.pose==='ko'&&p!=='idle'&&p!=='ko')return;f.dataset.pose=p;drawF(i);
  if(ms){const s=S;setTimeout(()=>{if(S===s&&f.dataset.pose===p&&p!=='ko'){f.dataset.pose='idle';drawF(i)}},ms)}}
 
@@ -2011,108 +1971,33 @@ $('igSkip').addEventListener('click',igEnd);
 $('igNext').addEventListener('click',igStep);
 function goDuel(){if(DUELS>0&&cfg.mode!=='online'&&(!S||S.mode!=='online'))interlude(()=>start());else start()}
 
-// Coordonnées yeux/bouche mesurées sur les sprites (fraction 0..1 de la pose), peau échantillonnée.
-// Animation 100% code, réutilisable pour tous les personnages, zéro génération ensuite.
-const FACEPT={
-quasimodo:{repos:[[.82,.185],[.84,.325]],skin:'#e8b48c'},
-cyrano:{repos:[[.425,.165],[.565,.155],[.48,.245]],skin:'#f0c09a'},
-tartuffe:{repos:[[.628,.078],[.712,.086],[.676,.134]],victoire:[[.518,.315],[.618,.302],[.58,.388]],skin:'#f2c9a4'},
-lupin:{repos:[[.462,.227],[.548,.218],[.5,.285]],victoire:[[.51,.232],[.595,.218],[.562,.293]],defaite:[[.60,.325],[.655,.34],[.602,.398]],skin:'#f4cfa8'},
-gavroche:{repos:[[.512,.204],[.658,.193],[.60,.283]],victoire:[[.438,.26],[.598,.257],[.522,.33]],defaite:[[.483,.372],[.665,.378],[.585,.432]],skin:'#f6cfae'},
-esmeralda:{repos:[[.385,.118],[.495,.118],[.442,.178]],victoire:[[.355,.257],[.483,.25],[.424,.324]],defaite:[[.465,.29],[.585,.30],[.53,.36]],skin:'#c98a5e'},
-candide:{repos:[[.497,.205],[.682,.205],[.603,.30]],victoire:[[.372,.168],[.518,.168],[.445,.232]],defaite:[[.562,.198],[.688,.205],[.638,.272]],skin:'#f8d7b8'},
-dartagnan:{repos:[[.372,.21],[.48,.21],[.425,.275]],victoire:[[.438,.238],[.528,.233],[.488,.302]],defaite:[[.535,.302],[.625,.288],[.58,.358]],skin:'#f2c49c'},
-milady:{repos:[[.446,.173],[.568,.173],[.498,.232]],skin:'#f6d2b2'},
-carmen:{repos:[[.452,.216],[.631,.216],[.542,.286]],skin:'#eeb98f'},
-diva:{repos:[[.615,.378],[.728,.39],[.665,.424]],skin:'#8a5638'},
-hugo:{repos:[[.56,.165],[.715,.17],[.65,.265]],skin:'#eec39e'},
-moliere:{repos:[[.512,.152],[.625,.148],[.568,.213]],skin:'#f2c9a4'},
-voltaire:{repos:[[.545,.238],[.743,.24],[.638,.378]],skin:'#f4cfa8'},
-dumas:{repos:[[.495,.20],[.635,.20],[.565,.30]],skin:'#d99c72'},
-rostand:{repos:[[.475,.238],[.648,.238],[.595,.45]],skin:'#f0c09a'},
-merimee:{repos:[[.565,.168],[.75,.168],[.655,.282]],skin:'#eec39e'},
-leblanc:{repos:[[.575,.155],[.705,.155],[.64,.235]],skin:'#f4cfa8'},
-flaubert:{repos:[[.57,.22],[.73,.22],[.64,.37]],skin:'#eec39e'},
-baudelaire:{repos:[[.445,.098],[.555,.098],[.5,.152]],skin:'#e8bd96'}};
-Object.assign(FACEPT.quasimodo,{victoire:[[.482,.193],[.548,.186],[.53,.238]],defaite:[[.355,.208],[.475,.198],[.41,.268]]});
-Object.assign(FACEPT.cyrano,{victoire:[[.505,.228],[.585,.218],[.58,.285]],defaite:[[.527,.31],[.633,.322],[.517,.408]]});
-Object.assign(FACEPT.tartuffe,{victoire:[[.463,.188],[.552,.188],[.508,.244]],defaite:[[.57,.27],[.68,.26],[.63,.325]]});
-Object.assign(FACEPT.milady,{victoire:[[.525,.213],[.618,.213],[.575,.268]],defaite:[[.355,.285],[.425,.295],[.40,.345]]});
-Object.assign(FACEPT.carmen,{defaite:[[.335,.178],[.418,.168],[.372,.218]]});
-Object.assign(FACEPT.diva,{victoire:[[.46,.292],[.53,.292],[.495,.338]],defaite:[[.558,.258],[.652,.268],[.61,.318]]});
-function faceOverlay(id,pose,conv){
- const F=FACEPT[id];if(!F)return '';
- const pts=F[pose]||F.repos;if(!pts)return '';
- const eyes=pts.slice(0,-1),mouth=pts[pts.length-1];
- const d=eyes.length>1?Math.abs(conv(eyes[1])[0]-conv(eyes[0])[0]):conv([.09,0])[0]-conv([0,0])[0];
- const er=Math.max(2.2,d*.30),skin=F.skin;
- let s='<g class="fov" aria-hidden="true">';
- // sourcils stress/panique
- for(const e of eyes){const [x,y]=conv(e);const dir=x<conv(mouth)[0]?1:-1;
-  s+=`<path class="fbrow" d="M${x-er} ${y-er*1.25} L${x+er*dir} ${y-er*.55}" stroke="#2a1a12" stroke-width="${Math.max(1.4,er*.28)}" stroke-linecap="round" fill="none"/>`}
- // paupières clignement + regard (pupille mobile par-dessus, petite)
- for(const e of eyes){const [x,y]=conv(e);
-  s+=`<ellipse class="fpup" cx="${x}" cy="${y}" rx="${er*.34}" ry="${er*.40}" fill="#241610"/>`;
-  s+=`<g class="flid"><ellipse cx="${x}" cy="${y}" rx="${er*1.05}" ry="${er*.82}" fill="${skin}"/><path d="M${x-er} ${y} Q${x} ${y+er*.45} ${x+er} ${y}" stroke="#2a1a12" stroke-width="${Math.max(1.2,er*.22)}" fill="none" stroke-linecap="round"/></g>`}
- const [mx,my]=conv(mouth);
- s+=`<ellipse class="fmouth" cx="${mx}" cy="${my}" rx="${Math.max(2.6,d*.30)}" ry="${Math.max(2.2,d*.30)}" fill="#6e2430" stroke="#3d141c" stroke-width="1"/>`;
- s+=`<path class="fsmile" d="M${mx-d*.34} ${my-d*.05} Q${mx} ${my+d*.38} ${mx+d*.34} ${my-d*.05}" stroke="#7a3b2e" stroke-width="${Math.max(1.6,er*.3)}" fill="none" stroke-linecap="round"/>`;
- s+=`<path class="fsweat" d="M${conv(eyes[eyes.length-1])[0]+er*1.7} ${conv(eyes[0])[1]-er*1.6} q${er*.55} ${er*1.1} 0 ${er*1.7} q-${er*.55} -${er*.6} 0 -${er*1.7}" fill="#9fd8ff" opacity=".9"/>`;
- return s+'</g>';
-}
-
-// ===== Visages animés (OpenBone recalibré sur le sprite du personnage + overlay corps) (OpenBone recalibré sur le sprite du personnage + overlay corps) (rigs OpenBone exportés en atlas + lecteur web MIT, tout en local : zéro appel extérieur)
-const RIG=new Set(['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan','milady','carmen','diva','hugo','moliere','voltaire','dumas','rostand','merimee','leblanc','flaubert','baudelaire']);
+// ===== Médaillons propres : image fixe taillée dans le sprite en pied du même personnage.
+// Même costume, même style, aucune déformation, aucun œil ni bouche superposés.
+// Les corps restent animés en code (respiration, balancement, attaque, touché, K.O., victoire, défaite).
 function faceStatic(id){const h=RO[id]&&RO[id].head;
  if(!CHARS[id]&&typeof coachSvg==='function'){const s=coachSvg(id,'repos');return s}
  const v=h?`viewBox="${h.x-52} ${h.y-8} 104 104"`:'viewBox="62 24 136 244"';return (CHARS[id]?CHARS[id]('idle'):'').replace('viewBox="0 0 260 280"',v)}
-// Médaillon = tête taillée dans le sprite en pied du même personnage : même costume, même style, aucune déformation.
-// Animation : pose victoire (lauriers) / défaite (bonnet) / touché selon l'état, rebond quand il parle, tremblement en panique.
+// Cadrage du médaillon par personnage (fraction de la hauteur du sprite repos).
 const FCROP={quasimodo:.52,tartuffe:.34,diva:.55,rostand:.75,baudelaire:.30,voltaire:.48,flaubert:.50,esmeralda:.36,milady:.38,carmen:.38};
 function faceMount(host,id){if(!host)return null;host.innerHTML='';
  const P=window.GCPOSES&&GCPOSES[id];if(!P||!P.repos){host.innerHTML=faceStatic(id);return null}
- const wrap=document.createElement('div');wrap.className='fcm';host.appendChild(wrap);
- const cv=document.createElement('canvas');cv.width=220;cv.height=220;cv.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(cv);
- let player=null;
- try{if(window.OBPlayer)player=new window.OBPlayer({canvas:cv,src:'faces/'+id+'.json',fit:'cover'})}catch(e){player=null}
- if(!player){const img=document.createElement('img');img.alt='';img.src='sprites/'+P.repos.f;wrap.appendChild(img)}
- const h={id,v:{},dead:false,pose:'repos',player,
-  show(pose){h.pose=pose},
-  set(k,x){if(h.dead||h.v[k]===x)return;h.v[k]=x;
-   if(player&&player.setInput){try{player.setInput(k,x)}catch(e){}}
-   if(k==='talk')wrap.classList.toggle('talk',!!x);
-   else if(k==='lookX')wrap.style.setProperty('--lx',x);
-   else if(k==='lookY')wrap.style.setProperty('--ly',x);
-   else if(k==='mood'){wrap.classList.toggle('panic',x===2);wrap.className='fcm mood'+x+(h.v.talk?' talk':'')}
-   else if(k==='tenue'){h.show(x===1?'victoire':x===2?'defaite':'repos')}},
-  kill(){h.dead=true;try{player&&player.dispose&&player.dispose()}catch(e){}wrap.remove()}};
- return h}
+ const wrap=document.createElement('div');wrap.className='fcm';const img=document.createElement('img');img.alt='';img.draggable=false;
+ const p=P.repos,size=p.h*(FCROP[id]||.42),cyf=id==='diva'?.62:.48;
+ const cx=p.hx,cy=p.hy+size*cyf;
+ img.src='sprites/'+p.f;img.style.width=(p.w/size*100)+'%';
+ img.style.left=(-(cx-size/2)/size*100)+'%';img.style.top=(-(cy-size/2)/size*100)+'%';
+ wrap.appendChild(img);host.appendChild(wrap);
+ return {id,dead:false,set(){},kill(){this.dead=true;wrap.remove()}}}
 let FH=[null,null],FHid=['',''],FT=[0,0],FR=[0,0],FHU=[0,0],FHP=null,FLK=[[0,0,0],[0,0,0]];
 function facesFor(){for(const i of [0,1]){const id=CH[i]&&CH[i].id;if(FHid[i]===id&&FH[i]&&!FH[i].dead)continue;if(FH[i])FH[i].kill();FH[i]=faceMount($('fc'+i),id);FHid[i]=id}FHP=S?S.hp.slice():null;FR=[0,0];FHU=[0,0]}
 function facesOff(){for(const i of [0,1]){if(FH[i])FH[i].kill();FH[i]=null;FHid[i]=''}}
-function faceTalk(i,txt){FT[i]=performance.now()+Math.min(2800,700+String(txt||'').length*45)}
-function faceTick(){if(!S||!CH[0]||!CH[1]||!$('menu').hidden)return;if(FHid[0]!==CH[0].id||FHid[1]!==CH[1].id)facesFor();const now=performance.now();
- if(FHP)for(const i of [0,1]){if(S.hp[i]<FHP[i]){FHU[i]=now+900;FR[1-i]=now+1500}}FHP=S.hp.slice();
- for(const i of [0,1]){const h=FH[i];if(!h)continue;
-  let st=1-S.hp[i]/100;
-  if(S.ph==='play'&&S.lim){const r=S.lim-(now-S.t0)/1000;if(r<=3)st=Math.max(st,.95);else if(r<=Math.max(4,S.lim*.3))st=Math.max(st,.6)}
-  let mood=st>.85?2:st>.5?1:0;
-  if(FR[i]>now)mood=3;if(FHU[i]>now)mood=2;
-  let ten=0;const L=lvl(i);if(L>=1)ten=1;else if(L<=-2)ten=2;
-  if(S.ph==='end'){const w=S.hp[i]>=S.hp[1-i];mood=w?3:1;ten=w?1:2}
-  h.set('mood',mood);h.set('tenue',ten);h.set('talk',FT[i]>now);
-  const F=$('F'+i);if(F){F.classList.toggle('talk',FT[i]>now);F.className=F.className.replace(/\bmood\d\b/g,'').trim()+' mood'+mood}
-  // regard : vers l'adversaire en parlant, vers la question en lisant ou en répondant, petites saccades
-  const k=FLK[i];if(now>k[2]){k[0]=(Math.random()-.5)*.5;k[1]=(Math.random()-.5)*.3;k[2]=now+1200+Math.random()*2200}
-  const toward=i?-.75:.75,reading=S.ph==='read'||S.ph==='play';
-  const lx=FT[i]>now?toward:reading?k[0]*.6:toward*.5+k[0],ly=FT[i]>now?.1:reading?-.75+k[1]*.3:k[1];
-  if(!document.documentElement.classList.contains('rm')){h.set('lookX',Math.round(lx*20)/20);h.set('lookY',Math.round(ly*20)/20);const F2=$('F'+i);if(F2){F2.style.setProperty('--lx',lx);F2.style.setProperty('--ly',ly)}}}}
+function faceTalk(i,txt){/* bulle seule : aucune animation de visage */}
+function faceTick(){if(!S||!CH[0]||!CH[1]||!$('menu').hidden)return;if(FHid[0]!==CH[0].id||FHid[1]!==CH[1].id)facesFor()}
 setInterval(faceTick,150);
 // coach de la carte Règle
 let FC=null;
 function coachFace(host,cid,err){if(FC){FC.kill();FC=null}
- host.classList.add('face');FC=faceMount(host,cid);if(!FC)return false;
- FC.set('mood',err?1:3);FC.set('talk',true);FC.set('lookX',.6);const me=FC;setTimeout(()=>{if(FC===me)me.set('talk',false)},2600);return true}
+ host.classList.add('face');FC=faceMount(host,cid);return !!FC}
 // portraits de l'écran de choix
 const CFX={};
 function chooserFaces(){/* portraits en pied conservés tels quels : pas de visage déformé par-dessus */}
