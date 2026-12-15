@@ -181,3 +181,9 @@ Machine à états `visage` : entrées `talk` (la bouche parle tant que la bulle 
 
 Où : médaillons ronds sous chaque barre de vie pendant le duel, portraits de l'écran « Choisis ton duelliste », coach de la carte Règle (il parle pendant sa bulle, inquiet après une erreur, content après une bonne réponse).
 
+
+## 15 décembre soir — visages et corps animés, Instagrammaire
+- Rigs OpenBone recalibrés : tête taillée dans le sprite du personnage lui-même (même costume), pièces paupières/pupilles/sourcils/bouches redessinées propres, lecteur MIT, machines à états talk/mood/tenue/lookX/lookY. Médaillons en OpenBone, overlay visage mesuré sur le corps en pied.
+- Corps animés en code réutilisable, zéro génération ensuite : respiration, balancement, saut à la réponse, tension, attaque, touché, trébuchement, K.O., victoire qui saute, défaite affaissée.
+- Poses victoire/défaite en pied pour Quasimodo, Cyrano, Tartuffe, Milady, Carmen, La Diva (Carmen victoire : repos en pied + lauriers dessinés, génération refusée par l'outil).
+- Interlude Instagrammaire (pas Insta-grammaire) : une info à la fois, bouton Suivant, Passer toujours visible, notifications vivantes (cœur, la prof a liké, mention), logo original dégradé appareil photo stylisé + texte Instagrammaire, aucun logo Instagram copié.

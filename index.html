@@ -432,6 +432,154 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
 .chcard.lock{cursor:not-allowed;opacity:.85}.chcard.lock .chp svg{filter:brightness(0) drop-shadow(0 0 6px #ff4fb3)}
 .chcard.lock .chp i{position:absolute;left:50%;top:50%;translate:-50% -50%;font:900 34px Cinzel,Georgia,serif;font-style:normal;color:#ff4fb3;-webkit-text-stroke:2px var(--encre)}
 @media(max-width:600px){.chgrid{grid-template-columns:1fr 1fr}.chcard .chp{width:74px;height:104px}.chcard .bio{font-size:12px}}
+
+/* ===== corps + visages animés en code, tous personnages, zéro génération ===== */
+.spr{position:relative}
+.spr .fov{pointer-events:none}
+.fov .flid{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0);animation:blink 3.9s infinite}
+.f1 .fov .flid{animation-delay:-1.7s}
+@keyframes blink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
+.fov .fpup{transform:translate(calc(var(--lx,0)*2.2px),calc(var(--ly,0)*1.6px));transition:transform .18s}
+.fov .fmouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.12);opacity:0}
+.talk .fov .fmouth,.fcm.talk .fov .fmouth{opacity:1;animation:mouthTalk .17s ease-in-out infinite alternate}
+@keyframes mouthTalk{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+.mood2 .fov .fmouth,.fcm.panic .fov .fmouth{opacity:1;animation:mouthPanic .11s linear infinite}
+@keyframes mouthPanic{0%{transform:scale(1,1.15) translateX(-.6px)}50%{transform:scale(1.12,1.3) translateX(.6px)}100%{transform:scale(1,1.15) translateX(-.6px)}}
+.fov .fbrow,.fov .fsmile,.fov .fsweat{opacity:0;transition:opacity .2s}
+.mood1 .fov .fbrow,.mood2 .fov .fbrow,.fcm.panic .fov .fbrow{opacity:1}
+.mood2 .fov .fsweat,.fcm.panic .fov .fsweat{opacity:1;animation:sweatDrop .8s ease-in infinite}
+@keyframes sweatDrop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+.mood3 .fov .fsmile{opacity:1}
+.mood3 .fov .flid{animation:none;transform:scaleY(.55)}
+/* corps : respiration + balancement en continu, plus vivant */
+.spr{animation:bodyIdle 2.4s ease-in-out infinite;transform-origin:50% 96%}
+.f1 .spr{animation-delay:-1.2s}
+@keyframes bodyIdle{0%,100%{translate:0 0;rotate:-.9deg;scale:1 1}30%{translate:0 -7px;rotate:.9deg;scale:1.014 .994}55%{translate:0 -3px;rotate:.2deg;scale:1.006 1.004}75%{translate:0 -5px;rotate:-.5deg;scale:.998 1.008}}
+.fighter.pick .spr{animation:bodyPick .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes bodyPick{25%{translate:0 -18px;scale:.96 1.05;rotate:-2deg}55%{translate:0 0;scale:1.04 .96}78%{translate:0 -7px;scale:.99 1.02}}
+.stage.tense .spr{animation:bodyIdle .85s ease-in-out infinite,bodyShiver .13s linear infinite}
+@keyframes bodyShiver{50%{translate:2px 0}}
+.fighter.atk .spr{animation:bodyLunge .45s ease-out}
+.f1.atk .spr{animation-name:bodyLungeR}
+@keyframes bodyLunge{35%{translate:26px -8px;rotate:4deg;scale:1.03 .98}100%{translate:0 0}}
+@keyframes bodyLungeR{35%{translate:-26px -8px;rotate:-4deg;scale:1.03 .98}100%{translate:0 0}}
+.fighter.hit .spr{animation:bodyHit .5s cubic-bezier(.2,.8,.2,1)}
+.f1.hit .spr{animation-name:bodyHitR}
+@keyframes bodyHit{20%{translate:-16px 3px;rotate:-6deg;scale:.94 1.04}55%{translate:5px 0;rotate:3deg;scale:1.03 .97}}
+@keyframes bodyHitR{20%{translate:16px 3px;rotate:6deg;scale:.94 1.04}55%{translate:-5px 0;rotate:-3deg;scale:1.03 .97}}
+.fighter.stum .spr{animation:bodyStum .55s ease-out}
+@keyframes bodyStum{25%{rotate:-9deg;translate:-8px 5px}55%{rotate:6deg}80%{rotate:-3deg}}
+.fighter.winpose .spr{animation:bodyWin .62s ease-in-out infinite}
+@keyframes bodyWin{0%,100%{translate:0 0;rotate:-1.6deg;scale:1 1}45%{translate:0 -16px;rotate:1.6deg;scale:.985 1.025}}
+.fighter.losepose .spr{animation:bodyLose 2.8s ease-in-out infinite}
+@keyframes bodyLose{0%,100%{translate:0 2px;rotate:1.2deg;scale:1 .985}50%{translate:0 5px;rotate:2.2deg;scale:1.005 .975}}
+.fighter.down .spr{animation:bodyKo .7s cubic-bezier(.5,-.3,.7,1) forwards}
+.f1.down .spr{animation-name:bodyKoR}
+@keyframes bodyKo{60%{rotate:-72deg;translate:-18% 8%}82%{rotate:-84deg;translate:-22% 13%}100%{rotate:-80deg;translate:-21% 12%}}
+@keyframes bodyKoR{60%{rotate:72deg;translate:18% 8%}82%{rotate:84deg;translate:22% 13%}100%{rotate:80deg;translate:21% 12%}}
+html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
+
+
+/* ===== corps + visages animés en code, tous personnages, zéro génération ===== */
+.spr{position:relative}
+.spr .fov{pointer-events:none}
+.fov .flid{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0);animation:blink 3.9s infinite}
+.f1 .fov .flid{animation-delay:-1.7s}
+@keyframes blink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
+.fov .fpup{transform:translate(calc(var(--lx,0)*2.2px),calc(var(--ly,0)*1.6px));transition:transform .18s}
+.fov .fmouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.12);opacity:0}
+.talk .fov .fmouth,.fcm.talk .fov .fmouth{opacity:1;animation:mouthTalk .17s ease-in-out infinite alternate}
+@keyframes mouthTalk{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+.mood2 .fov .fmouth,.fcm.panic .fov .fmouth{opacity:1;animation:mouthPanic .11s linear infinite}
+@keyframes mouthPanic{0%{transform:scale(1,1.15) translateX(-.6px)}50%{transform:scale(1.12,1.3) translateX(.6px)}100%{transform:scale(1,1.15) translateX(-.6px)}}
+.fov .fbrow,.fov .fsmile,.fov .fsweat{opacity:0;transition:opacity .2s}
+.mood1 .fov .fbrow,.mood2 .fov .fbrow,.fcm.panic .fov .fbrow{opacity:1}
+.mood2 .fov .fsweat,.fcm.panic .fov .fsweat{opacity:1;animation:sweatDrop .8s ease-in infinite}
+@keyframes sweatDrop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+.mood3 .fov .fsmile{opacity:1}
+.mood3 .fov .flid{animation:none;transform:scaleY(.55)}
+/* corps : respiration + balancement en continu, plus vivant */
+.spr{animation:bodyIdle 2.4s ease-in-out infinite;transform-origin:50% 96%}
+.f1 .spr{animation-delay:-1.2s}
+@keyframes bodyIdle{0%,100%{translate:0 0;rotate:-.9deg;scale:1 1}30%{translate:0 -7px;rotate:.9deg;scale:1.014 .994}55%{translate:0 -3px;rotate:.2deg;scale:1.006 1.004}75%{translate:0 -5px;rotate:-.5deg;scale:.998 1.008}}
+.fighter.pick .spr{animation:bodyPick .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes bodyPick{25%{translate:0 -18px;scale:.96 1.05;rotate:-2deg}55%{translate:0 0;scale:1.04 .96}78%{translate:0 -7px;scale:.99 1.02}}
+.stage.tense .spr{animation:bodyIdle .85s ease-in-out infinite,bodyShiver .13s linear infinite}
+@keyframes bodyShiver{50%{translate:2px 0}}
+.fighter.atk .spr{animation:bodyLunge .45s ease-out}
+.f1.atk .spr{animation-name:bodyLungeR}
+@keyframes bodyLunge{35%{translate:26px -8px;rotate:4deg;scale:1.03 .98}100%{translate:0 0}}
+@keyframes bodyLungeR{35%{translate:-26px -8px;rotate:-4deg;scale:1.03 .98}100%{translate:0 0}}
+.fighter.hit .spr{animation:bodyHit .5s cubic-bezier(.2,.8,.2,1)}
+.f1.hit .spr{animation-name:bodyHitR}
+@keyframes bodyHit{20%{translate:-16px 3px;rotate:-6deg;scale:.94 1.04}55%{translate:5px 0;rotate:3deg;scale:1.03 .97}}
+@keyframes bodyHitR{20%{translate:16px 3px;rotate:6deg;scale:.94 1.04}55%{translate:-5px 0;rotate:-3deg;scale:1.03 .97}}
+.fighter.stum .spr{animation:bodyStum .55s ease-out}
+@keyframes bodyStum{25%{rotate:-9deg;translate:-8px 5px}55%{rotate:6deg}80%{rotate:-3deg}}
+.fighter.winpose .spr{animation:bodyWin .62s ease-in-out infinite}
+@keyframes bodyWin{0%,100%{translate:0 0;rotate:-1.6deg;scale:1 1}45%{translate:0 -16px;rotate:1.6deg;scale:.985 1.025}}
+.fighter.losepose .spr{animation:bodyLose 2.8s ease-in-out infinite}
+@keyframes bodyLose{0%,100%{translate:0 2px;rotate:1.2deg;scale:1 .985}50%{translate:0 5px;rotate:2.2deg;scale:1.005 .975}}
+.fighter.down .spr{animation:bodyKo .7s cubic-bezier(.5,-.3,.7,1) forwards}
+.f1.down .spr{animation-name:bodyKoR}
+@keyframes bodyKo{60%{rotate:-72deg;translate:-18% 8%}82%{rotate:-84deg;translate:-22% 13%}100%{rotate:-80deg;translate:-21% 12%}}
+@keyframes bodyKoR{60%{rotate:72deg;translate:18% 8%}82%{rotate:84deg;translate:22% 13%}100%{rotate:80deg;translate:21% 12%}}
+html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
+
+
+.iglogo{display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
+.iglogo svg{width:34px;height:34px}
+.igtop{gap:8px}.igtop b{flex:1}
+.ignotifs{position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;padding:8px 10px 0}
+.ignotif{display:flex;gap:8px;align-items:center;background:#111;color:#fff;border-radius:14px;padding:8px 10px;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:ignotifIn .45s cubic-bezier(.2,.9,.2,1)}
+.ignotif .igh{font-size:20px;animation:ighpop .6s ease-out}
+@keyframes ignotifIn{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ighpop{40%{transform:scale(1.5)}}
+.ignext{min-height:52px;min-width:190px;padding:10px 22px;border-radius:14px;border:3px solid var(--or,#f2c14e);background:var(--or,#f2c14e);color:#1a1230;font:800 18px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+.ignext[hidden]{display:none}
+.igbiglogo{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px;text-align:center}
+.igbiglogo svg{width:104px;height:104px;animation:ighpop .7s ease-out}
+.igbiglogo b{font:900 30px Cinzel,Georgia,serif;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.igbiglogo p{font:600 15px/1.4 system-ui,sans-serif;color:#333;margin:0}
+
+/* ===== anti-superposition médaillon / bulle / tête =====
+   Cause du bug : le médaillon pendait sous le HUD dans la scène, au même
+   endroit que la bulle de réplique (au-dessus du combattant), et le
+   combattant était dimensionné en vw seul : scène basse = tête coupée
+   par le HUD et bulle masquée par le médaillon.
+   Correctif : 1) médaillon DANS le HUD, texte du HUD décalé d'autant ;
+   2) combattant borné par la hauteur de scène (cqh), 150px réservés
+   au-dessus de la tête pour la bulle et les sauts d'animation ;
+   3) bulle au premier plan, jamais sous un médaillon ni sous la carte. */
+:root{--fcsz:clamp(52px,7vw,84px)}
+.hud>.l{padding-left:calc(var(--fcsz) + 10px)}
+.hud>.r{padding-right:calc(var(--fcsz) + 10px)}
+.fc{top:2px;width:var(--fcsz)}
+.wz{overflow:hidden;text-overflow:ellipsis}
+.mid{container-type:size}
+.fighter{width:clamp(130px,21vw,340px);width:min(clamp(130px,21vw,340px),calc((100cqh - 150px)*.928),42vw);z-index:4}
+.bub{max-width:min(240px,38vw);z-index:6}
+@media(max-width:600px){
+ :root{--fcsz:44px}
+ .hud>.l{padding-left:calc(var(--fcsz) + 8px)}
+ .hud>.r{padding-right:calc(var(--fcsz) + 8px)}
+ .fighter{width:min(150px,calc((100cqh - 138px)*.928),44vw)}
+ .bub{max-width:42vw;font-size:13px}
+}
+@media(orientation:portrait) and (max-width:820px){
+ .m-tap .fighter{width:min(160px,calc((100cqh - 16px)*.928),44vw)}
+}
+
+/* Scène très basse (téléphone en paysage, petite fenêtre) : la bulle passe
+   à côté de la tête, vers le centre, au lieu d'au-dessus ; le combattant
+   garde une taille lisible et la tête reste dans la scène. */
+@media(max-height:520px){
+ .fighter{width:min(clamp(120px,21vw,340px),calc((100cqh - 16px)*.928),34vw)}
+ .bub{bottom:auto;top:4px;max-width:min(220px,36vw)}
+ .bub::after{display:none}
+ .f0 .bub{left:calc(100% - 40px)}
+ .f1 .bub{right:calc(100% - 40px)}
+}
 </style>
 <script src="sprites/poses.js"></script>
 <script src="faces/openbone-player.js"></script>
@@ -501,8 +649,11 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
 <div class="ov ig" id="ig" hidden><div class="igw">
  <button class="igskip" id="igSkip">Passer ›</button>
  <p class="ignar" id="igNar">Pendant ce temps, un ado scrolle…</p>
- <div class="igph"><div class="igtop"><b id="igApp">Scrollo</b><span id="igSt">Temps d’écran : 3 h 12</span></div>
+ <div class="igph"><div class="igtop"><span class="iglogo" id="igLogo"></span><b id="igApp">Scrollo</b><span id="igSt">Temps d’écran : 3 h 12</span></div>
+  <div class="ignotifs" id="igNotifs" aria-live="polite"></div>
   <div class="igfeed" id="igFeed"></div></div>
+ <button class="ignext" id="igNext">Suivant ›</button>
+ <p class="igfoot" id="igFoot"></p></div></div>
  <p class="igfoot" id="igFoot"></p></div></div>
   <div class="ov" id="fiche" hidden>
     <div class="card"><h2>Les règles</h2><div class="fiche">
@@ -1414,7 +1565,11 @@ function overlay_old(i,L){const h=CH[i].head,x=h.x,y=h.y,ink='#0e0b1f';
  return ''}
 const lvl=i=>{const df=S.hp[i]-S.hp[1-i];return df>=40?2:df>=15?1:df<=-40?-2:df<=-15?-1:0};
 function drawF(i){const f=$('F'+i),p0=f.dataset.pose||'idle',L=S&&p0!=='ko'?lvl(i):0,G=GCP[CH[i].id]||{},p=p0==='idle'&&L>=1&&G.victoire?'win':p0==='idle'&&L<=-2&&G.defaite?'lose':p0,key=p+CH[i].id;if(f.dataset.k===key)return;f.dataset.k=key;
- f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=CHARS[CH[i].id](p)}
+ f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=CHARS[CH[i].id](p);
+ f.classList.toggle('winpose',p==='win');f.classList.toggle('losepose',p==='lose');
+ const sp=f.querySelector('.spr svg'),G2=GCP[CH[i].id]||{},pp=PMAP[p];
+ if(sp&&G2[pp]&&['repos','victoire','defaite'].includes(pp)){const P2=G2[pp],s2=SPK;
+  sp.insertAdjacentHTML('beforeend',faceOverlay(CH[i].id,pp,pt=>[130+(pt[0]*P2.w-P2.ax)*s2,262+(pt[1]*P2.h-P2.ay)*s2]))}}
 function setPose(i,p,ms){const f=$('F'+i);if(f.dataset.pose==='ko'&&p!=='idle'&&p!=='ko')return;f.dataset.pose=p;drawF(i);
  if(ms){const s=S;setTimeout(()=>{if(S===s&&f.dataset.pose===p&&p!=='ko'){f.dataset.pose='idle';drawF(i)}},ms)}}
 
@@ -1814,35 +1969,94 @@ function again(){if(!S)return;
  goDuel()}
 
 
-// ----- Interlude « Insta-grammaire » entre deux duels (jamais pendant un combat : aucun chrono touché)
+// ----- Interlude « Instagrammaire » entre deux duels : une info à la fois, bouton Suivant, Passer toujours visible.
+// Logo original : appareil photo stylisé en dégradé + texte Instagrammaire, aucun logo Instagram copié.
 let IG=null,DUELS=0;
+const IGLOGO=`<svg viewBox="0 0 100 100" role="img" aria-label="Instagrammaire"><defs><linearGradient id="igg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9ce34"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs><rect x="6" y="6" width="88" height="88" rx="26" fill="url(#igg1)"/><rect x="17" y="17" width="66" height="66" rx="19" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="52" r="16" fill="none" stroke="#fff" stroke-width="6"/><path d="M38 52 q12 -13 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="28" r="5" fill="#fff"/><path d="M30 82 q20 -10 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
 function igPost(p,q){return `<div class="igpost"><div class="igu"><i style="background:${p[1]}"></i>@${esc(p[0])}</div><div class="igimg" style="background:${p[1]}22">${p[2]}</div><p class="igcap">${esc(p[3])}</p>`+
  (q?`<p class="igq">${esc(p[8]||'Corrige la faute :')}</p><div class="igo">${shuffle([p[4],p[5]]).map(o=>`<button data-ig="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="igex" hidden></div>`:`<p class="iglk">♡ ${p[7]} j’aime</p>`)+`</div>`}
+function igNotif(icon,txt){const n=document.createElement('div');n.className='ignotif';n.innerHTML=`<span class="igh">${icon}</span><span>${esc(txt)}</span>`;$('igNotifs').prepend(n);while($('igNotifs').children.length>2)$('igNotifs').lastChild.remove();SFX.tick();vib(25)}
+function igStep(){if(!IG)return;const o=$('ig'),next=$('igNext');next.hidden=false;$('igFoot').textContent='';
+ const steps=[
+  ()=>{$('igNar').textContent='Pendant ce temps, un ado scrolle…';$('igApp').textContent='Scrollo';$('igLogo').innerHTML='';$('igSt').textContent='Temps d’écran : 3 h 12';$('igFeed').innerHTML=igPost(IG.scr[0],false)},
+  ()=>{$('igNar').textContent='Un post. Puis un autre. Puis encore un.';$('igSt').textContent='Temps d’écran : 3 h 26';$('igFeed').innerHTML=igPost(IG.scr[1],false);igNotif('♡','@copain.de.classe a aimé ton post')},
+  ()=>{$('igNar').textContent='3 h 40 de scroll. Le cerveau envoie une alerte…';$('igSt').textContent='Temps d’écran : 3 h 40';$('igFeed').innerHTML=igPost(IG.scr[2],false);igNotif('⏰','Temps d’écran : 3 h 40 aujourd’hui')},
+  ()=>{o.classList.add('glitch');$('igNar').textContent='Et si, au lieu de scroller… tu corrigeais ?';$('igFeed').innerHTML=`<div class="igbiglogo">${IGLOGO}<b>Instagrammaire</b><p>Le fil où chaque post cache une faute.<br>À toi de la corriger.</p></div>`;SFX.tick();vib(30)},
+  ()=>{o.classList.remove('glitch');$('igApp').textContent='Instagrammaire';$('igLogo').innerHTML=IGLOGO;$('igSt').textContent='Score : 0/3';igShow()}];
+ if(IG.step<steps.length){steps[IG.step]();IG.step++;next.textContent=IG.step===4?'Découvrir ›':IG.step===5?'À moi de corriger ›':'Suivant ›';next.focus()}
+ else if(IG.k<3){$('igFoot').textContent='';igShow()}
+ else igEnd()}
 function interlude(then){if(!INTER||cfg.inter===false){then();return}
  const pool=shuffle(POSTS.map((p,j)=>j)),scr=pool.slice(0,3).map(j=>POSTS[j]),game=pool.slice(3,6).map(j=>POSTS[j]);
- IG={then,step:0,game,k:0,ok:0,tm:[]};const o=$('ig');o.hidden=false;o.classList.remove('glitch');
- $('igNar').textContent='Pendant ce temps, un ado scrolle…';$('igFoot').textContent='';$('igApp').textContent='Scrollo';
- $('igFeed').innerHTML=`<div class="igtrack" id="igTr">${scr.map(p=>igPost(p,false)).join('')}</div>`;$('igSkip').focus();
- let mn=192;const T=(f,ms)=>IG.tm.push(setTimeout(f,ms));
- const clock=()=>{mn+=7;const e=$('igSt');if(e)e.textContent=`Temps d’écran : ${Math.floor(mn/60)} h ${String(mn%60).padStart(2,'0')}`};
- [1,2].forEach((k,n)=>T(()=>{const t=$('igTr');if(t)t.style.transform=`translateY(-${k*265}px)`;clock();clock()},1300+n*1500));
- T(()=>$('igNar').textContent='3 h 40 de scroll. Le cerveau envoie une alerte…',3000);
- T(()=>{o.classList.add('glitch');$('igNar').textContent='Et si, au lieu de scroller… tu corrigeais ?';SFX.tick();vib(30)},4700);
- T(()=>{$('igApp').textContent='Insta-grammaire';$('igSt').textContent='Score : 0/3';igShow()},5700)}
-function igShow(){const p=IG.game[IG.k];$('igNar').textContent=`Post ${IG.k+1}/3 : trouve la bonne version.`;$('igFeed').innerHTML=igPost(p,true)}
-function igPick(v){if(!IG||IG.k>=3)return;const p=IG.game[IG.k],box=$('igFeed').querySelector('.igex');if(!box||!box.hidden)return;const good=v===p[4];
+ IG={then,step:0,scr,game,k:0,ok:0,tm:[],answered:false};const o=$('ig');o.hidden=false;o.classList.remove('glitch');
+ $('igNotifs').innerHTML='';$('igSkip').textContent='Passer ›';igStep()}
+function igShow(){const p=IG.game[IG.k];IG.answered=false;$('igNar').textContent=`Post ${IG.k+1}/3 : trouve la bonne version.`;$('igFeed').innerHTML=igPost(p,true);$('igNext').hidden=true}
+function igPick(v){if(!IG||IG.k>=3||IG.answered)return;const p=IG.game[IG.k],box=$('igFeed').querySelector('.igex');if(!box)return;IG.answered=true;const good=v===p[4];
  $('igFeed').querySelectorAll('[data-ig]').forEach(b=>{b.disabled=true;if(b.dataset.ig===p[4])b.classList.add('ok');else if(b.dataset.ig===v)b.classList.add('no')});
- box.hidden=false;box.textContent=p[6];if(good){IG.ok++;SFX.tick();$('igFeed').insertAdjacentHTML('beforeend','<div class="igheart">❤️</div>')}else{SFX.bad();vib(60)}
- $('igSt').textContent=`Score : ${IG.ok}/3`;
- $('igFoot').textContent=good?['Like de ton prof de français.','Le dictionnaire te suit maintenant.','Influenceur·se grammaire confirmé·e.'][IG.k]:['Le correcteur automatique a fait une crise.','Même le chat a liké l’explication.','Ça arrive. Le duel, lui, n’attend pas.'][IG.k];
- IG.k++;$('igSkip').textContent=IG.k<3?'Passer ›':'Retour au duel ›';
- IG.tm.push(setTimeout(()=>{if(!IG)return;if(IG.k<3){$('igFoot').textContent='';igShow()}else{$('igNar').textContent=IG.ok===3?'3/3. Ton fil n’a jamais été aussi propre.':IG.ok?`${IG.ok}/3. Retour au duel, plume affûtée.`:'0/3. Allez, le duel va te réveiller.';IG.tm.push(setTimeout(igEnd,1800))}},2600))}
+ box.hidden=false;box.textContent=p[6];
+ if(good){IG.ok++;$('igFeed').insertAdjacentHTML('beforeend','<div class="igheart">❤️</div>');
+  igNotif('❤️',['La prof a liké ta correction !','@dictionnaire te suit maintenant','Mention : @toi, influenceur·se grammaire'][IG.k])}
+ else{SFX.bad();vib(60);igNotif('💬',['Le correcteur automatique a fait une crise','Même le chat a liké l’explication','Ça arrive. Le duel, lui, n’attend pas'][IG.k])}
+ $('igSt').textContent=`Score : ${IG.ok}/3`;IG.k++;
+ $('igNar').textContent=IG.k<3?'Lis l’explication, puis continue quand tu es prêt·e.':(IG.ok===3?'3/3. Ton fil n’a jamais été aussi propre.':IG.ok?`${IG.ok}/3. Retour au duel, plume affûtée.`:'0/3. Allez, le duel va te réveiller.');
+ const next=$('igNext');next.hidden=false;next.textContent=IG.k<3?'Post suivant ›':'Retour au duel ›';next.focus()}
 function igEnd(){if(!IG)return;const f=IG.then;IG.tm.forEach(clearTimeout);IG=null;$('ig').hidden=true;f()}
 $('ig').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ig]');if(b&&!b.disabled){e.preventDefault();igPick(b.dataset.ig)}});
 $('igSkip').addEventListener('click',igEnd);
+$('igNext').addEventListener('click',igStep);
 function goDuel(){if(DUELS>0&&cfg.mode!=='online'&&(!S||S.mode!=='online'))interlude(()=>start());else start()}
 
-// ===== Visages animés (rigs OpenBone exportés en atlas + lecteur web MIT, tout en local : zéro appel extérieur)
+// Coordonnées yeux/bouche mesurées sur les sprites (fraction 0..1 de la pose), peau échantillonnée.
+// Animation 100% code, réutilisable pour tous les personnages, zéro génération ensuite.
+const FACEPT={
+quasimodo:{repos:[[.82,.185],[.84,.325]],skin:'#e8b48c'},
+cyrano:{repos:[[.425,.165],[.565,.155],[.48,.245]],skin:'#f0c09a'},
+tartuffe:{repos:[[.628,.078],[.712,.086],[.676,.134]],victoire:[[.518,.315],[.618,.302],[.58,.388]],skin:'#f2c9a4'},
+lupin:{repos:[[.462,.227],[.548,.218],[.5,.285]],victoire:[[.51,.232],[.595,.218],[.562,.293]],defaite:[[.60,.325],[.655,.34],[.602,.398]],skin:'#f4cfa8'},
+gavroche:{repos:[[.512,.204],[.658,.193],[.60,.283]],victoire:[[.438,.26],[.598,.257],[.522,.33]],defaite:[[.483,.372],[.665,.378],[.585,.432]],skin:'#f6cfae'},
+esmeralda:{repos:[[.385,.118],[.495,.118],[.442,.178]],victoire:[[.355,.257],[.483,.25],[.424,.324]],defaite:[[.465,.29],[.585,.30],[.53,.36]],skin:'#c98a5e'},
+candide:{repos:[[.497,.205],[.682,.205],[.603,.30]],victoire:[[.372,.168],[.518,.168],[.445,.232]],defaite:[[.562,.198],[.688,.205],[.638,.272]],skin:'#f8d7b8'},
+dartagnan:{repos:[[.372,.21],[.48,.21],[.425,.275]],victoire:[[.438,.238],[.528,.233],[.488,.302]],defaite:[[.535,.302],[.625,.288],[.58,.358]],skin:'#f2c49c'},
+milady:{repos:[[.446,.173],[.568,.173],[.498,.232]],skin:'#f6d2b2'},
+carmen:{repos:[[.452,.216],[.631,.216],[.542,.286]],skin:'#eeb98f'},
+diva:{repos:[[.615,.378],[.728,.39],[.665,.424]],skin:'#8a5638'},
+hugo:{repos:[[.56,.165],[.715,.17],[.65,.265]],skin:'#eec39e'},
+moliere:{repos:[[.512,.152],[.625,.148],[.568,.213]],skin:'#f2c9a4'},
+voltaire:{repos:[[.545,.238],[.743,.24],[.638,.378]],skin:'#f4cfa8'},
+dumas:{repos:[[.495,.20],[.635,.20],[.565,.30]],skin:'#d99c72'},
+rostand:{repos:[[.475,.238],[.648,.238],[.595,.45]],skin:'#f0c09a'},
+merimee:{repos:[[.565,.168],[.75,.168],[.655,.282]],skin:'#eec39e'},
+leblanc:{repos:[[.575,.155],[.705,.155],[.64,.235]],skin:'#f4cfa8'},
+flaubert:{repos:[[.57,.22],[.73,.22],[.64,.37]],skin:'#eec39e'},
+baudelaire:{repos:[[.445,.098],[.555,.098],[.5,.152]],skin:'#e8bd96'}};
+Object.assign(FACEPT.quasimodo,{victoire:[[.482,.193],[.548,.186],[.53,.238]],defaite:[[.355,.208],[.475,.198],[.41,.268]]});
+Object.assign(FACEPT.cyrano,{victoire:[[.505,.228],[.585,.218],[.58,.285]],defaite:[[.527,.31],[.633,.322],[.517,.408]]});
+Object.assign(FACEPT.tartuffe,{victoire:[[.463,.188],[.552,.188],[.508,.244]],defaite:[[.57,.27],[.68,.26],[.63,.325]]});
+Object.assign(FACEPT.milady,{victoire:[[.525,.213],[.618,.213],[.575,.268]],defaite:[[.355,.285],[.425,.295],[.40,.345]]});
+Object.assign(FACEPT.carmen,{defaite:[[.335,.178],[.418,.168],[.372,.218]]});
+Object.assign(FACEPT.diva,{victoire:[[.46,.292],[.53,.292],[.495,.338]],defaite:[[.558,.258],[.652,.268],[.61,.318]]});
+function faceOverlay(id,pose,conv){
+ const F=FACEPT[id];if(!F)return '';
+ const pts=F[pose]||F.repos;if(!pts)return '';
+ const eyes=pts.slice(0,-1),mouth=pts[pts.length-1];
+ const d=eyes.length>1?Math.abs(conv(eyes[1])[0]-conv(eyes[0])[0]):conv([.09,0])[0]-conv([0,0])[0];
+ const er=Math.max(2.2,d*.30),skin=F.skin;
+ let s='<g class="fov" aria-hidden="true">';
+ // sourcils stress/panique
+ for(const e of eyes){const [x,y]=conv(e);const dir=x<conv(mouth)[0]?1:-1;
+  s+=`<path class="fbrow" d="M${x-er} ${y-er*1.25} L${x+er*dir} ${y-er*.55}" stroke="#2a1a12" stroke-width="${Math.max(1.4,er*.28)}" stroke-linecap="round" fill="none"/>`}
+ // paupières clignement + regard (pupille mobile par-dessus, petite)
+ for(const e of eyes){const [x,y]=conv(e);
+  s+=`<ellipse class="fpup" cx="${x}" cy="${y}" rx="${er*.34}" ry="${er*.40}" fill="#241610"/>`;
+  s+=`<g class="flid"><ellipse cx="${x}" cy="${y}" rx="${er*1.05}" ry="${er*.82}" fill="${skin}"/><path d="M${x-er} ${y} Q${x} ${y+er*.45} ${x+er} ${y}" stroke="#2a1a12" stroke-width="${Math.max(1.2,er*.22)}" fill="none" stroke-linecap="round"/></g>`}
+ const [mx,my]=conv(mouth);
+ s+=`<ellipse class="fmouth" cx="${mx}" cy="${my}" rx="${Math.max(2.6,d*.30)}" ry="${Math.max(2.2,d*.30)}" fill="#6e2430" stroke="#3d141c" stroke-width="1"/>`;
+ s+=`<path class="fsmile" d="M${mx-d*.34} ${my-d*.05} Q${mx} ${my+d*.38} ${mx+d*.34} ${my-d*.05}" stroke="#7a3b2e" stroke-width="${Math.max(1.6,er*.3)}" fill="none" stroke-linecap="round"/>`;
+ s+=`<path class="fsweat" d="M${conv(eyes[eyes.length-1])[0]+er*1.7} ${conv(eyes[0])[1]-er*1.6} q${er*.55} ${er*1.1} 0 ${er*1.7} q-${er*.55} -${er*.6} 0 -${er*1.7}" fill="#9fd8ff" opacity=".9"/>`;
+ return s+'</g>';
+}
+
+// ===== Visages animés (OpenBone recalibré sur le sprite du personnage + overlay corps) (OpenBone recalibré sur le sprite du personnage + overlay corps) (rigs OpenBone exportés en atlas + lecteur web MIT, tout en local : zéro appel extérieur)
 const RIG=new Set(['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan','milady','carmen','diva','hugo','moliere','voltaire','dumas','rostand','merimee','leblanc','flaubert','baudelaire']);
 function faceStatic(id){const h=RO[id]&&RO[id].head;
  if(!CHARS[id]&&typeof coachSvg==='function'){const s=coachSvg(id,'repos');return s}
@@ -1852,21 +2066,22 @@ function faceStatic(id){const h=RO[id]&&RO[id].head;
 const FCROP={quasimodo:.52,tartuffe:.34,diva:.55,rostand:.75,baudelaire:.30,voltaire:.48,flaubert:.50,esmeralda:.36,milady:.38,carmen:.38};
 function faceMount(host,id){if(!host)return null;host.innerHTML='';
  const P=window.GCPOSES&&GCPOSES[id];if(!P||!P.repos){host.innerHTML=faceStatic(id);return null}
- const wrap=document.createElement('div');wrap.className='fcm';const img=document.createElement('img');img.alt='';img.draggable=false;wrap.appendChild(img);host.appendChild(wrap);
- const h={id,v:{},dead:false,pose:'',
-  show(pose){if(h.dead||h.pose===pose||!P[pose])return;h.pose=pose;const p=P[pose],base=P.repos;
-   const size=base.h*(FCROP[id]||.42),cyf=pose==='victoire'?.78:pose==='defaite'?.72:id==='diva'?.62:.48;
-   const cx=p.hx,cy=p.hy+size*cyf;
-   img.src='sprites/'+p.f;img.style.width=(p.w/size*100)+'%';
-   img.style.left=(-(cx-size/2)/size*100)+'%';img.style.top=(-(cy-size/2)/size*100)+'%'},
+ const wrap=document.createElement('div');wrap.className='fcm';host.appendChild(wrap);
+ const cv=document.createElement('canvas');cv.width=220;cv.height=220;cv.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(cv);
+ let player=null;
+ try{if(window.OBPlayer)player=new window.OBPlayer({canvas:cv,src:'faces/'+id+'.json',fit:'cover'})}catch(e){player=null}
+ if(!player){const img=document.createElement('img');img.alt='';img.src='sprites/'+P.repos.f;wrap.appendChild(img)}
+ const h={id,v:{},dead:false,pose:'repos',player,
+  show(pose){h.pose=pose},
   set(k,x){if(h.dead||h.v[k]===x)return;h.v[k]=x;
+   if(player&&player.setInput){try{player.setInput(k,x)}catch(e){}}
    if(k==='talk')wrap.classList.toggle('talk',!!x);
-   else if(k==='lookX')wrap.style.transform='translateX('+(x*2)+'%)';
-   else if(k==='mood'||k==='tenue'){const ten=h.v.tenue||0,mood=h.v.mood||0;
-    wrap.classList.toggle('panic',mood===2&&!ten);
-    h.show(ten===1?'victoire':ten===2?'defaite':mood===2?(P.touche?'touche':P.erreur?'erreur':'repos'):mood===1&&P.erreur?'erreur':mood===3&&P.bravo?'bravo':'repos')}},
-  kill(){h.dead=true;wrap.remove()}};
- h.show('repos');return h}
+   else if(k==='lookX')wrap.style.setProperty('--lx',x);
+   else if(k==='lookY')wrap.style.setProperty('--ly',x);
+   else if(k==='mood'){wrap.classList.toggle('panic',x===2);wrap.className='fcm mood'+x+(h.v.talk?' talk':'')}
+   else if(k==='tenue'){h.show(x===1?'victoire':x===2?'defaite':'repos')}},
+  kill(){h.dead=true;try{player&&player.dispose&&player.dispose()}catch(e){}wrap.remove()}};
+ return h}
 let FH=[null,null],FHid=['',''],FT=[0,0],FR=[0,0],FHU=[0,0],FHP=null,FLK=[[0,0,0],[0,0,0]];
 function facesFor(){for(const i of [0,1]){const id=CH[i]&&CH[i].id;if(FHid[i]===id&&FH[i]&&!FH[i].dead)continue;if(FH[i])FH[i].kill();FH[i]=faceMount($('fc'+i),id);FHid[i]=id}FHP=S?S.hp.slice():null;FR=[0,0];FHU=[0,0]}
 function facesOff(){for(const i of [0,1]){if(FH[i])FH[i].kill();FH[i]=null;FHid[i]=''}}
@@ -1881,11 +2096,12 @@ function faceTick(){if(!S||!CH[0]||!CH[1]||!$('menu').hidden)return;if(FHid[0]!=
   let ten=0;const L=lvl(i);if(L>=1)ten=1;else if(L<=-2)ten=2;
   if(S.ph==='end'){const w=S.hp[i]>=S.hp[1-i];mood=w?3:1;ten=w?1:2}
   h.set('mood',mood);h.set('tenue',ten);h.set('talk',FT[i]>now);
+  const F=$('F'+i);if(F){F.classList.toggle('talk',FT[i]>now);F.className=F.className.replace(/\bmood\d\b/g,'').trim()+' mood'+mood}
   // regard : vers l'adversaire en parlant, vers la question en lisant ou en répondant, petites saccades
   const k=FLK[i];if(now>k[2]){k[0]=(Math.random()-.5)*.5;k[1]=(Math.random()-.5)*.3;k[2]=now+1200+Math.random()*2200}
   const toward=i?-.75:.75,reading=S.ph==='read'||S.ph==='play';
   const lx=FT[i]>now?toward:reading?k[0]*.6:toward*.5+k[0],ly=FT[i]>now?.1:reading?-.75+k[1]*.3:k[1];
-  if(!document.documentElement.classList.contains('rm')){h.set('lookX',Math.round(lx*20)/20);h.set('lookY',Math.round(ly*20)/20)}}}
+  if(!document.documentElement.classList.contains('rm')){h.set('lookX',Math.round(lx*20)/20);h.set('lookY',Math.round(ly*20)/20);const F2=$('F'+i);if(F2){F2.style.setProperty('--lx',lx);F2.style.setProperty('--ly',ly)}}}}
 setInterval(faceTick,150);
 // coach de la carte Règle
 let FC=null;
