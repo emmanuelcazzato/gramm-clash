@@ -283,6 +283,38 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 }
 @media(max-width:820px){#rule{width:min(640px,92vw)}}
 @media(max-width:600px){.m-tap .tools .tb{min-height:34px;padding:4px 10px;font-size:13px}}
+
+/* ===== étape 3 : roster */
+.welc{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:2px 0 4px}
+.welc .w{display:flex;align-items:flex-end;gap:2px;max-width:320px}
+.welc .w1{flex-direction:row-reverse}.welc .w1 .mv{transform:scaleX(-1)}
+.mv{width:58px;height:64px;flex:none}.mv svg{width:100%;height:100%;overflow:visible}
+.welc .mv{width:62px;height:92px}
+.wb{position:relative;background:var(--lune);color:var(--encre);border:3px solid var(--encre);border-radius:14px;padding:6px 10px;font-size:14px;line-height:1.25;margin-bottom:34px}
+.wb b{font-family:Cinzel,Georgia,serif;display:block;font-size:12px;color:#5a3519}
+.pick{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.pk{flex:1 1 230px;display:flex;align-items:center;gap:6px;background:var(--nuit);border:2px solid var(--sig,var(--pierre));border-radius:14px;padding:4px 6px;min-width:0}
+.pk .pn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.pk .pn em{font-style:normal;font-size:12px;color:var(--pl2);text-transform:uppercase;letter-spacing:.08em}
+.pk .pn b{font:900 17px Cinzel,Georgia,serif;color:var(--sig)}
+.pk .pn small{font-size:13px;color:var(--lune);opacity:.85}
+.pk .mv{width:48px;height:70px}
+.pk .pa{min-width:42px;min-height:44px;font-size:24px;line-height:1;padding:0}
+.pk .pa:disabled{opacity:.3}
+#bossov .bpv{width:min(34vmin,220px);height:min(37vmin,240px);margin:0 auto 4px;filter:drop-shadow(0 0 24px var(--sig))}
+#bossov .bpv svg{width:100%;height:100%;overflow:visible}
+#bossov b{color:var(--sig,var(--or))}
+.unl{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,rgba(255,79,179,.25),transparent);border:2px solid #ff4fb3;border-radius:14px;padding:8px;margin-bottom:10px}
+.unl .bpv{width:70px;height:76px;flex:none}.unl .bpv svg{width:100%;height:100%;overflow:visible}
+.ring{border-color:var(--rc,var(--or));box-shadow:0 0 12px var(--rc,var(--or)),inset 0 0 12px var(--rc,var(--or))}
+.rainp{position:absolute;top:-70px;width:48px;height:48px;animation:rainf 1.5s ease-in forwards}.rainp svg{width:100%;height:100%}
+@keyframes rainf{to{transform:translateY(var(--fy)) rotate(var(--r))}}
+.stage.bass{animation:bassk .09s linear 11}
+.stage.bass .q p,.stage.bass .opt{animation:wob .16s ease-in-out 6}
+@keyframes bassk{0%,100%{translate:0 0}25%{translate:-7px 4px}50%{translate:6px -5px}75%{translate:-4px -3px}}
+@keyframes wob{50%{transform:skewX(-9deg) scaleY(1.1);letter-spacing:.05em}}
+html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:none}
+@media(max-width:600px){.pk{flex-basis:100%}.welc .wb{font-size:13px}}
 </style>
 </head>
 <body>
@@ -319,17 +351,20 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
   <div class="ov" id="menu">
     <div class="card">
       <h1>Gramm'Clash</h1>
-      <p class="sub">Duel littéraire sur le parvis de Notre-Dame : Quasimodo (joueur 1) contre Cyrano (joueur 2). Chaque coup porté est une bonne réponse ; après chaque question, la règle s'affiche ; en fin de combat, la liste « À revoir » reprend toutes tes erreurs.</p>
-      <div class="row"><span>Mode</span><div class="seg" data-k="mode"><button data-v="tap">Même téléphone · face à face</button><button data-v="online">2 téléphones · en ligne</button><button data-v="solo">Solo · contre Cyrano</button><button data-v="duel">Ordinateur · 1 clavier</button></div></div>
+      <div class="welc" id="welc"></div>
+      <p class="sub">Duel littéraire sur le parvis de Notre-Dame : choisis ton champion parmi les héros de la littérature française. Chaque coup porté est une bonne réponse ; après chaque question, la règle s'affiche ; en fin de combat, la liste « À revoir » reprend toutes tes erreurs.</p>
+      <div class="row"><span>Mode</span><div class="seg" data-k="mode"><button data-v="tap">Même téléphone · face à face</button><button data-v="online">2 téléphones · en ligne</button><button data-v="solo">Solo · contre l'ordinateur</button><button data-v="duel">Ordinateur · 1 clavier</button></div></div>
       <div id="netBox" hidden>
         <div class="row"><span>Ton nom</span><div class="names"><input id="inMe" maxlength="14" placeholder="Ton prénom" aria-label="Ton nom"></div></div>
         <div class="row"><span>Partie</span><div class="seg"><button id="hostBtn">Créer une partie</button><input id="code" maxlength="4" placeholder="Code" aria-label="Code de la partie" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="joinBtn">Rejoindre</button><button id="quitBtn" hidden>Se déconnecter</button></div></div>
         <p class="nst" id="nst" aria-live="polite"></p>
       </div>
+      <div class="row" id="rowP"><span>Duellistes</span><div class="pick"><div class="pk" id="pk0"></div><div class="pk" id="pk1"></div></div></div>
+      <p class="help" id="pkHelp"></p>
       <div class="row" id="rowTh"><span>Thème</span><div class="seg" data-k="th"><button data-v="all">Tout mélangé</button><button data-v="h">Homophones</button><button data-v="p">Participe passé</button><button data-v="c">Complément du nom</button><button data-v="f">Figures de style</button><button data-v="a">Accords piégeux</button><button data-v="j">Conjugaison</button><button data-v="k">Classes et fonctions</button></div></div>
       <div class="row" id="rowT"><span>Temps</span><div class="seg" data-k="t"><button data-v="30">Tranquille · 30 s</button><button data-v="20">Normal · 20 s</button><button data-v="12">Rapide · 12 s</button></div></div>
       <div class="row" id="rowD"><span>Durée</span><div class="seg" data-k="dur"><button data-v="5">Court · 5 coups</button><button data-v="10">Long · 10 coups</button></div></div>
-      <div class="row" id="rowL"><span>Niveau</span><div class="seg" data-k="lvl"><button data-v="n">Normal</button><button data-v="h">Difficile</button><button data-v="b">Boss · 10 questions</button></div></div>
+      <div class="row" id="rowL"><span>Niveau</span><div class="seg" data-k="lvl"><button data-v="n">Normal</button><button data-v="h">Difficile</button><button data-v="b">Boss · 10 questions</button><button data-v="d" id="lvD" hidden>La Diva · boss secret</button></div></div>
       <p class="help" id="lvHelp"></p>
       <div class="row" id="namesRow"><span>Noms</span><div class="names"><input id="in0" maxlength="14" aria-label="Nom du joueur 1"><input id="in1" maxlength="14" aria-label="Nom du joueur 2"></div></div>
       <p class="help" id="help"></p>
@@ -359,7 +394,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
       <p><b>Métaphore</b> : la même image, sans outil.</p>
       <p><b>Personnification</b> : une chose ou un animal agit comme un humain.</p>
       <p><b>Hyperbole</b> : exagération. <b>Oxymore</b> : deux mots contraires côte à côte.</p>
-      <p><b>Antithèse</b> : deux idées opposées dans la phrase (le matin il rit, le soir il pleure). <b>Litote</b> : dire moins pour dire plus (ce n'est pas mauvais). <b>Euphémisme</b> : adoucir (il nous a quittés). <b>Anaphore</b> : même mot répété en début de phrase. <b>Chiasme</b> : mots en miroir A B B A (manger pour vivre, vivre pour manger).</p>
+      <p><i>Bonus, hors programme de l'épreuve (pas dans le jeu) :</i> <b>Antithèse</b> : deux idées opposées dans la phrase (le matin il rit, le soir il pleure). <b>Litote</b> : dire moins pour dire plus (ce n'est pas mauvais). <b>Euphémisme</b> : adoucir (il nous a quittés). <b>Anaphore</b> : même mot répété en début de phrase. <b>Chiasme</b> : mots en miroir A B B A (manger pour vivre, vivre pour manger).</p>
       <h3>Accords piégeux</h3>
       <p><b>Sujet inversé ou éloigné</b> : cherche qui fait l'action (dans la cour jouent les élèves). <b>La plupart</b> → verbe au pluriel.</p>
       <p><b>Couleurs</b> : composées (bleu clair) ou venant d'un nom (orange, marron) → invariables. <b>Demi, nu</b> : invariables devant le nom avec trait d'union (une demi-heure, nu-pieds) ; après le nom, demi s'accorde en genre (deux heures et demie), nu en genre et en nombre (pieds nus).</p>
@@ -566,6 +601,218 @@ function wrap(inner) {
 }
 
 const CHARS = { quasimodo, cyrano };
+// ---------------------------------------------------------------- ROSTER (étape 3)
+// Gabarit commun : mêmes proportions que Cyrano (tête ~ (132,64), sol y=262), poses idle | attack | hit | ko.
+// Tous les dessins sont originaux, d'après les archétypes littéraires du domaine public.
+function hum(o, pose = 'idle') {
+  const C = o.c, hx = 132, hy = 64, expr = pose === 'ko' ? 'ko' : pose === 'hit' ? 'hit' : pose === 'attack' ? 'attack' : 'idle';
+  const A = pose === 'attack', H = pose === 'hit';
+  const arm = (d, col, w = 13) => `<path d="${d}" stroke="${INK}" stroke-width="${w + 8}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const legs = o.skirt ? `
+      <path d="M114 230 L112 252 M146 230 L148 252" ${st(10)}/><path d="M114 230 L112 252 M146 230 L148 252" stroke="${C.leg || C.skin}" stroke-width="5"/>
+      <ellipse cx="108" cy="255" rx="15" ry="7" fill="${C.shoe}" ${ST}/><ellipse cx="152" cy="255" rx="15" ry="7" fill="${C.shoe}" ${ST}/>
+      <path d="M102 150 Q86 206 ${o.hem || 74} 244 Q130 262 ${260 - (o.hem || 74)} 244 Q176 206 160 150Z" fill="${C.low}" ${ST}/>
+      <path d="M102 150 Q90 200 ${(o.hem || 74) + 8} 240 Q104 248 118 250 Q104 200 112 152Z" fill="${C.lowD}" opacity=".6"/>
+      ${o.skirtX || ''}`
+    : A ? `<path d="M110 166 L80 248 L100 254 L128 172Z" fill="${C.low}" ${ST}/><path d="M134 168 L176 236 L162 250 L124 180Z" fill="${C.low}" ${ST}/>
+      <ellipse cx="84" cy="254" rx="17" ry="7" fill="${C.shoe}" ${ST}/><ellipse cx="176" cy="250" rx="16" ry="7" fill="${C.shoe}" ${ST} transform="rotate(30 176 250)"/>`
+    : `<path d="M110 164 L104 250 L124 252 L130 170Z" fill="${C.low}" ${ST}/><path d="M132 170 L136 252 L156 250 L152 164Z" fill="${C.low}" ${ST}/>
+      <path d="M108 200 L126 202" stroke="${C.lowD}" stroke-width="4"/>
+      <ellipse cx="110" cy="255" rx="17" ry="7" fill="${C.shoe}" ${ST}/><ellipse cx="148" cy="255" rx="17" ry="7" fill="${C.shoe}" ${ST}/>`;
+  const torso = `<path d="${o.torso || 'M104 100 Q130 88 158 100 L156 170 Q130 180 104 170Z'}" fill="${C.top}" ${ST}/>
+    <path d="M104 100 Q112 140 112 172 Q106 172 104 170Z" fill="${C.topD}" opacity=".7"/>${o.torsoX || ''}`;
+  const backArm = arm(A ? 'M108 108 Q86 120 70 108' : 'M108 108 Q94 140 96 168', C.sleeve || C.top) +
+    `<circle cx="${A ? 68 : 96}" cy="${A ? 106 : 174}" r="9" fill="${C.skin}" ${ST}/>${o.nails ? o.nails(A ? 68 : 96, A ? 106 : 174) : ''}`;
+  const hand = A ? [196, 98] : H ? [168, 184] : [164, 170];
+  const frontArm = arm(A ? 'M154 108 Q176 104 196 98' : H ? 'M154 108 Q170 150 168 184' : 'M154 108 Q168 140 164 170', C.sleeve || C.top) +
+    (o.hold ? o.hold(hand[0], hand[1], pose) : '') + `<circle cx="${hand[0]}" cy="${hand[1]}" r="10" fill="${C.skin}" ${ST}/>${o.nails ? o.nails(hand[0], hand[1]) : ''}`;
+  const head = `${o.hairB ? o.hairB(hx, hy) : ''}
+    <path d="M124 84 L124 98 L140 98 L140 84Z" fill="${C.skinD}" ${ST}/>
+    <circle cx="${hx}" cy="${hy}" r="25" fill="${C.skin}" ${ST}/>
+    <path d="M${hx - 18} ${hy + 10} q12 16 34 8 q-14 10 -30 0z" fill="${C.skinD}" opacity=".5"/>
+    ${o.hairF ? o.hairF(hx, hy) : ''}
+    ${o.glasses ? '' : face(expr, { ex1: hx + 1, ey1: hy - 2, ex2: hx + 15, ey2: hy - 4, mx: hx + 10, my: hy + 13, r: 4.2 })}
+    ${o.glasses ? o.glasses(hx, hy, expr) : ''}
+    <path d="M${hx + 22} ${hy + 1} q8 5 1 9" ${st(3)} fill="${C.skinD}"/>
+    ${o.faceX ? o.faceX(hx, hy, expr) : ''}${o.hat ? o.hat(hx, hy, pose) : ''}`;
+  const body = `${o.back ? o.back(pose) : ''}${backArm}${legs}${torso}${o.collar || ''}${head}`;
+  if (pose === 'ko') return wrap(`<ellipse cx="130" cy="262" rx="112" ry="10" fill="rgba(0,0,0,.4)"/>
+    <g transform="translate(276 106) rotate(90)">${o.back ? o.back('ko') : ''}${legs}${torso}${o.collar || ''}${head}</g>${o.ko || ''}${stars(70, 196)}`);
+  const tf = H ? 'translate(-12 4) rotate(-9 120 262)' : A ? 'translate(6 0) rotate(3 120 262)' : '';
+  const fig = `${body}${frontArm}`;
+  return wrap(`<ellipse cx="124" cy="262" rx="${o.skirt ? 80 : 64}" ry="9" fill="rgba(0,0,0,.4)"/>${o.under ? o.under(pose) : ''}
+    <g transform="${o.scale ? `translate(${130 * (1 - o.scale)} ${262 * (1 - o.scale)}) scale(${o.scale}) ` : ''}${tf}">${fig}</g>${A && o.atk ? o.atk() : ''}${H && o.hitX ? o.hitX() : ''}
+    ${H ? `<g fill="#bfe3ff" ${st(2)}><path d="M104 40 q-6 10 0 14 q6 -4 0 -14z"/></g>` : ''}`);
+}
+
+// ---------- TARTUFFE : faux dévot, rabat blanc, calotte, masque doré sur bâtonnet (qui tombe quand il est touché)
+const mask = (x, y, r = 0, c = '#f2c14e') => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 22} ${y - 6} Q${x} ${y - 18} ${x + 22} ${y - 6} Q${x + 20} ${y + 10} ${x + 6} ${y + 8} Q${x} ${y + 2} ${x - 6} ${y + 8} Q${x - 20} ${y + 10} ${x - 22} ${y - 6}Z" fill="${c}" ${st(3)}/>
+  <ellipse cx="${x - 9}" cy="${y - 2}" rx="5" ry="3.5" fill="${INK}"/><ellipse cx="${x + 9}" cy="${y - 2}" rx="5" ry="3.5" fill="${INK}"/><path d="M${x - 18} ${y - 10} q8 -5 14 -1 M${x + 4} ${y - 11} q8 -4 14 1" stroke="#b07d14" stroke-width="2.5" fill="none"/></g>`;
+function tartuffe(pose) {
+  return hum({
+    c: { skin: '#e9b892', skinD: '#c98f6a', top: '#2b2640', topD: '#1a1628', low: '#2b2640', lowD: '#1a1628', shoe: '#14111f', sleeve: '#2b2640' },
+    torso: 'M98 100 Q130 86 164 100 Q182 140 162 176 Q130 188 98 176 Q80 140 98 100Z',
+    torsoX: `<path d="M98 168 L92 220 Q130 230 170 220 L162 168Z" fill="#2b2640" ${ST}/><path d="M130 108 V214" ${st(2.5)}/>${[124, 142, 160, 178, 196].map(y => `<circle cx="130" cy="${y}" r="3" fill="#8f8ab4" ${st(1.5)}/>`).join('')}`,
+    collar: `<path d="M116 96 L146 96 L150 116 L131 112 L112 116Z" fill="#f4eed8" ${ST}/>`,
+    hairB: (x, y) => `<path d="M${x - 26} ${y - 2} Q${x - 30} ${y + 24} ${x - 16} ${y + 26} L${x - 10} ${y}Z" fill="#6b5a4a" ${ST}/>`,
+    hairF: (x, y) => `<path d="M${x - 22} ${y - 14} Q${x} ${y - 36} ${x + 22} ${y - 14} Q${x} ${y - 24} ${x - 22} ${y - 14}Z" fill="#14111f" ${ST}/>`,
+    faceX: (x, y, e) => e === 'idle' ? `<path d="M${x - 2} ${y - 12} l10 3 M${x + 12} ${y - 12} l8 -3" ${st(3)}/>` : '',
+    hold: (x, y, p) => p === 'hit' ? `<path d="M${x} ${y} l14 22" stroke="#8a5a2b" stroke-width="5" ${''}/>` : `<path d="M${x} ${y} L${x + 6} ${y - 40}" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M${x} ${y} L${x + 6} ${y - 40}" ${st(2)}/>${mask(x + 8, y - 52, p === 'attack' ? -12 : 6)}`,
+    hitX: () => mask(196, 246, 160),
+    atk: () => `<g font-family="Cinzel,Georgia,serif" font-weight="900" font-size="22" fill="#f2c14e" stroke="${INK}" stroke-width="1.5"><text x="222" y="118">ça ?</text><text x="234" y="146">sa !</text></g>`,
+    ko: mask(200, 246, 170),
+  }, pose);
+}
+
+// ---------- ARSÈNE LUPIN : haut-de-forme, monocle, cape doublée de rouge, canne à pommeau, carte de visite
+function lupin(pose) {
+  return hum({
+    c: { skin: '#ecc3a0', skinD: '#c8977a', top: '#1d1b2e', topD: '#0f0e1a', low: '#1d1b2e', lowD: '#0f0e1a', shoe: '#0e0b1f', sleeve: '#1d1b2e' },
+    back: p => p === 'ko' ? `<path d="M106 96 Q80 160 86 214 L150 210 Q150 150 156 98Z" fill="#b3263a" ${ST}/>` : `<path d="M106 96 Q74 170 ${p === 'attack' ? 52 : 70} 226 L120 214 Q126 150 156 98Z" fill="#b3263a" ${ST}/><path d="M106 96 Q74 170 ${p === 'attack' ? 52 : 70} 226 L80 222 Q96 160 112 100Z" fill="#1d1b2e" ${ST}/>`,
+    torsoX: `<path d="M120 98 L130 150 L142 98Z" fill="#f4eed8" ${st(2.5)}/><path d="M122 100 L130 108 L138 100 L130 94Z" fill="#d6344f" ${st(2)}/><path d="M104 170 L98 206 L114 200 Z M156 170 L164 206 L148 200Z" fill="#1d1b2e" ${ST}/>`,
+    hairF: (x, y) => `<path d="M${x - 24} ${y - 6} Q${x - 20} ${y - 24} ${x + 6} ${y - 22} Q${x - 12} ${y - 14} ${x - 16} ${y + 2}Z" fill="#14111f" ${ST}/>`,
+    faceX: (x, y) => `<circle cx="${x + 15}" cy="${y - 4}" r="8" fill="none" stroke="#f2c14e" stroke-width="3"/><circle cx="${x + 15}" cy="${y - 4}" r="8" fill="none" ${st(1.5)}/><path d="M${x + 15} ${y + 4} q-4 18 -18 26" stroke="#f2c14e" stroke-width="1.6" fill="none"/>
+      <path d="M${x + 4} ${y + 8} q6 -3 10 0 q4 -3 10 0" ${st(3)} fill="none"/>`,
+    hat: (x, y, p) => `<g transform="rotate(${p === 'hit' ? -18 : -4} ${x} ${y - 20})"><rect x="${x - 30}" y="${y - 30}" width="60" height="8" rx="4" fill="#14111f" ${ST}/><path d="M${x - 19} ${y - 28} L${x - 17} ${y - 72} L${x + 19} ${y - 72} L${x + 21} ${y - 28}Z" fill="#1d1b2e" ${ST}/><path d="M${x - 18} ${y - 40} L${x + 20} ${y - 40} L${x + 20} ${y - 32} L${x - 18} ${y - 32}Z" fill="#b3263a" ${st(2)}/></g>`,
+    hold: (x, y, p) => p === 'attack' ? `<path d="M${x} ${y} L${x + 44} ${y - 30}" stroke="#14111f" stroke-width="7" stroke-linecap="round"/><circle cx="${x + 46}" cy="${y - 32}" r="7" fill="#f2c14e" ${st(2.5)}/>` : `<path d="M${x} ${y} L${x + 8} ${y + 78}" stroke="#14111f" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${y - 4}" r="7" fill="#f2c14e" ${st(2.5)}/>`,
+    atk: () => `<g transform="rotate(-14 236 64)"><rect x="212" y="48" width="50" height="30" rx="3" fill="#f4eed8" ${st(3)}/><text x="237" y="70" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" font-size="15" fill="${INK}">A. L.</text></g>`,
+  }, pose);
+}
+
+// ---------- GAVROCHE : gamin de Paris, casquette trop grande, veste rapiécée, écharpe rouge, pavé
+const pave = (x, y, r = 0) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 12} ${y - 9} L${x + 12} ${y - 10} L${x + 13} ${y + 9} L${x - 11} ${y + 10}Z" fill="#8f8ab4" ${st(3)}/><path d="M${x - 8} ${y - 5} l10 -1" stroke="#c9c5e0" stroke-width="3"/></g>`;
+function gavroche(pose) {
+  return hum({
+    scale: .88,
+    c: { skin: '#eebd96', skinD: '#c78f6c', top: '#7a5a3a', topD: '#58402a', low: '#4a5a78', lowD: '#33415a', shoe: '#2a1e14', sleeve: '#7a5a3a' },
+    torso: 'M102 100 Q130 88 160 100 L164 176 Q130 186 98 176Z',
+    torsoX: `<path d="M140 130 l14 -2 l2 14 l-14 2z" fill="#a98a52" ${st(2.5)}/><path d="M108 150 l12 0 l0 12 l-12 0z" fill="#5f7f5a" ${st(2.5)}/>`,
+    collar: `<path d="M112 94 Q132 104 154 94 L150 108 Q132 116 114 108Z" fill="#d6344f" ${ST}/><path d="M118 106 L110 132 L122 128Z" fill="#d6344f" ${ST}/>`,
+    hairB: (x, y) => `<path d="M${x - 24} ${y - 4} l-6 10 l8 -2 l-4 10 l8 -4Z" fill="#6b3f1e" ${ST}/>`,
+    faceX: (x, y) => `<g fill="#b8673a"><circle cx="${x - 4}" cy="${y + 6}" r="1.6"/><circle cx="${x + 2}" cy="${y + 9}" r="1.6"/><circle cx="${x + 18}" cy="${y + 7}" r="1.6"/></g>`,
+    hat: (x, y, p) => `<g transform="rotate(${p === 'hit' ? -22 : -8} ${x} ${y - 16})"><path d="M${x - 30} ${y - 10} Q${x - 30} ${y - 46} ${x + 4} ${y - 44} Q${x + 34} ${y - 40} ${x + 28} ${y - 14}Z" fill="#5a5468" ${ST}/><path d="M${x + 6} ${y - 14} Q${x + 34} ${y - 18} ${x + 50} ${y - 6} Q${x + 30} ${y - 4} ${x + 6} ${y - 8}Z" fill="#3a3548" ${ST}/><circle cx="${x - 2}" cy="${y - 44}" r="4" fill="#3a3548" ${st(2)}/></g>`,
+    hold: (x, y, p) => p === 'attack' ? '' : pave(x + 2, y + 10, 8),
+    atk: () => `${pave(222, 70, 20)}${pave(246, 46, -30)}<path d="M206 80 l12 -6 M210 92 l14 -2" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/>`,
+  }, pose);
+}
+
+// ---------- ESMERALDA + DJALI : jupe sarcelle pailletée d'or, corsage safran, tresse, fleur écarlate, tambourin ; la chèvre Djali aux cornes dorées
+const djali = (x, y, j = 0) => `<g transform="translate(${x} ${y - j})">
+  <path d="M-22 -6 Q-24 -26 2 -28 Q22 -28 24 -12 Q24 0 8 2 L-14 2 Q-22 0 -22 -6Z" fill="#f4eed8" ${st(3)}/>
+  <path d="M-16 0 l-2 16 M-6 2 l-1 15 M8 2 l1 15 M16 0 l3 15" ${st(5)}/><path d="M-16 0 l-2 16 M-6 2 l-1 15 M8 2 l1 15 M16 0 l3 15" stroke="#f4eed8" stroke-width="2.5"/>
+  <path d="M20 -22 Q28 -40 40 -34 Q46 -28 42 -20 Q36 -12 26 -16Z" fill="#f4eed8" ${st(3)}/>
+  <path d="M28 -36 q-4 -14 6 -18 M34 -36 q2 -12 12 -12" stroke="#f2c14e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M28 -36 q-4 -14 6 -18 M34 -36 q2 -12 12 -12" ${st(1.5)} fill="none"/>
+  <circle cx="38" cy="-28" r="2.2" fill="${INK}"/><path d="M40 -18 q2 8 -2 10" ${st(2)} fill="none"/><path d="M-22 -10 q-8 -2 -8 -10" ${st(3)} fill="none"/></g>`;
+const tambourin = (x, y, r = 0) => `<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="20" ry="22" fill="#f4eed8" ${st(3)}/><ellipse cx="${x}" cy="${y}" rx="20" ry="22" fill="none" stroke="#b07d14" stroke-width="6"/><ellipse cx="${x}" cy="${y}" rx="20" ry="22" fill="none" ${st(2)}/>${[0, 1, 2, 3, 4, 5].map(k => `<circle cx="${x + Math.cos(k * 1.05) * 20}" cy="${y + Math.sin(k * 1.05) * 22}" r="3.5" fill="#f2c14e" ${st(1.5)}/>`).join('')}<path d="M${x - 4} ${y + 22} q-6 16 -2 28 M${x + 4} ${y + 22} q8 14 4 26" stroke="#d6344f" stroke-width="3" fill="none"/></g>`;
+function esmeralda(pose) {
+  return hum({
+    skirt: true, hem: 70,
+    c: { skin: '#d9a077', skinD: '#b07a52', top: '#e6a23c', topD: '#b9791f', low: '#1f7f86', lowD: '#135a60', shoe: '#6b3a1e', sleeve: '#b4492f', leg: '#d9a077' },
+    skirtX: `<g fill="#f2c14e">${[[96, 200], [120, 214], [146, 206], [168, 222], [108, 236], [140, 238], [86, 230], [172, 196], [130, 186]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3"/>`).join('')}</g><path d="M80 244 Q130 258 180 244" stroke="#f2c14e" stroke-width="4" fill="none"/>`,
+    torso: 'M108 100 Q130 92 154 100 L150 156 Q130 162 110 156Z',
+    torsoX: `<path d="M114 118 L146 118 M116 132 L144 132 M118 146 L142 146" stroke="#7d5212" stroke-width="3"/>`,
+    under: p => p === 'ko' ? djali(40, 250) : djali(p === 'attack' ? 40 : 28, 250, p === 'attack' ? 26 : 0),
+    hairB: (x, y) => `<path d="M${x - 24} ${y - 10} Q${x - 34} ${y + 20} ${x - 22} ${y + 34} Q${x - 30} ${y + 60} ${x - 18} ${y + 88}" stroke="${INK}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M${x - 24} ${y - 10} Q${x - 34} ${y + 20} ${x - 22} ${y + 34} Q${x - 30} ${y + 60} ${x - 18} ${y + 88}" stroke="#3a2016" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="9 3"/>`,
+    hairF: (x, y) => `<path d="M${x - 26} ${y} Q${x - 26} ${y - 30} ${x + 2} ${y - 28} Q${x + 24} ${y - 26} ${x + 20} ${y - 14} Q${x} ${y - 20} ${x - 16} ${y - 8} Q${x - 20} ${y + 2} ${x - 26} ${y}Z" fill="#3a2016" ${ST}/>
+      <g transform="translate(${x - 14} ${y - 24})">${[0, 1, 2, 3, 4].map(k => `<ellipse cx="${Math.cos(k * 1.26) * 6}" cy="${Math.sin(k * 1.26) * 6}" rx="5" ry="4" fill="#d6344f" ${st(1.5)} transform="rotate(${k * 72} ${Math.cos(k * 1.26) * 6} ${Math.sin(k * 1.26) * 6})"/>`).join('')}<circle r="3" fill="#f2c14e" ${st(1.5)}/></g>`,
+    faceX: (x, y) => `<path d="M${x + 6} ${y + 12} q4 2 8 0" stroke="#b4492f" stroke-width="2"/>`,
+    hold: (x, y, p) => tambourin(x + (p === 'attack' ? 14 : 4), y - (p === 'attack' ? 14 : 6), p === 'attack' ? -20 : 10),
+    atk: () => `<g fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"><path d="M226 54 q10 10 0 20"/><path d="M238 46 q16 18 0 36"/></g><g font-size="22" fill="#f2c14e" font-family="Georgia,serif" stroke="${INK}" stroke-width="1"><text x="236" y="40">♪</text><text x="252" y="104">♫</text></g>`,
+  }, pose);
+}
+
+// ---------- MILADY : boucles blondes, robe émeraude, grand col de dentelle, perles, lettre scellée de cire rouge
+const lettre = (x, y, r = 0) => `<g transform="rotate(${r} ${x} ${y})"><rect x="${x - 18}" y="${y - 12}" width="36" height="24" rx="2" fill="#f4eed8" ${st(3)}/><path d="M${x - 18} ${y - 12} L${x} ${y + 2} L${x + 18} ${y - 12}" fill="none" ${st(2)}/><circle cx="${x}" cy="${y + 2}" r="6" fill="#b3263a" ${st(2)}/><path d="M${x - 2} ${y} l4 4 M${x + 2} ${y} l-4 4" stroke="#f2c14e" stroke-width="1.5"/></g>`;
+function milady(pose) {
+  return hum({
+    skirt: true, hem: 66,
+    c: { skin: '#f2cfb4', skinD: '#d6a98c', top: '#1d6b4f', topD: '#124a36', low: '#1d6b4f', lowD: '#124a36', shoe: '#0e0b1f', sleeve: '#1d6b4f' },
+    skirtX: `<path d="M118 152 L106 246 M142 152 L156 246" stroke="#124a36" stroke-width="3"/><path d="M70 244 Q130 260 190 244" stroke="#f2c14e" stroke-width="4" fill="none"/>`,
+    torso: 'M108 100 Q130 92 154 100 L148 156 Q130 162 112 156Z',
+    collar: `<path d="M100 100 Q130 116 162 100 Q156 120 130 122 Q104 120 100 100Z" fill="#f4eed8" ${ST}/><path d="M106 104 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" stroke="#c9c5e0" stroke-width="2" fill="none"/>${[112, 122, 132, 142, 152].map((x, k) => `<circle cx="${x}" cy="${96 + (k === 2 ? 2 : k % 2)}" r="3" fill="#f4eed8" ${st(1.2)}/>`).join('')}`,
+    hairB: (x, y) => `<g fill="#f0d27a" ${ST}>${[-28, -22, -14].map((d, k) => `<ellipse cx="${x + d}" cy="${y + 14 + k * 12}" rx="8" ry="11"/>`).join('')}</g>`,
+    hairF: (x, y) => `<path d="M${x - 26} ${y + 2} Q${x - 28} ${y - 30} ${x + 2} ${y - 30} Q${x + 26} ${y - 28} ${x + 24} ${y - 12} Q${x + 8} ${y - 22} ${x - 8} ${y - 14} Q${x - 20} ${y - 8} ${x - 26} ${y + 2}Z" fill="#f0d27a" ${ST}/><path d="M${x - 14} ${y - 22} q10 -4 18 0" stroke="#fff3c4" stroke-width="3" fill="none"/>`,
+    faceX: (x, y, e) => `<circle cx="${x + 20}" cy="${y + 8}" r="1.6" fill="${INK}"/>${e === 'idle' ? `<path d="M${x - 2} ${y - 10} l10 -2 M${x + 12} ${y - 12} l8 2" ${st(2.5)}/>` : ''}<path d="M${x + 5} ${y + 13} q5 2 10 -1" stroke="#b3263a" stroke-width="2.5" fill="none"/>`,
+    hold: (x, y, p) => lettre(x + (p === 'attack' ? 12 : 4), y - (p === 'attack' ? 8 : 4), p === 'attack' ? -10 : 8),
+    atk: () => `<g opacity=".95"><circle cx="230" cy="64" r="13" fill="#b3263a" ${st(2.5)}/><path d="M224 58 l12 12 M236 58 l-12 12" stroke="#f2c14e" stroke-width="2.5"/></g>`,
+  }, pose);
+}
+
+// ---------- CARMEN : chignon noir et rose rouge, robe rouge à volants noirs, châle de dentelle, éventail
+const eventail = (x, y, open, r = 0) => open
+  ? `<g transform="rotate(${r} ${x} ${y})"><path d="M${x} ${y} L${x - 26} ${y - 30} Q${x} ${y - 46} ${x + 26} ${y - 30}Z" fill="#c8243a" ${st(3)}/>${[-20, -10, 0, 10, 20].map(d => `<path d="M${x} ${y} L${x + d} ${y - 38}" ${st(1.5)}/>`).join('')}<path d="M${x - 26} ${y - 30} Q${x} ${y - 46} ${x + 26} ${y - 30}" stroke="#0e0b1f" stroke-width="5" fill="none"/></g>`
+  : `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 3} ${y} L${x - 5} ${y - 34} L${x + 5} ${y - 34} L${x + 3} ${y}Z" fill="#c8243a" ${st(2.5)}/></g>`;
+const rose = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="9" fill="#d6344f" ${st(2.5)}/><path d="M-4 -2 q4 -6 8 0 q-4 6 -8 0M-6 3 q6 4 12 0" ${st(1.5)} fill="none"/><path d="M-6 8 l-6 8 M4 9 l8 6" stroke="#36c29a" stroke-width="4" stroke-linecap="round"/></g>`;
+function carmen(pose) {
+  return hum({
+    skirt: true, hem: 62,
+    c: { skin: '#dfa982', skinD: '#b98057', top: '#c8243a', topD: '#8e1627', low: '#c8243a', lowD: '#8e1627', shoe: '#0e0b1f', sleeve: '#c8243a', leg: '#dfa982' },
+    skirtX: `<path d="M78 214 Q130 226 182 214 L188 240 Q130 256 72 240Z" fill="#0e0b1f" ${st(2)}/><path d="M74 240 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0" stroke="#c8243a" stroke-width="3" fill="none"/><path d="M90 186 Q130 196 170 186" stroke="#0e0b1f" stroke-width="5" fill="none"/>`,
+    torso: 'M108 100 Q130 92 154 100 L150 156 Q130 162 110 156Z',
+    collar: `<path d="M98 104 Q130 128 164 104 L170 134 Q130 150 92 134Z" fill="#0e0b1f" opacity=".85" ${st(2)}/><path d="M98 134 q6 6 12 0 q6 6 12 0 q6 6 12 0 q6 6 12 0 q6 6 12 0 q6 6 12 0" stroke="#8f8ab4" stroke-width="1.5" fill="none"/>`,
+    hairB: (x, y) => `<circle cx="${x - 22}" cy="${y - 6}" r="15" fill="#120d14" ${ST}/>`,
+    hairF: (x, y) => `<path d="M${x - 26} ${y + 4} Q${x - 28} ${y - 30} ${x + 2} ${y - 30} Q${x + 26} ${y - 28} ${x + 24} ${y - 10} Q${x + 4} ${y - 24} ${x - 14} ${y - 10} Q${x - 22} ${y - 2} ${x - 26} ${y + 4}Z" fill="#120d14" ${ST}/>${rose(x - 22, y - 22, 1.05)}`,
+    faceX: (x, y, e) => `<path d="M${x + 4} ${y + 13} q6 3 12 -1" stroke="#c8243a" stroke-width="3" fill="none"/>${e === 'idle' ? `<path d="M${x - 2} ${y - 10} q6 -4 10 -1 M${x + 12} ${y - 12} q6 -3 10 1" ${st(2.5)} fill="none"/>` : ''}<circle cx="${x + 26}" cy="${y + 6}" r="3" fill="#f2c14e" ${st(1.2)}/>`,
+    hold: (x, y, p) => eventail(x + 4, y - 2, p === 'attack', p === 'attack' ? 20 : 10),
+    atk: () => `${rose(226, 60, 1.1)}${rose(248, 92, .9)}${rose(214, 108, .8)}`,
+  }, pose);
+}
+
+// ---------- CANDIDE (accueil) : jeune homme naïf, justaucorps bleu ciel, cravate blanche, petit tricorne, binette et jeune pousse
+function candide(pose) {
+  return hum({
+    c: { skin: '#f0c9a8', skinD: '#cf9e82', top: '#6fa3d6', topD: '#4a7cb0', low: '#efe3c2', lowD: '#c9b98f', shoe: '#2a1e14', sleeve: '#6fa3d6' },
+    torsoX: `<path d="M104 166 L98 212 L116 204 Z M156 166 L164 212 L146 204Z" fill="#6fa3d6" ${ST}/>${[118, 134, 150].map(y => `<circle cx="140" cy="${y}" r="3" fill="#f2c14e" ${st(1.2)}/>`).join('')}`,
+    collar: `<path d="M120 96 L142 96 L138 120 L131 126 L124 120Z" fill="#f4eed8" ${ST}/>`,
+    hairB: (x, y) => `<path d="M${x - 26} ${y - 2} q-6 14 4 22" stroke="#e8c45a" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+    hairF: (x, y) => `<g fill="#e8c45a" ${st(2.5)}>${[[-20, -12], [-10, -18], [2, -20], [14, -18]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="8"/>`).join('')}</g>`,
+    faceX: (x, y) => `<circle cx="${x + 20}" cy="${y + 8}" r="4" fill="#e88c8c" opacity=".6"/>`,
+    hat: (x, y, p) => `<path d="M${x - 26} ${y - 22} Q${x} ${y - 44} ${x + 26} ${y - 22} Q${x} ${y - 30} ${x - 26} ${y - 22}Z" fill="#26213f" ${ST} transform="rotate(${p === 'hit' ? -16 : -4} ${x} ${y - 24})"/>`,
+    hold: (x, y, p) => p === 'attack' ? `<path d="M${x} ${y} L${x + 48} ${y - 24}" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M${x + 44} ${y - 34} l14 4 l-6 16Z" fill="#8f8ab4" ${st(2.5)}/>` : `<path d="M${x} ${y} L${x + 6} ${y + 80}" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M${x - 4} ${y + 78} l20 0 l-4 10 l-14 0Z" fill="#8f8ab4" ${st(2.5)}/>`,
+    atk: () => `<g transform="translate(226 84)"><path d="M0 18 V0" stroke="#36c29a" stroke-width="4"/><ellipse cx="-8" cy="2" rx="9" ry="5" fill="#36c29a" ${st(2)} transform="rotate(-30 -8 2)"/><ellipse cx="8" cy="-4" rx="9" ry="5" fill="#36c29a" ${st(2)} transform="rotate(30 8 -4)"/></g>`,
+  }, pose);
+}
+
+// ---------- D'ARTAGNAN (accueil) : casaque bleue à croix blanche, grand col blanc, feutre gris à plume rouge, moustache, bottes à revers, rapière
+function dartagnan(pose) {
+  return hum({
+    c: { skin: '#e3b08a', skinD: '#bf8866', top: '#2f6fd6', topD: '#1f4c99', low: '#5a3a22', lowD: '#3a2416', shoe: '#3a2416', sleeve: '#c9a26b' },
+    torsoX: `<path d="M110 102 L152 102 L150 182 L112 182Z" fill="#2f6fd6" ${ST}/><path d="M131 112 V170 M116 136 H146" stroke="#f4eed8" stroke-width="7"/><path d="M131 112 V170 M116 136 H146" ${st(1.5)}/>`,
+    collar: `<path d="M110 98 Q131 112 152 98 L156 112 Q131 122 106 112Z" fill="#f4eed8" ${ST}/>`,
+    hairB: (x, y) => `<path d="M${x - 26} ${y - 8} Q${x - 34} ${y + 24} ${x - 20} ${y + 34} L${x - 8} ${y + 10}Z" fill="#3a2416" ${ST}/>`,
+    faceX: (x, y) => `<path d="M${x + 4} ${y + 9} q6 -5 10 0 q4 -5 12 -2" ${st(3.5)} fill="none"/><path d="M${x + 12} ${y + 19} l-2 8 l5 -4" fill="#3a2416" ${st(2)}/>`,
+    hat: (x, y, p) => `<g transform="rotate(${p === 'hit' ? -20 : -6} ${x} ${y - 20})"><path d="M${x - 40} ${y - 16} Q${x} ${y - 34} ${x + 40} ${y - 18} Q${x + 4} ${y - 8} ${x - 40} ${y - 16}Z" fill="#6b6880" ${ST}/><path d="M${x - 20} ${y - 22} Q${x - 14} ${y - 50} ${x + 6} ${y - 48} Q${x + 22} ${y - 46} ${x + 20} ${y - 22}Z" fill="#6b6880" ${ST}/><path d="M${x - 10} ${y - 44} Q${x - 50} ${y - 66} ${x - 58} ${y - 30} Q${x - 40} ${y - 50} ${x - 14} ${y - 36}Z" fill="#d6344f" ${ST}/></g>`,
+    hold: (x, y, p) => p === 'attack' ? `<path d="M${x} ${y} L${x + 70} ${y - 22}" stroke="#d9dce6" stroke-width="5" stroke-linecap="round"/><path d="M${x} ${y} L${x + 70} ${y - 22}" ${st(1.5)}/><path d="M${x - 6} ${y - 10} q10 12 4 22" stroke="#f2c14e" stroke-width="5" fill="none"/>` : `<path d="M${x} ${y} L${x + 30} ${y + 70}" stroke="#d9dce6" stroke-width="5" stroke-linecap="round"/><path d="M${x} ${y} L${x + 30} ${y + 70}" ${st(1.5)}/><path d="M${x - 10} ${y - 2} q10 -10 20 2" stroke="#f2c14e" stroke-width="5" fill="none"/>`,
+    atk: () => `<path d="M216 52 l24 -14 M222 70 l30 -6 M218 88 l26 6" stroke="#f4eed8" stroke-width="4" stroke-linecap="round"/>`,
+  }, pose);
+}
+
+// ---------- LA DIVA (boss secret) : archétype original de diva pop. Perruque sculpturale à étages, lunettes œil-de-chat, ongles immenses,
+// combinaison à paillettes, épaulettes dorées, bottes plateformes, micro. Ne représente aucune artiste réelle.
+function diva(pose) {
+  const nails = (x, y) => `<g fill="#ff4fb3" ${st(1.5)}>${[-40, -10, 20].map(a => `<path d="M${x} ${y} l${Math.cos(a * Math.PI / 180) * 18} ${Math.sin(a * Math.PI / 180) * 18 - 2} l3 4Z"/>`).join('')}</g>`;
+  return hum({
+    c: { skin: '#c98a62', skinD: '#a06a46', top: '#43d6c8', topD: '#22998e', low: '#43d6c8', lowD: '#22998e', shoe: '#f4eed8', sleeve: '#43d6c8' },
+    torso: 'M100 98 Q130 90 162 98 L150 168 Q130 176 112 168Z',
+    torsoX: `<g fill="#f4eed8" opacity=".85">${[[118, 116], [140, 124], [126, 140], [146, 150], [116, 158], [134, 104]].map(([a, b]) => `<path d="M${a} ${b - 4} l1.5 3 3 1 -3 1 -1.5 3 -1.5 -3 -3 -1 3 -1z"/>`).join('')}</g>
+      <path d="M92 96 Q104 84 118 96 L112 110 Q100 106 92 96Z M170 96 Q158 84 144 96 L150 110 Q162 106 170 96Z" fill="#f2c14e" ${ST}/>`,
+    nails,
+    hairB: (x, y) => `<g ${ST}><path d="M${x - 30} ${y + 6} Q${x - 40} ${y - 30} ${x - 20} ${y - 40} L${x + 26} ${y - 40} Q${x + 40} ${y - 26} ${x + 30} ${y + 2}Z" fill="#7b3cff"/>
+      <path d="M${x - 22} ${y - 38} Q${x - 30} ${y - 72} ${x} ${y - 80} Q${x + 30} ${y - 72} ${x + 22} ${y - 38}Z" fill="#7b3cff"/>
+      <path d="M${x - 12} ${y - 76} Q${x - 16} ${y - 104} ${x + 2} ${y - 110} Q${x + 18} ${y - 102} ${x + 12} ${y - 76}Z" fill="#9b6bff"/></g>
+      <path d="M${x - 26} ${y - 40} H${x + 26} M${x - 18} ${y - 76} H${x + 16}" stroke="#f2c14e" stroke-width="5"/><path d="M${x - 26} ${y - 40} H${x + 26} M${x - 18} ${y - 76} H${x + 16}" ${st(1.5)}/>`,
+    hairF: (x, y) => `<path d="M${x - 24} ${y - 6} Q${x - 10} ${y - 26} ${x + 22} ${y - 18}" stroke="#7b3cff" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+    glasses: (x, y, e) => e === 'ko' ? face('ko', { ex1: x + 1, ey1: y - 2, ex2: x + 15, ey2: y - 4, mx: x + 10, my: y + 13 }) : `
+      <path d="M${x - 8} ${y - 8} L${x + 8} ${y - 8} L${x + 6} ${y + 2} L${x - 6} ${y + 2}Z M${x + 10} ${y - 9} L${x + 28} ${y - 11} L${x + 24} ${y + 1} L${x + 12} ${y + 1}Z" fill="#ff4fb3" ${st(2.5)}/>
+      <path d="M${x - 8} ${y - 8} l-6 -6 M${x + 28} ${y - 11} l4 -6" stroke="#f2c14e" stroke-width="3"/>
+      ${e === 'hit' ? `<ellipse cx="${x + 10}" cy="${y + 15}" rx="6" ry="7" fill="#5a1a22" ${st(3)}/>` : `<path d="M${x + 2} ${y + 13} q8 ${e === 'attack' ? 8 : 4} 16 -1" fill="#c8243a" ${st(2.5)}/>`}`,
+    hold: (x, y, p) => `<g transform="rotate(${p === 'attack' ? -60 : -20} ${x} ${y})"><rect x="${x - 4}" y="${y - 2}" width="8" height="30" rx="3" fill="#14111f" ${st(2)}/><circle cx="${x}" cy="${y - 8}" r="9" fill="#f2c14e" ${st(2.5)}/></g>`,
+    atk: () => `<g fill="#ff4fb3" ${st(2)}>${[0, 1, 2, 3, 4].map(k => `<rect x="${212 + k * 10}" y="${80 - [10, 24, 36, 20, 30][k]}" width="7" height="${[10, 24, 36, 20, 30][k] * 2}" rx="3"/>`).join('')}</g>`,
+  }, pose);
+}
+
+Object.assign(CHARS, { tartuffe, lupin, gavroche, esmeralda, milady, carmen, candide, dartagnan, diva });
+
 
 </script>
 <script>
@@ -820,7 +1067,7 @@ RAW.push(
 ["c","La boîte À BIJOUX est posée SUR LA COMMODE.",["CDN / CC de lieu","CC de lieu / CDN","CDN / CDN","COI / CC de lieu"],"« à bijoux » complète le nom « boîte » → CDN ; « sur la commode » dit où → CC de lieu.",F2],
 ["c","Il parle DE SON VOYAGE avec le guide DU MUSÉE.",["COI / CDN","CDN / CDN","COI / COI","CDN / COI"],"Parler de quelque chose → COI ; « du musée » complète le nom « guide » → CDN.",F2],
 ["f","Le vent hurlait comme un loup affamé.",["Personnification + comparaison","Personnification + métaphore","Hyperbole + comparaison","Métaphore + comparaison"],"Le vent qui hurle → personnification ; « comme un loup » → comparaison (outil « comme »)."],
-["f","Ce petit géant a couru mille kilomètres.",["Oxymore + hyperbole","Antithèse + hyperbole","Oxymore + litote","Métaphore + hyperbole"],"« petit géant » : deux contraires collés → oxymore ; « mille kilomètres » : exagération → hyperbole."],
+["f","Ce petit géant a couru mille kilomètres.",["Oxymore + hyperbole","Comparaison + hyperbole","Oxymore + litote","Métaphore + hyperbole"],"« petit géant » : deux contraires collés → oxymore ; « mille kilomètres » : exagération → hyperbole."],
 ["f","Il n'est pas bête : c'est un vrai dictionnaire.",["Litote + métaphore","Euphémisme + métaphore","Litote + comparaison","Antithèse + métaphore"],"« pas bête » = très intelligent → litote ; « c'est un dictionnaire », sans outil → métaphore."],
 ["a","La plupart des filles ___ des robes ___.",["portaient / bleu clair","portait / bleu clair","portaient / bleues claires","portait / bleues claires"],"« La plupart des » → verbe au pluriel ; couleur composée → invariable."],
 ["a","Dans le jardin ___ les enfants, ___-pieds.",["couraient / nu","courait / nu","couraient / nus","courait / nus"],"Sujet inversé « les enfants » → pluriel ; nu devant le nom avec trait d'union → invariable."],
@@ -831,9 +1078,12 @@ RAW.push(
 );
 
 const FIG=['Comparaison','Métaphore','Personnification','Hyperbole','Oxymore'],ADV=['Antithèse','Litote','Euphémisme','Anaphore','Chiasme'];
+// Hors programme de l'épreuve du 15 déc. (le cours ne voit que 5 figures) : gardées dans la banque, mais jamais tirées
+const HORS=['Antithèse','Litote','Euphémisme','Anaphore','Chiasme'];
 const BANK=RAW.map((r,i)=>{const [t,s,o,e,p]=r,hard=i>=HARD_FROM;
  if(t==='f'&&typeof o==='string'){const fam=FIG.includes(o)?FIG:ADV,others=fam.filter(x=>x!==o);others.splice(i%4,1);if(o==='Antithèse')others[2]='Oxymore';return {t,s,o:[o,...others],e,p:p||PR.f,hard}}
  return {t,s,o,e,p:p||PR[t],hard}});
+BANK.forEach(b=>{b.hp=b.t==='f'&&HORS.some(h=>b.o[0].includes(h))});
 const THK=['all','h','p','c','f','a','j','k'];
 const MK='grammclash-miss';
 const loadMiss=()=>{try{const a=JSON.parse(localStorage.getItem(MK)||'[]');return Array.isArray(a)?[...new Set(a.filter(x=>Number.isInteger(x)&&x>=0&&x<BANK.length))]:[]}catch(e){return []}};
@@ -851,10 +1101,10 @@ const clean=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,14)||'Adversaire
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const TOUCH=matchMedia('(pointer:coarse)').matches;if(TOUCH)document.documentElement.classList.add('touch');
 const kb=t=>TOUCH?'':' ('+t+')';
-const cfg={mode:TOUCH?'tap':'duel',th:'all',t:'20',dur:'5',lvl:'n',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false};
+const cfg={mode:TOUCH?'tap':'duel',th:'all',t:'20',dur:'5',lvl:'n',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false,p0:'quasimodo',p1:'cyrano'};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('grammclash')||'{}'))}catch(e){}
 if(!['duel','tap','online','solo'].includes(cfg.mode)||(TOUCH&&cfg.mode==='duel'))cfg.mode=TOUCH?'tap':'duel';
-if(!THK.includes(cfg.th))cfg.th='all';if(!['n','h','b'].includes(cfg.lvl))cfg.lvl='n';if(!['30','20','12'].includes(cfg.t))cfg.t='20';if(!['5','10'].includes(cfg.dur))cfg.dur='5';
+if(!THK.includes(cfg.th))cfg.th='all';if(!['n','h','b','d'].includes(cfg.lvl))cfg.lvl='n';if(!['30','20','12'].includes(cfg.t))cfg.t='20';if(!['5','10'].includes(cfg.dur))cfg.dur='5';
 const save=()=>{try{localStorage.setItem('grammclash',JSON.stringify(cfg))}catch(e){}};
 if(typeof cfg.rm!=='boolean')cfg.rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(typeof cfg.vib!=='boolean')cfg.vib=true;
 const applyRM=()=>document.documentElement.classList.toggle('rm',cfg.rm);applyRM();
@@ -886,14 +1136,41 @@ const SAY={dumb:['Wesh j parl bien la fransse','Sa va ou koi ? jé tou conpri lo
  'Je ne vous hais point, mais votre grammaire, si.','Le subjonctif vous salue bien bas.','Voilà qui est envoyé, et correctement accordé.','Votre copie, très cher, appelle le stylo rouge.',
  'Point n’est besoin de crier : il suffit de conjuguer.','Mes hommages, et mes accords.','Votre talent ? Disons, par euphémisme, qu’il est discret.','Plaît-il ? Vous écrivez « sa va » ? Ciel !',
  'Je vous laisse le dictionnaire : j’en connais déjà le contenu.','Que de fautes ! On dirait un champ de bataille.','Révisez, très cher, révisez : la plume n’attend point.','Cet accord fut parfait. Le vôtre, beaucoup moins.']};
-// ===== Combattants (étape 2 : Quasimodo contre Cyrano ; le roster complet arrive à l'étape 3)
-const CH=[
- {id:'quasimodo',nm:'Quasimodo',th:'Participe passé',sig:'#e0a43a',head:{x:146,y:56},
+// ===== Roster complet (étape 3). Répliques fournies par l'enseignant ; aucune n'est une citation réelle.
+// tk : thème dont le personnage est le champion · boss : niveau où il apparaît en solo (h Difficile, b Boss, d secret)
+// sp : [nom du coup spécial, type d'effet, paramètre]
+const RO={
+ quasimodo:{nm:'Quasimodo',tk:'p',th:'Participe passé',sig:'#e0a43a',head:{x:146,y:56},sp:['Onde de cloche !','rings','#f2c14e'],
   lines:{ok:['Les cloches sonnent juste. Ton accord aussi !','Notre-Dame approuve !'],marque:['Les cloches sonnent juste. Ton accord aussi !','Notre-Dame approuve !'],
    faute:['Aïe… la cloche a sonné faux.','Même les gargouilles ont grimacé.'],combo:['Les cloches s\'emballent !'],defaite:['Je retourne à mes cloches… je reviendrai accordé.']}},
- {id:'cyrano',nm:'Cyrano',th:'Figures de style',sig:'#ef6f8a',head:{x:136,y:30},
+ cyrano:{nm:'Cyrano',tk:'f',th:'Figures de style',sig:'#ef6f8a',head:{x:136,y:30},sp:['Tirade !','tirade',['Touché !','Panache !','Plume','Rime','!','?','…','« »',';','Épée']],
   lines:{ok:['Touché ! Et avec élégance, s\'il vous plaît.','Ma plume vaut bien une épée.'],marque:['Un participe sans accord ? Voilà qui manque de panache !','On ne badine pas avec la syntaxe, monsieur !'],
-   faute:[],combo:['Touché ! Et avec élégance, s\'il vous plaît.'],defaite:['Je m\'incline… provisoirement. La rime reviendra.']}}];
+   combo:['Touché ! Et avec élégance, s\'il vous plaît.'],defaite:['Je m\'incline… provisoirement. La rime reviendra.']}},
+ tartuffe:{nm:'Tartuffe',tk:'h',th:'Homophones',sig:'#a98bff',head:{x:132,y:36},sp:['Bas les masques !','rain','mask'],
+  lines:{marque:['Cachez ce « sa » que je ne saurais voir… c\'était « ça ».','Votre homophone portait un masque, je l\'ai vu.'],contre:['Mon masque tombe, votre règle tient.']}},
+ lupin:{nm:'Arsène Lupin',tk:'a',th:'Accords piégeux',sig:'#5fc3e4',head:{x:132,y:30},sp:['Carte de visite !','tirade',['A. L.','leur','leurs','tout','tous','même','mêmes','A. L.']],
+  lines:{marque:['Encore un déguisement : ce « leur » cachait un pluriel.','Un gentleman cambrioleur ne laisse pas de faute derrière lui.'],contre:['Bien vu. Même moi, je n\'aurais pas mieux démasqué.']}},
+ gavroche:{nm:'Gavroche',tk:'j',th:'Conjugaison',sig:'#ff9a3c',head:{x:132,y:40},sp:['Barricade !','rain','pave'],
+  lines:{ok:['Trop facile ! Même les barricades conjuguent plus vite.'],marque:['Hé ! T\'as confondu le temps, comme un bourgeois confond les rues.']}},
+ esmeralda:{nm:'Esmeralda',tk:'k',th:'Classes et fonctions',sig:'#3fd0c0',head:{x:132,y:38},sp:['Danse de Djali !','rings','#3fd0c0'],
+  lines:{ok:['La danse était juste, la fonction aussi.'],marque:['Tu as perdu le rythme : ce complément ne dansait pas là.']}},
+ candide:{nm:'Candide',tk:'c',th:'Complément du nom',sig:'#7fd6a0',head:{x:132,y:34},welcome:1,sp:['Cultivons notre jardin !','rain','leaf'],
+  lines:{ok:['Tout est pour le mieux : chaque erreur nous instruit.','Cultivons notre jardin… et nos accords.'],faute:['Tout est pour le mieux : chaque erreur nous instruit.'],accueil:['Tout est pour le mieux : chaque erreur nous instruit.','Cultivons notre jardin… et nos accords.']}},
+ dartagnan:{nm:'d\'Artagnan',tk:'all',th:'Tout mélangé',sig:'#4a8df0',head:{x:132,y:30},welcome:1,sp:['Botte secrète !','tirade',['En garde !','Un pour tous','Tous pour un','Touché !','!','Fer']],
+  lines:{ok:['Un pour tous, et tous pour l\'accord juste !'],marque:['En garde ! Cette faute-là, je la transperce.'],accueil:['Un pour tous, et tous pour l\'accord juste !','En garde ! Choisis ton champion.']}},
+ milady:{nm:'Milady',boss:'h',th:'Boss du niveau Difficile',sig:'#c04ad6',head:{x:132,y:36},sp:['Sceau fatal !','rain','seal'],
+  lines:{entree:['Approchez, mon cher. Vos fautes m\'ont déjà tout raconté.'],marque:['Une erreur si prévisible… je l\'avais scellée d\'avance.'],defaite:['Impossible… ma lettre était pourtant parfaite.']}},
+ carmen:{nm:'Carmen',boss:'b',th:'Boss final',sig:'#e8463a',head:{x:132,y:36},sp:['Habanera !','rain','rose'],
+  lines:{entree:['Si tu m\'aimes, accorde juste. Sinon, prends garde à toi !'],marque:['L\'amour est enfant de Bohème, mais la grammaire, elle, ne pardonne pas.'],defaite:['Tu as gagné… mais Carmen ne se laisse jamais apprivoiser.']}},
+ diva:{nm:'La Diva',boss:'d',th:'Boss secret · accords piégeux',sig:'#ff4fb3',head:{x:132,y:-36},sp:['Onde de basse !','bass','#ff4fb3'],
+  lines:{entree:['T\'as dead ça ? Prouve-le, accord par accord.'],marque:['Ton participe ? Il est dead, mais pas dans le bon sens.'],contre:['Ok, là tu m\'as dead ça. Respect.'],
+   subcombo:['Doucement, pookie de la grammaire, doucement.'],defaite:['Je pars, mais mon flow reste dans ta tête.']}}};
+for(const k in RO)RO[k].id=k;
+const UNL=()=>{try{const a=JSON.parse(localStorage.getItem('grammclash-unlock')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const unlock=id=>{const a=UNL();if(a.includes(id))return false;a.push(id);try{localStorage.setItem('grammclash-unlock',JSON.stringify(a))}catch(e){}return true};
+const PLAY=()=>['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan',...(UNL().includes('diva')?['diva']:[])];
+const CH=[RO.quasimodo,RO.cyrano];
+const soloFoe=G=>G.lvl==='h'?'milady':G.lvl==='b'?(G.boss==='diva'?'diva':'carmen'):null;
 // Écrivains-coachs : répliques inventées, dans l'esprit de chaque auteur (jamais de vraies citations)
 const COACH={h:['Molière','Les homophones sont des Tartuffe : démasque-les avant qu\'ils parlent.'],p:['Zola','Observe le détail : c\'est là que la faute se cache, et que la vérité se voit.'],
  a:['Hugo','Un accord héroïque commence par regarder le sujet en face.'],j:['Colette','Écoute la phrase : l\'oreille entend souvent la faute avant l\'œil.'],
@@ -939,14 +1216,20 @@ function flyReview(i,k){const R=stageR(),B=$('rev').getBoundingClientRect(),ob=k
  c.style.left=(src.left-R.left+src.width/2)+'px';c.style.top=(src.top-R.top+src.height/2)+'px';fxl().appendChild(c);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${B.left-src.left+B.width/2-src.width/2}px,${B.top-src.top+B.height/2-src.height/2}px) scale(.4)`;c.style.opacity='.2'}));
  setTimeout(()=>{c.remove();done()},720)}
-function special(a){const id=CH[a].id,F=$('F'+a).getBoundingClientRect(),R=stageR(),cx=F.left-R.left+F.width/2,cy=F.top-R.top+F.height*.4;
- SFX.special();vib([30,30,60]);banner(id==='quasimodo'?'Onde de cloche !':'Tirade !','sm',1000);
+const GLY={mask:mask(30,32,0),pave:pave(30,30,0),rose:rose(30,30,1.6),seal:`<circle cx="30" cy="30" r="16" fill="#b3263a" ${st(3)}/><path d="M22 22 l16 16 M38 22 l-16 16" stroke="#f2c14e" stroke-width="3"/>`,leaf:`<path d="M30 52 V26" stroke="#36c29a" stroke-width="4"/><ellipse cx="22" cy="24" rx="12" ry="7" fill="#36c29a" ${st(2.5)} transform="rotate(-30 22 24)"/><ellipse cx="38" cy="18" rx="12" ry="7" fill="#7fd6a0" ${st(2.5)} transform="rotate(30 38 18)"/>`};
+function rings(cx,cy,col,n){for(let k=0;k<n;k++){const r=document.createElement('div');r.className='ring';r.style.left=cx+'px';r.style.top=cy+'px';r.style.setProperty('--rc',col);r.style.animationDelay=k*120+'ms';fxl().appendChild(r);setTimeout(()=>r.remove(),1300)}}
+function special(a){const c=CH[a],[nm,kind,arg]=c.sp,F=$('F'+a).getBoundingClientRect(),R=stageR(),cx=F.left-R.left+F.width/2,cy=F.top-R.top+F.height*.4;
+ SFX.special();vib(kind==='bass'?[60,40,60,40,120]:[30,30,60]);banner(nm,'sm',1000);
  if(RM())return;shake();
- if(id==='quasimodo'){for(let k=0;k<4;k++){const r=document.createElement('div');r.className='ring';r.style.left=cx+'px';r.style.top=cy+'px';r.style.animationDelay=k*120+'ms';fxl().appendChild(r);setTimeout(()=>r.remove(),1300)}}
- else{const W=['Touché !','Panache !','Plume','Rime','!','?','…','« »',';','Épée'];for(let k=0;k<22;k++){const s=document.createElement('span');s.className='tir';s.textContent=W[k%W.length];
-  s.style.left=cx+'px';s.style.top=(cy+(Math.random()*160-80))+'px';s.style.setProperty('--dx',(a?-1:1)*(R.width*(.6+Math.random()*.4))+'px');s.style.animationDelay=(k*25)+'ms';fxl().appendChild(s);setTimeout(()=>s.remove(),1300)}}}
+ if(kind==='rings')rings(cx,cy,arg,4);
+ else if(kind==='tirade'){for(let k=0;k<22;k++){const s=document.createElement('span');s.className='tir';s.textContent=arg[k%arg.length];s.style.color=c.sig;
+  s.style.left=cx+'px';s.style.top=(cy+(Math.random()*160-80))+'px';s.style.setProperty('--dx',(a?-1:1)*(R.width*(.6+Math.random()*.4))+'px');s.style.animationDelay=(k*25)+'ms';fxl().appendChild(s);setTimeout(()=>s.remove(),1300)}}
+ else if(kind==='rain'){for(let k=0;k<16;k++){const p=document.createElement('div');p.className='rainp';p.innerHTML=`<svg viewBox="0 0 60 60" overflow="visible">${GLY[arg]}</svg>`;p.style.left=(Math.random()*94)+'%';
+  p.style.setProperty('--fy',(R.height+80)+'px');p.style.setProperty('--r',(Math.random()*540-270)+'deg');p.style.animationDelay=(Math.random()*450)+'ms';fxl().appendChild(p);setTimeout(()=>p.remove(),2100)}}
+ else if(kind==='bass'){const st=$('stage');st.classList.remove('bass');void st.offsetWidth;st.classList.add('bass');setTimeout(()=>st.classList.remove('bass'),1100);rings(cx,cy,arg,6)}}
 function pages(){if(RM())return;for(let k=0;k<16;k++){const p=document.createElement('div');p.className='page';p.style.left=(Math.random()*100)+'%';p.style.setProperty('--dx',(Math.random()*200-100)+'px');p.style.setProperty('--r',(Math.random()*720-360)+'deg');p.style.animationDelay=(Math.random()*500)+'ms';p.style.animationDuration=(1400+Math.random()*900)+'ms';fxl().appendChild(p);setTimeout(()=>p.remove(),3000)}}
-function bossIntro(){const o=$('bossov');o.innerHTML=`<div class="beam"></div><div class="bt"><small>Combat de boss</small><b>${esc(BOSS.nm)}</b><span>${esc(BOSS.line)}</span></div>`;o.hidden=false;SFX.boss();
+function bossIntro(c){const o=$('bossov'),nm=c?c.nm:BOSS.nm,ln=c?c.lines.entree[0]:BOSS.line,sm=c?(c.boss==='d'?'Boss secret':c.boss==='b'?'Boss final':'Boss du niveau Difficile'):'Combat de boss';
+ o.style.setProperty('--sig',c?c.sig:'#f2c14e');o.innerHTML=`<div class="beam"></div><div class="bt">${c?`<div class="bpv">${CHARS[c.id]('idle')}</div>`:''}<small>${esc(sm)}</small><b>${esc(nm)}</b><span>« ${esc(ln)} »</span></div>`;o.hidden=false;SFX.boss();
  const s=S;setTimeout(()=>{if(S===s)o.hidden=true},RM()?1600:2500)}
 function showRule(coach){const b=BANK[S.q.id],r=$('rule'),c=COACH[b.t];
  $('ruleT').innerHTML=`<span class="ok">✓ Réponse : <b>${esc(b.o[0])}</b></span> ${esc(b.e)}`;
@@ -981,34 +1264,49 @@ for(let i=0;i<14;i++){const x=i*100-100;h+=`<path d="M${600+(x-600)*.6} 470L${x}
 h+='<path d="M0 500H1200" stroke="#1a1740" stroke-width="3"/><path d="M0 470H1200" stroke="#b07d14" stroke-width="5"/>';
  $('city').innerHTML=h}
 
-function paintMenu(){
+function paintMenu(){paintPick();
  document.querySelectorAll('.seg[data-k]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(cfg[s.dataset.k])===b.dataset.v)));
  const m=cfg.mode,on=m==='online',gu=on&&net.role==='guest';
  $('namesRow').hidden=!(m==='duel'||m==='tap');$('netBox').hidden=!on;
  for(const r of ['rowTh','rowT','rowD','rowL','lvHelp'])$(r).hidden=gu;
  const nm=loadMiss().length;
- $('lvHelp').textContent={n:'Normal : le jeu habituel.',h:'Difficile : moins de temps, phrases à deux pièges, 3 vies chacun (une erreur ou un temps écoulé coûte une vie), combo qui rapporte de plus en plus mais retombe à zéro à la première erreur.',b:`Boss : 10 questions tirées de ta liste « À revoir » (${nm} erreur${nm>1?'s':''} enregistrée${nm>1?'s':''})${nm<10?', complétée par des questions difficiles':''}. Une seule vie : la moindre erreur, et c'est K.O.`}[cfg.lvl];
+ $('lvHelp').textContent={n:'Normal : le jeu habituel.',h:'Difficile : moins de temps, phrases à deux pièges, 3 vies chacun (une erreur ou un temps écoulé coûte une vie), combo qui rapporte de plus en plus mais retombe à zéro à la première erreur.',b:`Boss : 10 questions tirées de ta liste « À revoir » (${nm} erreur${nm>1?'s':''} enregistrée${nm>1?'s':''})${nm<10?', complétée par des questions difficiles':''}. Une seule vie : la moindre erreur, et c'est K.O.`,d:'Boss secret : La Diva. 10 questions d’accords piégeux (tes erreurs d’abord), une seule vie. Son onde de basse fait trembler l’écran et les lettres.'}[cfg.lvl]+(m!=='solo'?'':cfg.lvl==='h'?' En solo, Milady t’attend.':cfg.lvl==='b'?' En solo, tu affrontes Carmen, le boss final.'+(UNL().includes('diva')?'':' Bats-la pour débloquer un boss secret…'):'');
  $('in0').value=cfg.n0;$('in1').value=cfg.n1;$('inMe').value=cfg.me;
  $('hostBtn').hidden=$('joinBtn').hidden=$('code').hidden=!!net.role;$('quitBtn').hidden=!net.role;
  $('help').textContent={
   duel:`Joueur 1 : A S D F pour choisir une réponse. Joueur 2 : H J K L. Une seule tentative par question : une erreur te bloque jusqu'à la question suivante, et l'autre peut répondre tranquillement. La souris sert aux bonus d'équipe.`,
   tap:`Deux joueurs face à face, le téléphone ou la tablette posé à plat entre eux (en mode portrait). Chacun touche sa réponse sur sa moitié d'écran. Une erreur te bloque jusqu'à la question suivante.`,
   online:`Chacun sur son téléphone, ouvert sur cette page. L'hôte choisit les réglages et lance le combat. Un service gratuit (PeerJS) met les deux téléphones en contact ; certains réseaux Wi-Fi d'école le bloquent.`,
-  solo:`Touche ou clique la bonne réponse (ou A S D F). Si tu te trompes ou si le temps s'écoule, Cyrano frappe.`}[m];
+  solo:`Touche ou clique la bonne réponse (ou A S D F). Si tu te trompes ou si le temps s'écoule, ton adversaire frappe.`}[m];
  const st=$('start');st.disabled=on&&!(net.role==='host'&&linked());
  st.textContent=!on?'Combattre !'+kb('Entrée'):net.role==='host'?(linked()?`Combattre contre ${net.other} !`:'En attente de ton adversaire…'):gu?'L’hôte va lancer le combat…':'Crée ou rejoins une partie';
  $('snd').textContent=$('sndM').textContent='Son : '+(cfg.mute?'non':'oui');$('vibM').textContent='Vibration : '+(cfg.vib?'oui':'non');$('vibM').hidden=!navigator.vibrate;$('rmM').textContent='Animations : '+(cfg.rm?'réduites':'complètes')}
 
+function mini(id){return `<div class="mv">${CHARS[id]('idle').replace('viewBox="0 0 260 280"','viewBox="46 6 176 262"')}</div>`}
+function paintPick(){const m=cfg.mode,gu=m==='online'&&net.role==='guest',L=PLAY();
+ if(!L.includes(cfg.p0))cfg.p0='quasimodo';if(!L.includes(cfg.p1))cfg.p1='cyrano';
+ const un=UNL().includes('diva');$('lvD').hidden=!(un&&m==='solo');if(cfg.lvl==='d'&&(!un||m!=='solo')){cfg.lvl='b'}
+ const foe=m==='solo'?soloFoe(cfg.lvl==='d'?{lvl:'b',boss:'diva'}:{lvl:cfg.lvl}):null;
+ const lab=m==='solo'?['Toi','Adversaire']:m==='online'?['Hôte','Invité']:[cfg.n0||'Joueur 1',cfg.n1||'Joueur 2'];
+ for(const i of [0,1]){const id=i&&foe?foe:cfg['p'+i],c=RO[id],lock=i===1&&!!foe;
+  const box=$('pk'+i);box.style.setProperty('--sig',c.sig);
+  box.innerHTML=`<button class="tb pa" data-i="${i}" data-d="-1" aria-label="Personnage précédent"${lock?' disabled':''}>‹</button>${mini(id)}<div class="pn"><em>${esc(lab[i])}</em><b>${esc(c.nm)}</b><small>${esc(lock?c.th+' · imposé':'Champion : '+c.th)}</small></div><button class="tb pa" data-i="${i}" data-d="1" aria-label="Personnage suivant"${lock?' disabled':''}>›</button>`}
+ $('rowP').hidden=gu;$('pkHelp').hidden=gu;
+ $('pkHelp').textContent=m==='solo'?(foe?`Niveau ${cfg.lvl==='h'?'Difficile':'Boss'} : ${RO[foe].nm} t’attend. En Normal, choisis ton adversaire.`:'Choisis ton champion et ton adversaire. Chacun a son thème de prédilection et son coup spécial (combo ×5).'):'Chaque joueur choisit son champion. Chacun a son thème de prédilection et son coup spécial (combo ×5).';
+ const w=$('welc');if(!w.dataset.on){w.dataset.on=1;w.innerHTML=['candide','dartagnan'].map((id,k)=>{const a=RO[id].lines.accueil;return `<div class="w w${k}">${mini(id)}<div class="wb"><b>${esc(RO[id].nm)}</b> ${esc(a[Math.floor(Math.random()*a.length)])}</div></div>`}).join('')}}
 function start(d){
  const m=d?'online':cfg.mode;
  if(m==='online'&&!d&&!(net.role==='host'&&linked()))return;
  if(!d){cfg.n0=$('in0').value.trim()||'Joueur 1';cfg.n1=$('in1').value.trim()||'Joueur 2';save()}
- const c=d&&d.cfg||{},G=d?{th:THK.includes(c.th)?c.th:'all',t:['30','20','12'].includes(c.t)?c.t:'20',dur:c.dur==='10'?'10':'5',lvl:['n','h','b'].includes(c.lvl)?c.lvl:'n'}:{th:cfg.th,t:cfg.t,dur:cfg.dur,lvl:cfg.lvl};
+ const c=d&&d.cfg||{},G=d?{th:THK.includes(c.th)?c.th:'all',t:['30','20','12'].includes(c.t)?c.t:'20',dur:c.dur==='10'?'10':'5',lvl:['n','h','b'].includes(c.lvl)?c.lvl:'n'}:cfg.lvl==='d'?{th:'a',t:cfg.t,dur:cfg.dur,lvl:'b',boss:'diva'}:{th:cfg.th,t:cfg.t,dur:cfg.dur,lvl:cfg.lvl};
+ const okId=x=>RO[x]&&(!RO[x].boss||x==='diva')?x:null,dch=d&&Array.isArray(d.ch)?d.ch:[];
+ const ids=m==='solo'?[okId(cfg.p0)||'quasimodo',soloFoe(G)||okId(cfg.p1)||'cyrano']:d?[okId(dch[0])||'quasimodo',okId(dch[1])||'cyrano']:[okId(cfg.p0)||'quasimodo',okId(cfg.p1)||'cyrano'];
+ CH[0]=RO[ids[0]];CH[1]=RO[ids[1]];const foeBoss=m==='solo'&&!!CH[1].boss;
  const nm=d&&Array.isArray(d.names)?d.names:[];
- const names=m==='solo'?['Toi','Cyrano']:m==='online'?(d?[clean(nm[0]),clean(nm[1])]:[myName(),net.other]):[cfg.n0,cfg.n1];
+ const names=m==='solo'?['Toi',CH[1].nm]:m==='online'?(d?[clean(nm[0]),clean(nm[1])]:[myName(),net.other]):[cfg.n0,cfg.n1];
  S={mode:m,G,dmg:G.lvl==='b'?10:G.dur==='10'?10:20,names,hp:[100,100],fz:[0,0],pick:[-1,-1],st:[0,0],best:[0,0],ok:[0,0],err:[0,0],tm:[[],[]],miss:[[],[]],right:[[],[]],deck:[],qn:0,lives:G.lvl==='h'?[3,3]:G.lvl==='b'?[1,1]:null,q:null,ph:'wait',t0:0,lim:0};
  if(G.lvl==='b'&&!guest())S.deck=bossDeck();
- if(m==='online'&&net.role==='host')send({t:'start',cfg:G,names});
+ if(m==='online'&&net.role==='host')send({t:'start',cfg:G,names,ch:ids});
  $('stage').className='stage m-'+m+(TOUCH&&m!=='duel'?' m-tap':'')+(m==='solo'||m==='online'?' m-one':'');
  $('n0').textContent=names[0];$('n1').textContent=names[1];
  $('F0').className='fighter f0';$('F1').className='fighter f1';
@@ -1019,12 +1317,13 @@ function start(d){
  $('bo0').hidden=$('bo1').hidden=m!=='duel'||G.lvl==='b';
  $('menu').hidden=true;$('end').hidden=true;$('again').textContent='Revanche'+kb('R');
  if(document.activeElement)document.activeElement.blur();
- bars();$('qp').textContent='Prêts ?';$('qv').textContent=(G.th==='all'?'Tous les thèmes':TH[G.th])+{n:'',h:' · Difficile',b:' · Boss'}[G.lvl];$('qr').textContent='';
- if(G.lvl==='b')bossIntro();else{banner('Combat !','',900);SFX.go()}
+ bars();$('qp').textContent='Prêts ?';$('qv').textContent=(G.th==='all'?'Tous les thèmes':TH[G.th])+{n:'',h:' · Difficile',b:' · Boss'}[G.lvl]+(foeBoss?' · '+CH[1].nm:'');$('qr').textContent='';
+ if(foeBoss)bossIntro(CH[1]);else if(G.lvl==='b')bossIntro();else{banner('Combat !','',900);SFX.go()}
  clearInterval(timer);timer=setInterval(tick,100);
- if(!guest())later(nextQ,G.lvl==='b'?2700:800)}
+ $('stage').classList.remove('bass');
+ if(!guest())later(nextQ,G.lvl==='b'||foeBoss?2700:800)}
 
-const inTh=i=>S.G.th==='all'||BANK[i].t===S.G.th;
+const inTh=i=>!BANK[i].hp&&(S.G.th==='all'||BANK[i].t===S.G.th);
 function buildDeck(){const all=BANK.map((b,i)=>i).filter(inTh),N=shuffle(all.filter(i=>!BANK[i].hard)),H=shuffle(all.filter(i=>BANK[i].hard));
  if(S.G.lvl==='n')return N;
  const d=[];while(N.length||H.length){if(H.length)d.push(H.pop());if(N.length)d.push(N.pop());if(N.length)d.push(N.pop())}return d.reverse()}
@@ -1070,7 +1369,7 @@ function act(i,k){
 function submit(i,a){if(a===0)win(i);else lose(i,S.q.ord.indexOf(a))}
 function win(i){S.ok[i]++;S.st[i]++;S.st[1-i]=0;S.best[i]=Math.max(S.best[i],S.st[i]);S.tm[i].push((performance.now()-S.t0)/1000);S.right[i].push(S.q.id);
  const L=S.G.lvl,bon=L==='h'?(S.st[i]>=2?Math.min(20,5*(S.st[i]-1)):0):L==='b'?0:(S.st[i]>=3?5:0);
- attack(i,S.dmg+bon,bon?`Combo x${S.st[i]} · +${bon}`:'');quip(i,S.st[i]>=3?'combo':Math.random()<.35?'smart':'ok');reveal(4200)}
+ attack(i,S.dmg+bon,bon?`Combo x${S.st[i]} · +${bon}`:'');{const cl=CH[1-i].lines;if(S.mode==='solo'&&i===0&&cl.subcombo&&S.st[0]>=3)quip(1,'subcombo');else if(cl.contre&&Math.random()<.5)quip(1-i,'contre');else quip(i,S.st[i]>=3?'combo':Math.random()<.35?'smart':'ok')}reveal(4200)}
 function hurt(i){if(!S.lives)return;S.lives[i]=Math.max(0,S.lives[i]-1);fx('lv',S.lives.slice())}
 function lose(i,k){S.err[i]++;S.st[i]=0;S.miss[i].push(S.q.id);S.qerr=true;hurt(i);quip(1-i,'marque');later(()=>quip(i,Math.random()<.5?'faute':'dumb'),900);
  if(S.mode==='solo'){S.pick[0]=k;fx('err',0,k);attack(1,S.dmg,'Raté !');reveal(5200);return}
@@ -1106,7 +1405,7 @@ const FX={
  reveal(c){S.ph='reveal';drawQ(true);for(const i of [0,1])$('P'+i).classList.remove('stun');drawPanels();$('clock').classList.remove('low');showRule(!!c)},
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
- say(i,k,n){if(!S)return;if(!['ok','marque','faute','combo','defaite','smart','dumb'].includes(k))return;say(i?1:0,k,num(n)|0)},
+ say(i,k,n){if(!S)return;if(!['ok','marque','faute','combo','defaite','smart','dumb','contre','subcombo','entree'].includes(k))return;say(i?1:0,k,num(n)|0)},
  lv(a){if(!S)return;S.lives=Array.isArray(a)?[num(a[0]),num(a[1])]:null;bars();if(S.lives&&(S.lives[0]<=0||S.lives[1]<=0))SFX.bad()},
  ko(l,r){l=(l===-1||l==='-1')?-1:(l?1:0);r=r||{};S.ph='end';clearInterval(timer);
   const two=x=>[0,1].map(j=>Array.isArray(x)?x[j]:0);
@@ -1127,12 +1426,13 @@ function tick(){if(!S||S.ph!=='play')return;
  if(S.mode==='solo'){S.err[0]++;fx('err',0,-1);attack(1,S.dmg,'');quip(1,'marque');later(()=>quip(0,'dumb'),900);reveal(5200)}else{fx('st',[0,0]);reveal(4500)}}
 
 function showEnd(w){const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)+' s':'–',nm=S.names,m=S.mode,cols=m==='solo'?[0]:[0,1];
- $('et').textContent=w<0?'Égalité !':m==='solo'?(w===0?'Victoire ! Cyrano est K.O.':'Cyrano gagne… Revanche ?'):m==='online'?(w===meIdx()?'Victoire ! Bien joué.':`${nm[w]} gagne… Revanche ?`):`Victoire : ${nm[w]} !`;
+ $('et').textContent=w<0?'Égalité !':m==='solo'?(w===0?`Victoire ! ${CH[1].nm} est K.O.`:`${CH[1].nm} gagne… Revanche ?`):m==='online'?(w===meIdx()?'Victoire ! Bien joué.':`${nm[w]} gagne… Revanche ?`):`Victoire : ${nm[w]} !`;
  const rows=[...(S.lives?[['Vies restantes',S.lives]]:[]),['Bonnes réponses',S.ok],['Erreurs',S.err],['Meilleur combo',S.best],['Temps moyen d’une bonne réponse',S.tm.map(avg)]];
  $('es').innerHTML=`<table>${m==='solo'?'':`<thead><tr><th></th>${cols.map(i=>`<th>${esc(nm[i])}</th>`).join('')}</tr></thead>`}<tbody>${rows.map(([l,v])=>`<tr><td>${l}</td>${cols.map(i=>`<td>${esc(v[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  const rv=cols.map(i=>{const ids=[...new Set(S.miss[i])];if(!ids.length)return `<h3>${m==='solo'?'':esc(nm[i])+' : '}aucune erreur, bravo !</h3>`;
   return `<h3>À revoir${m==='solo'?'':' · '+esc(nm[i])}</h3><ul class="rv">`+ids.map(id=>{const b=BANK[id];return `<li>${b.s?esc(b.s)+' → ':''}<b>${esc(b.o[0])}</b><small>${esc(b.e)}</small></li>`}).join('')+'</ul>'}).join('');
  $('es').insertAdjacentHTML('beforeend',rv);
+ if(m==='solo'&&w===0&&CH[1].id==='carmen'&&unlock('diva')){$('es').insertAdjacentHTML('afterbegin',`<div class="unl"><div class="bpv">${CHARS.diva('idle')}</div><p><b>Boss secret débloqué : La Diva !</b> Choisis le niveau « La Diva » dans le menu (mode solo). Elle devient aussi jouable en duel.</p></div>`);SFX.boss()}
  $('end').hidden=false;$('again').focus()}
 function again(){if(!S)return;
  if(S.mode==='online'){if(!linked()){toMenu(false);return}if(net.role==='guest'){send({t:'again'});$('again').textContent='Revanche demandée…';return}}
@@ -1228,6 +1528,7 @@ $('fs').hidden=!document.fullscreenEnabled;
 $('fs').addEventListener('click',e=>{e.currentTarget.blur();try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}});
 $('men').addEventListener('click',e=>{e.currentTarget.blur();toMenu()});
 $('start').addEventListener('click',()=>start());
+$('rowP').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const i=+b.dataset.i,L=PLAY(),k='p'+i;cfg[k]=L[(L.indexOf(cfg[k])+(+b.dataset.d)+L.length)%L.length];save();paintMenu()});
 $('rules').addEventListener('click',()=>{$('fiche').hidden=false;$('fBack').focus()});$('fBack').addEventListener('click',()=>{$('fiche').hidden=true});$('again').addEventListener('click',again);$('back').addEventListener('click',()=>toMenu());
 
 for(const i of [0,1]){$('F'+i).dataset.pose='idle';drawF(i);$('ch'+i).textContent=CH[i].nm+' · '+CH[i].th}

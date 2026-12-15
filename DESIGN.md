@@ -76,18 +76,21 @@ Bande dessinée : contours d'encre épais, aplats, une ombre portée par volume 
 
 ### Roster
 
-| Personnage | Thème | Accessoire | Coup spécial (combo ×5) | Couleur signature |
+| Personnage | Thème / rôle | Accessoire | Coup spécial (combo ×5) | Couleur signature |
 |---|---|---|---|---|
-| Quasimodo | Participe passé | cloche de bronze | onde sonore | bronze `#c98a2b` |
-| Cyrano | Figures de style | plume et rapière | tirade (rafale de ponctuation) | cramoisi `#a3233a` |
-| Tartuffe | Homophones | masque | le masque tombe | noir et violet |
-| Arsène Lupin | Accords piégeux | haut-de-forme, monocle | déguisement éclair | bleu nuit |
-| Gavroche | Conjugaison | casquette | barricade | gris pavé |
-| Esmeralda | Classes et fonctions | tambourin, chèvre Djali | danse tournoyante | rouge et or |
-| Milady | Boss Difficile | éventail, lettres cachetées | sceau de cire | bleu glacé |
-| Carmen | Boss final | éventail rouge, castagnettes | rideau rouge | rouge vif |
-| Candide | Accueil (entraînement) | bêche de jardin | — | vert jardin |
-| d'Artagnan | Accueil (débutant) | rapière, casaque | — | bleu mousquetaire |
+| Quasimodo | Participe passé | cloche de bronze | onde de cloche (anneaux dorés) | `#e0a43a` |
+| Cyrano | Figures de style | plume et rapière | tirade (rafale de mots) | `#ef6f8a` |
+| Tartuffe | Homophones | masque doré sur bâtonnet (tombe quand il est touché) | bas les masques (pluie de masques) | `#a98bff` |
+| Arsène Lupin | Accords piégeux | haut-de-forme, monocle, canne, cape doublée de rouge | carte de visite « A. L. » | `#5fc3e4` |
+| Gavroche | Conjugaison | casquette trop grande, écharpe rouge, pavé | barricade (pluie de pavés) | `#ff9a3c` |
+| Esmeralda | Classes et fonctions | tambourin, chèvre Djali aux cornes dorées ; jupe sarcelle pailletée, corsage safran, tresse | danse de Djali (anneaux sarcelle) | `#3fd0c0` |
+| Candide | Accueil · complément du nom | binette, jeune pousse | cultivons notre jardin (feuilles) | `#7fd6a0` |
+| d'Artagnan | Accueil · tout mélangé | casaque bleue à croix blanche, feutre à plume rouge, rapière | botte secrète | `#4a8df0` |
+| Milady | Boss du niveau Difficile (solo) | lettre scellée de cire rouge, col de dentelle, robe émeraude | sceau fatal | `#c04ad6` |
+| Carmen | Boss final (solo, niveau Boss) | éventail rouge, rose, robe à volants | habanera (pluie de roses) | `#e8463a` |
+| La Diva | Boss secret, débloqué en battant Carmen · accords piégeux en mode boss | perruque sculpturale à étages, lunettes œil-de-chat, ongles immenses, micro, épaulettes dorées | onde de basse (l'écran et les lettres tremblent) | `#ff4fb3` |
+
+La Diva est un archétype original de diva pop : elle ne nomme ni ne représente aucune artiste réelle (pas de ressemblance avec une personne vivante, pas de paroles de chansons, pas de voix clonée). Une fois débloquée, elle devient aussi jouable en duel.
 
 Interdits : reprendre la coiffure, les couleurs ou les costumes d'une adaptation connue (ex. pas de Quasimodo roux en tunique verte, pas de Esmeralda en robe violette de dessin animé).
 
