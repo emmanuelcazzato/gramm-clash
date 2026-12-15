@@ -120,7 +120,8 @@ Voix : emplacements prévus pour des répliques enregistrées plus tard, avec le
 
 ## 9. Répliques
 
-- Le ton est piquant mais scolaire : **on se moque de l'erreur, jamais de l'élève**.
+- Le ton est piquant, mordant, sans mollesse : **on se moque de l'erreur, jamais de l'élève**. Les piques visent le participe oublié, l'homophone déguisé, la terminaison de travers ; jamais la personne, son intelligence ou ses habitudes.
+- Chaque personnage a ses propres répliques par moment (bonne réponse, pique sur la faute adverse, sa propre faute, combo, concession, K.O.) ; les phrases génériques du gagnant visent aussi la faute, pas l'adversaire.
 - Le perdant parle en fautes volontaires ; le gagnant en français soutenu.
 - Toutes les répliques sont inventées pour le jeu. Aucune n'est présentée comme une citation réelle : les conseils des écrivains-coachs s'affichent sous la forme « Le coach Hugo te souffle : … », avec la mention « réplique inventée » dans l'écran d'aide.
 
@@ -138,8 +139,7 @@ Voix : emplacements prévus pour des répliques enregistrées plus tard, avec le
 
 Les personnages et les écrivains coachs sont désormais des **planches dessinées**, quatre poses chacun, découpées sur fond transparent comme pour Bit Clash : `sprites/<id>-<pose>.webp`, manifeste `sprites/poses.js` (taille, point d'ancrage aux pieds, sommet de la tête).
 
-- Personnages (repos, attaque, touché, K.O.) : Cyrano, Tartuffe, Arsène Lupin, Gavroche, Esmeralda (avec Djali), Candide, d'Artagnan, Milady, Carmen, La Diva (planche v3). Échelle commune : un personnage au repos fait 480 px de haut (Gavroche 430, Candide 460, Esmeralda 470, Milady et Carmen 500, La Diva 610 avec sa perruque sculpturale).
-- **Quasimodo** est encore dessiné en SVG ; sa planche dessinée reste à intégrer.
+- Personnages (repos, attaque, touché, K.O.) : Quasimodo (version Hugo : bure brune à capuche, cheveux bruns, cloche de bronze), Cyrano, Tartuffe, Arsène Lupin, Gavroche, Esmeralda (avec Djali), Candide, d'Artagnan, Milady, Carmen, La Diva (planche v3). Échelle commune : un personnage au repos fait 480 px de haut (Quasimodo 450, voûté, Gavroche 430, Candide 460, Esmeralda 470, Milady et Carmen 500, La Diva 610 avec sa perruque sculpturale).
 - Écrivains coachs (repos, encouragement, réaction à l'erreur, applaudissement) : Hugo, Molière, Voltaire, Dumas, Rostand, Mérimée, Maurice Leblanc, Flaubert, Baudelaire. Coach par thème : homophones → Molière, participe passé → Hugo, complément du nom → Voltaire, figures de style → Rostand, accords piégeux → Leblanc, conjugaison → Dumas, classes et fonctions → Flaubert ; contre Carmen → Mérimée, contre Milady → Dumas, contre La Diva → Baudelaire. Ils apparaissent dans la carte « Règle » (erreur ou applaudissement, avec une bulle) et dans les indices (encouragement). Leurs répliques sont inventées, « dans l'esprit de » chaque auteur, et le disent.
 - **Vie en continu** : respiration et balancement permanents, petit saut quand on choisit une réponse ou qu'on s'engage, tension quand le temps baisse (respiration accélérée, frisson, goutte de sueur). Tout s'arrête en mode « Animations réduites ».
 
