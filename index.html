@@ -339,6 +339,22 @@ html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:
 #task details{margin-top:6px}
 @media print{html.ptask body *{visibility:hidden}html.ptask #task,html.ptask #task *{visibility:visible}html.ptask #task{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;padding:20px}html.ptask #task .cho,html.ptask #task small,html.ptask .jnote{color:#333}}
 .m-tap .hint{font-size:13px;padding:6px 8px;margin-top:6px}.m-tap .pred p{font-size:14px}.m-tap .eng{min-height:44px}
+
+/* ===== progression des boss + teaser La Diva */
+.bossp{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-width:0}
+.bc{display:flex;gap:8px;align-items:flex-start;background:var(--nuit);border:2px solid var(--sig);border-radius:14px;padding:6px 8px;min-width:0}
+.bc.diva{grid-column:1/-1;background:radial-gradient(circle at 15% 40%,rgba(255,79,179,.28),transparent 60%),var(--nuit);border-width:3px}
+.bc .bpic{position:relative;width:52px;height:78px;flex:none}.bc.diva .bpic{width:76px;height:136px}
+.bc .bpic svg{width:100%;height:100%;overflow:visible}
+.bc.lock .bpic svg{filter:brightness(0) drop-shadow(0 0 5px #ff4fb3) drop-shadow(0 0 12px #ff4fb3)}
+.bc .lk{position:absolute;left:50%;top:55%;translate:-50% -50%;font:900 30px Cinzel,Georgia,serif;color:#ff4fb3;-webkit-text-stroke:2px var(--encre)}
+.btx{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.btx small{font-size:11px;color:var(--pl2);text-transform:uppercase;letter-spacing:.06em}
+.btx b{font:900 18px Cinzel,Georgia,serif;color:var(--sig)}.bc.diva .btx b{font-size:24px}
+.btx em{font-style:normal;font-size:12px;color:var(--lune);opacity:.85}.bc.beat .btx em{color:var(--vdg);opacity:1}
+.tz{margin:4px 0 0;font-size:13px;color:var(--lune)}.bc:not(.diva) .tz{font-style:italic;opacity:.85}
+.bc.diva ul{margin:4px 0 0;padding-left:16px;font-size:14px;color:#ffd1ec}.bc.diva li{margin:2px 0}
+@media(max-width:600px){.bossp{grid-template-columns:1fr}.bc:not(.diva) .tz{display:none}}
 </style>
 </head>
 <body>
@@ -385,6 +401,7 @@ html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:
       </div>
       <div class="row" id="rowP"><span>Duellistes</span><div class="pick"><div class="pk" id="pk0"></div><div class="pk" id="pk1"></div></div></div>
       <p class="help" id="pkHelp"></p>
+      <div class="row" id="rowB"><span>Boss</span><div class="bossp" id="bossp"></div></div>
       <div class="row" id="rowTh"><span>Thème</span><div class="seg" data-k="th"><button data-v="all">Tout mélangé</button><button data-v="h">Homophones</button><button data-v="p">Participe passé</button><button data-v="c">Complément du nom</button><button data-v="f">Figures de style</button><button data-v="a">Accords piégeux</button><button data-v="j">Conjugaison</button><button data-v="k">Classes et fonctions</button></div></div>
       <div class="row" id="rowT"><span>Temps</span><div class="seg" data-k="t"><button data-v="30">Tranquille · 30 s</button><button data-v="20">Normal · 20 s</button><button data-v="12">Rapide · 12 s</button></div></div>
       <div class="row" id="rowD"><span>Durée</span><div class="seg" data-k="dur"><button data-v="5">Court · 5 coups</button><button data-v="10">Long · 10 coups</button></div></div>
@@ -1260,8 +1277,13 @@ const RO={
  carmen:{nm:'Carmen',boss:'b',th:'Boss final',sig:'#e8463a',head:{x:132,y:36},sp:['Habanera !','rain','rose'],
   lines:{entree:['Si tu m\'aimes, accorde juste. Sinon, prends garde à toi !'],marque:['L\'amour est enfant de Bohème, mais la grammaire, elle, ne pardonne pas.'],defaite:['Tu as gagné… mais Carmen ne se laisse jamais apprivoiser.']}},
  diva:{nm:'La Diva',boss:'d',th:'Boss secret · accords piégeux',sig:'#ff4fb3',head:{x:132,y:-36},sp:['Onde de basse !','bass','#ff4fb3'],
-  lines:{entree:['T\'as dead ça ? Prouve-le, accord par accord.'],marque:['Ton participe ? Il est dead, mais pas dans le bon sens.'],contre:['Ok, là tu m\'as dead ça. Respect.'],
-   subcombo:['Doucement, pookie de la grammaire, doucement.'],defaite:['Je pars, mais mon flow reste dans ta tête.']}}};
+  // Répliques originales (archétype de diva pop, aucune artiste réelle) : on se moque de l'erreur, jamais de l'élève.
+  lines:{entree:['T\'as dead ça ? Prouve-le, accord par accord.','Bienvenue à mon concert. Ici, les accords se chantent juste ou pas du tout.','J\'ai sorti mes plus beaux ongles pour corriger tes accords. Ne me déçois pas.','Les projecteurs sont sur toi, chéri·e. Zéro fausse note grammaticale, merci.'],
+   marque:['Ton participe ? Il est dead, mais pas dans le bon sens.','Ce pluriel a raté son entrée en scène.','Oh non… ce participe a oublié ses paroles.','Même mon micro a grésillé en lisant cet accord.','Cet adjectif s\'est trompé de costume : ce soir, c\'était le pluriel.','Fausse note ! Mais rassure-toi : c\'est l\'accord que je hue, pas toi.'],
+   contre:['Ok, là tu m\'as dead ça. Respect.','Accord parfait. Je déteste admettre que c\'était beau.','Tu m\'as volé la vedette… et je ne suis même pas fâchée.','Ça, c\'était un accord de rappel. Bravo, bravo.'],
+   subcombo:['Doucement, pookie de la grammaire, doucement.','Trois de suite ? Calme-toi, c\'est MON concert.','Tu enchaînes comme un tube de l\'été. C\'est vexant.'],
+   ok:['Accord parfait. Applaudissements, merci, merci.','Ça, c\'est ce qu\'on appelle une performance.'],faute:['Même les divas ratent une note. Je reprends du début.'],
+   defaite:['Je pars, mais mon flow reste dans ta tête.','Rideau. Mais je reviens en tournée : révise tes accords.','Je m\'incline… avec style, évidemment.']}}};
 for(const k in RO)RO[k].id=k;
 const UNL=()=>{try{const a=JSON.parse(localStorage.getItem('grammclash-unlock')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const unlock=id=>{const a=UNL();if(a.includes(id))return false;a.push(id);try{localStorage.setItem('grammclash-unlock',JSON.stringify(a))}catch(e){}return true};
@@ -1484,6 +1506,15 @@ function csvLog(){const L=loadLog(),q=v=>{const s=v==null?'':String(v);return /[
 const today=()=>new Date().toISOString().slice(0,10);
 function openJournal(){$('jBody').innerHTML=renderJournal();$('jClr').textContent='Effacer le journal';$('jClr').dataset.ok='';$('journal').hidden=false;$('jBack').focus()}
 
+let TEASE=null;
+function bossTrack(){const u=UNL(),gu=cfg.mode==='online'&&net.role==='guest';$('rowB').hidden=gu;if(gu)return;
+ if(!TEASE){const L=RO.diva.lines,p=a=>a[Math.floor(Math.random()*a.length)];TEASE=[p(L.entree),p(L.marque),p(L.subcombo.concat(L.contre))]}
+ const C=[['milady','1 · Niveau Difficile'],['carmen','2 · Niveau Boss · boss final'],['diva','3 · Boss secret']];
+ $('bossp').innerHTML=C.map(([id,lv])=>{const c=RO[id],beat=u.includes(id+'-ko'),lock=id==='diva'&&!u.includes('diva');
+  const pic=CHARS[id]('idle').replace('viewBox="0 0 260 280"',id==='diva'?'viewBox="46 -52 176 320"':'viewBox="46 6 176 262"');
+  const st=beat?'Battue ✓':lock?'Verrouillée : bats Carmen en solo pour la débloquer':id==='diva'?'Débloquée : niveau « La Diva » en solo':'À affronter en solo';
+  return `<div class="bc ${id}${lock?' lock':''}${beat?' beat':''}" style="--sig:${c.sig}"><div class="bpic">${pic}${lock?'<span class="lk">?</span>':''}</div><div class="btx"><small>${esc(lv)}</small><b>${esc(c.nm)}</b><em>${esc(st)}</em>`+
+   (id==='diva'?`<p class="tz">Son registre : accords piégeux, mode boss, une seule vie. Aperçu de ses répliques :</p><ul>${TEASE.map(x=>`<li>« ${esc(x)} »</li>`).join('')}</ul>`:`<p class="tz">« ${esc(c.lines.entree[0])} »</p>`)+`</div></div>`}).join('')}
 function mini(id){return `<div class="mv">${CHARS[id]('idle').replace('viewBox="0 0 260 280"','viewBox="46 6 176 262"')}</div>`}
 function paintPick(){const m=cfg.mode,gu=m==='online'&&net.role==='guest',L=PLAY();
  if(!L.includes(cfg.p0))cfg.p0='quasimodo';if(!L.includes(cfg.p1))cfg.p1='cyrano';
@@ -1495,6 +1526,7 @@ function paintPick(){const m=cfg.mode,gu=m==='online'&&net.role==='guest',L=PLAY
   box.innerHTML=`<button class="tb pa" data-i="${i}" data-d="-1" aria-label="Personnage précédent"${lock?' disabled':''}>‹</button>${mini(id)}<div class="pn"><em>${esc(lab[i])}</em><b>${esc(c.nm)}</b><small>${esc(lock?c.th+' · imposé':'Champion : '+c.th)}</small></div><button class="tb pa" data-i="${i}" data-d="1" aria-label="Personnage suivant"${lock?' disabled':''}>›</button>`}
  $('rowP').hidden=gu;$('pkHelp').hidden=gu;
  $('pkHelp').textContent=m==='solo'?(foe?`Niveau ${cfg.lvl==='h'?'Difficile':'Boss'} : ${RO[foe].nm} t’attend. En Normal, choisis ton adversaire.`:'Choisis ton champion et ton adversaire. Chacun a son thème de prédilection et son coup spécial (combo ×5).'):'Chaque joueur choisit son champion. Chacun a son thème de prédilection et son coup spécial (combo ×5).';
+ bossTrack();
  const w=$('welc');if(!w.dataset.on){w.dataset.on=1;w.innerHTML=['candide','dartagnan'].map((id,k)=>{const a=RO[id].lines.accueil;return `<div class="w w${k}">${mini(id)}<div class="wb"><b>${esc(RO[id].nm)}</b> ${esc(a[Math.floor(Math.random()*a.length)])}</div></div>`}).join('')}}
 function start(d){
  const m=d?'online':cfg.mode;
@@ -1639,6 +1671,7 @@ function showEnd(w){const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFi
  const rv=cols.map(i=>{const ids=[...new Set(S.miss[i])];if(!ids.length)return `<h3>${m==='solo'?'':esc(nm[i])+' : '}aucune erreur, bravo !</h3>`;
   return `<h3>À revoir${m==='solo'?'':' · '+esc(nm[i])}</h3><ul class="rv">`+ids.map(id=>{const b=BANK[id];return `<li>${b.s?esc(b.s)+' → ':''}<b>${esc(b.o[0])}</b><small>${esc(b.e)}</small></li>`}).join('')+'</ul>'}).join('');
  $('es').insertAdjacentHTML('beforeend',rv);
+ if(m==='solo'&&w===0&&CH[1].boss)unlock(CH[1].id+'-ko');
  if(m==='solo'&&w===0&&CH[1].id==='carmen'&&unlock('diva')){$('es').insertAdjacentHTML('afterbegin',`<div class="unl"><div class="bpv">${CHARS.diva('idle')}</div><p><b>Boss secret débloqué : La Diva !</b> Choisis le niveau « La Diva » dans le menu (mode solo). Elle devient aussi jouable en duel.</p></div>`);SFX.boss()}
  $('end').hidden=false;$('again').focus()}
 function again(){if(!S)return;

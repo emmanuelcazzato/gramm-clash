@@ -92,6 +92,8 @@ Bande dessinée : contours d'encre épais, aplats, une ombre portée par volume 
 
 La Diva est un archétype original de diva pop : elle ne nomme ni ne représente aucune artiste réelle (pas de ressemblance avec une personne vivante, pas de paroles de chansons, pas de voix clonée). Une fois débloquée, elle devient aussi jouable en duel.
 
+Progression des boss dans le menu : Milady (1) → Carmen, boss final (2) → La Diva, boss secret (3). Chaque carte montre le boss, son niveau et son état (à affronter / battue ✓). Tant que La Diva est verrouillée, sa carte « teaser » montre sa silhouette stylisée (noire, halo magenta), son nom et trois de ses répliques tirées au hasard, pour donner envie de l'atteindre. Ses répliques sont originales ; ton piquant mais scolaire : on se moque de l'erreur, jamais de l'élève.
+
 Interdits : reprendre la coiffure, les couleurs ou les costumes d'une adaptation connue (ex. pas de Quasimodo roux en tunique verte, pas de Esmeralda en robe violette de dessin animé).
 
 ## 7. Animation et retour
