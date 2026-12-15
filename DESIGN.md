@@ -168,3 +168,16 @@ Entre deux duels (Revanche ou nouveau combat depuis le menu, jamais pendant un c
 4. Retour au duel.
 
 Bouton « Passer › » à tout moment (ou Échap / Entrée au clavier). 14 posts dans la banque, tirés au hasard.
+
+## Visages animés (rigs OpenBone)
+
+Planches en couches d'Emmanuel (15 décembre), découpées et montées en rigs **OpenBone** (licence MIT), exportés en atlas WebP + JSON dans `faces/`. Le lecteur web OpenBone est embarqué (`faces/openbone-player.js`, licence dans `faces/LICENSE-openbone.txt`) : aucun appel extérieur, zéro token.
+
+- **Couches** (tête vierge + blancs, pupilles, paupières mi-closes et fermées, bouches fermée/parole/panique, sourcils neutre/inquiet/content, têtes lauriers et bonnet d'âne) : Quasimodo, Tartuffe, Milady, Carmen ; coachs Hugo, Molière, Dumas, Leblanc, Baudelaire.
+- **Visages entiers** (on change d'expression image par image) : Gavroche, Esmeralda, Candide, d'Artagnan ; coachs Mérimée, Flaubert.
+- **En attente de planche régénérée** (portrait fixe en attendant) : Cyrano (tête de profil), Arsène Lupin et Voltaire (tête de base déjà dessinée), La Diva (nez absent), Rostand (aucun visage aux yeux ouverts).
+
+Machine à états `visage` : entrées `talk` (la bouche parle tant que la bulle est affichée), `mood` (0 calme, 1 inquiet, 2 panique, 3 soulagé), `tenue` (0 normal, 1 lauriers, 2 bonnet d'âne), `lookX`/`lookY` (regard). Clignement automatique. Le stress monte quand la vie baisse et quand le chrono passe sous 30 % (panique sous 3 s) ; un coup reçu fait paniquer un instant, un coup porté soulage. Lauriers à 15 points d'avance, bonnet d'âne à 40 de retard ; en fin de partie, lauriers et soulagement pour le gagnant, bonnet d'âne pour le perdant.
+
+Où : médaillons ronds sous chaque barre de vie pendant le duel, portraits de l'écran « Choisis ton duelliste », coach de la carte Règle (il parle pendant sa bulle, inquiet après une erreur, content après une bonne réponse).
+
