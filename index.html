@@ -1837,7 +1837,7 @@ $('igSkip').addEventListener('click',igEnd);
 function goDuel(){if(DUELS>0&&cfg.mode!=='online'&&(!S||S.mode!=='online'))interlude(()=>start());else start()}
 
 // ===== Visages animés (rigs OpenBone exportés en atlas + lecteur web MIT, tout en local : zéro appel extérieur)
-const RIG=new Set(['quasimodo','tartuffe','milady','carmen','gavroche','esmeralda','candide','dartagnan','hugo','moliere','dumas','leblanc','baudelaire','merimee','flaubert']);
+const RIG=new Set(['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan','milady','carmen','diva','hugo','moliere','voltaire','dumas','rostand','merimee','leblanc','flaubert','baudelaire']);
 function faceStatic(id){const h=RO[id]&&RO[id].head;
  if(!CHARS[id]&&typeof coachSvg==='function'){const s=coachSvg(id,'repos');return s}
  const v=h?`viewBox="${h.x-52} ${h.y-8} 104 104"`:'viewBox="62 24 136 244"';return (CHARS[id]?CHARS[id]('idle'):'').replace('viewBox="0 0 260 280"',v)}
