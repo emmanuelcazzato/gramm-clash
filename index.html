@@ -529,7 +529,13 @@ html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
 
 .iglogo{display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
 .iglogo svg{width:34px;height:34px}
-.igtop{gap:8px}.igtop b{flex:1}
+.iglogo:empty{display:none}
+/* En-tête interlude sur deux lignes : nom de l'app, puis statut en dessous.
+   Aucune superposition possible, même avec « Instagrammaire » ou un petit écran. */
+.igph{width:min(300px,calc(100vw - 32px));box-sizing:border-box}
+.igtop{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;box-sizing:border-box}
+.igtop b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.15}
+.igtop #igSt{flex:1 0 100%;min-width:0;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
 .ignotifs{position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;padding:8px 10px 0}
 .ignotif{display:flex;gap:8px;align-items:center;background:#111;color:#fff;border-radius:14px;padding:8px 10px;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:ignotifIn .45s cubic-bezier(.2,.9,.2,1)}
 .ignotif .igh{font-size:20px;animation:ighpop .6s ease-out}
@@ -653,7 +659,6 @@ html.rm .spr,html.rm .fov .flid,html.rm .fov .fmouth{animation:none!important}
   <div class="ignotifs" id="igNotifs" aria-live="polite"></div>
   <div class="igfeed" id="igFeed"></div></div>
  <button class="ignext" id="igNext">Suivant ›</button>
- <p class="igfoot" id="igFoot"></p></div></div>
  <p class="igfoot" id="igFoot"></p></div></div>
   <div class="ov" id="fiche" hidden>
     <div class="card"><h2>Les règles</h2><div class="fiche">
