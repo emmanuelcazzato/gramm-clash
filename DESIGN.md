@@ -162,7 +162,7 @@ Une information à la fois, et pas de chrono avant que le joueur ait compris la 
 ## Interlude « Insta-grammaire »
 
 Entre deux duels (Revanche ou nouveau combat depuis le menu, jamais pendant un combat, donc aucun chrono touché ; pas en mode en ligne), un court interlude de 20 à 30 s :
-1. Un ado scrolle « Scrollo », un fil de réseau social inventé (aucun logo ni nom réel) : trois posts aux légendes fautives, le temps d'écran grimpe.
+1. Un ado scrolle « Instagrammaire », un fil de réseau social inventé (aucun logo ni nom réel) : trois posts aux légendes fautives, le temps d'écran grimpe.
 2. Bascule (glitch) : « Et si, au lieu de scroller… tu corrigeais ? » L'appli devient **Insta-grammaire**.
 3. Trois posts à corriger en un toucher (homophones, participe passé, accords, figures de style, complément du nom), avec explication piquante et cœur si c'est juste.
 4. Retour au duel.
