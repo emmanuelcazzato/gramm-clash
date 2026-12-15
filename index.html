@@ -379,6 +379,20 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
 #rule .cbub b{display:block;font:900 12px Cinzel,Georgia,serif;color:#5a3519}
 #rule .cbub small{display:block;font-weight:400;font-size:11px;opacity:.75;margin-top:2px}
 .hint .hc{float:left;width:42px;height:56px;margin:0 8px 2px 0}.hint .hc svg{width:100%;height:100%}.hint::after{content:'';display:block;clear:both}
+
+/* ===== écran de choix des duellistes + bios */
+.biob{align-self:flex-start;margin-top:3px;padding:2px 8px;min-height:26px;border-radius:999px;border:2px solid var(--sig);background:transparent;color:var(--sig);font:700 12px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+.chc{width:min(1100px,96vw);max-height:92vh;overflow:auto}
+.chtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chtabs .tb.on{background:var(--or);color:var(--encre)}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 0 14px}
+.chcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:8px 8px 10px;border-radius:14px;border:3px solid var(--pierre);background:var(--nuit);color:var(--lune);cursor:pointer;font:400 13px/1.3 'Atkinson Hyperlegible',sans-serif}
+.chcard:hover{border-color:var(--sig)}.chcard.on{border-color:var(--sig);box-shadow:0 0 0 3px var(--sig),0 0 22px var(--sig);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--sig) 28%,transparent),var(--nuit) 70%)}
+.chcard .chp{position:relative;width:96px;height:132px}.chcard .chp .mv{width:100%;height:100%}
+.chcard b{font:900 17px Cinzel,Georgia,serif;color:var(--sig)}.chcard small{font-size:11px;color:var(--pl2)}
+.chcard .bio{font-size:13px;text-align:left;margin-top:2px}
+.chcard.lock{cursor:not-allowed;opacity:.85}.chcard.lock .chp svg{filter:brightness(0) drop-shadow(0 0 6px #ff4fb3)}
+.chcard.lock .chp i{position:absolute;left:50%;top:50%;translate:-50% -50%;font:900 34px Cinzel,Georgia,serif;font-style:normal;color:#ff4fb3;-webkit-text-stroke:2px var(--encre)}
+@media(max-width:600px){.chgrid{grid-template-columns:1fr 1fr}.chcard .chp{width:74px;height:104px}.chcard .bio{font-size:12px}}
 </style>
 <script src="sprites/poses.js"></script>
 </head>
@@ -442,6 +456,7 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
       <button class="ghost" id="jBtn" style="width:100%;margin-top:10px">Journal de bord (enseignant)</button>
     </div>
   </div>
+  <div class="ov" id="chooser" hidden><div class="card chc"><h2>Choisis ton duelliste</h2><div class="chtabs" id="chTabs"></div><p class="help" id="chNote"></p><div class="chgrid" id="chGrid"></div><button class="big" id="chBack">C’est parti</button></div></div>
   <div class="ov" id="journal" hidden><div class="card"><h2>Journal de bord</h2><div class="jbody" id="jBody"></div><div class="jbtn"><button class="tb" id="jCsv">Exporter (CSV, tableur)</button><button class="tb" id="jJson">Exporter (JSON)</button><button class="tb" id="jPrint">Imprimer la tâche différée</button><button class="tb" id="jClr">Effacer le journal</button></div><button class="big" id="jBack">Retour</button></div></div>
   <div class="ov" id="fiche" hidden>
     <div class="card"><h2>Les règles</h2><div class="fiche">
@@ -1321,7 +1336,19 @@ const RO={
 for(const k in RO){RO[k].id=k;const P=GCP[k]&&GCP[k].repos;if(P&&GCP[k].attaque)RO[k].head={x:+(130+(P.hx-P.ax)*SPK).toFixed(1),y:+(262-P.ay*SPK+20).toFixed(1)}}
 const UNL=()=>{try{const a=JSON.parse(localStorage.getItem('grammclash-unlock')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const unlock=id=>{const a=UNL();if(a.includes(id))return false;a.push(id);try{localStorage.setItem('grammclash-unlock',JSON.stringify(a))}catch(e){}return true};
-const PLAY=()=>['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan',...(UNL().includes('diva')?['diva']:[])];
+const PLAY=()=>['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan','milady','carmen',...(UNL().includes('diva')?['diva']:[])];
+// Bios des duellistes : piquantes, mordantes ; on se moque de l'erreur, jamais de l'élève.
+const BIO={quasimodo:'Sonneur de cloches à Notre-Dame, sourd comme un bourdon mais l’oreille absolue pour les accords. Un participe mal accordé ? Il le sonne à toute volée, et tout Paris l’entend.',
+ cyrano:'Le nez le plus célèbre de France et la langue la mieux affûtée. Il écrit les lettres des autres, corrige leurs fautes au passage et ne rate jamais une métaphore… ni l’occasion de le faire remarquer.',
+ tartuffe:'Dévot de façade, menteur de métier, champion toutes catégories du « faites ce que je dis ». Il repère un homophone déguisé à dix mètres : normal, il en est un lui-même.',
+ lupin:'Gentleman cambrioleur : il vole les bijoux, jamais les accords. Un « leur » qui cache un pluriel ? Il l’a démasqué avant que tu aies fini de lire la phrase.',
+ gavroche:'Gamin de Paris, gouaille en bandoulière, pavé à la main. Il conjugue plus vite qu’il ne court, et il court très vite. Un temps de travers ? Il te le renvoie en pleine figure.',
+ esmeralda:'Danseuse, tambourin, chèvre savante fournie. Djali sait aligner des lettres avec ses sabots : si ta fonction grammaticale est moins juste que celle d’une chèvre, elle te le fera remarquer en dansant.',
+ candide:'Optimiste incurable : devant ta pire faute, il pense encore que tout est pour le mieux. Puis il te tend une binette. Cultivons notre jardin, et surtout nos compléments du nom.',
+ dartagnan:'Gascon, mousquetaire, impatient de naissance. Il dégaine avant de réfléchir, mais jamais avant d’avoir relu la règle. Un pour tous, et toutes les fautes pour lui.',
+ milady:'Espionne, comploteuse, cachet de cire toujours chaud. Elle a lu tes erreurs avant toi et les a classées par ordre de gravité. Boss du niveau Difficile : n’écris rien que tu ne saurais accorder.',
+ carmen:'Elle n’obéit à personne, ni aux soldats ni aux lois… mais à la grammaire, si. Boss final : un éventail, une rose, et zéro pitié pour l’accord oublié.',
+ diva:'Perruque en gratte-ciel, ongles en sabre, ego en stéréo. Elle ne chante que sur des accords parfaits et hue tous les autres. Boss secret : mérite-la d’abord.'};
 const CH=[RO.quasimodo,RO.cyrano];
 const soloFoe=G=>G.lvl==='h'?'milady':G.lvl==='b'?(G.boss==='diva'?'diva':'carmen'):null;
 // Écrivains-coachs : répliques inventées, dans l'esprit de chaque auteur (jamais de vraies citations)
@@ -1565,7 +1592,16 @@ function bossTrack(){const u=UNL(),gu=cfg.mode==='online'&&net.role==='guest';$(
   const st=beat?'Battue ✓':lock?'Verrouillée : bats Carmen en solo pour la débloquer':id==='diva'?'Débloquée : niveau « La Diva » en solo':'À affronter en solo';
   return `<div class="bc ${id}${lock?' lock':''}${beat?' beat':''}" style="--sig:${c.sig}"><div class="bpic">${pic}${lock?'<span class="lk">?</span>':''}</div><div class="btx"><small>${esc(lv)}</small><b>${esc(c.nm)}</b><em>${esc(st)}</em>`+
    (id==='diva'?`<p class="tz">Son registre : accords piégeux, mode boss, une seule vie. Aperçu de ses répliques :</p><ul>${TEASE.map(x=>`<li>« ${esc(x)} »</li>`).join('')}</ul>`:`<p class="tz">« ${esc(c.lines.entree[0])} »</p>`)+`</div></div>`}).join('')}
-function mini(id){return `<div class="mv">${CHARS[id]('idle').replace('viewBox="0 0 260 280"','viewBox="46 6 176 262"')}</div>`}
+let CHT=0;
+function openChooser(t){CHT=t||0;paintChooser();$('chooser').hidden=false}
+function paintChooser(){const m=cfg.mode,L=PLAY(),foe=m==='solo'?soloFoe(cfg.lvl==='d'?{lvl:'b',boss:'diva'}:{lvl:cfg.lvl}):null;
+ const lab=m==='solo'?['Toi','Adversaire']:m==='online'?['Hôte','Invité']:[cfg.n0||'Joueur 1',cfg.n1||'Joueur 2'];
+ $('chTabs').innerHTML=[0,1].map(i=>`<button class="tb${CHT===i?' on':''}" data-t="${i}"${i===1&&foe?' disabled':''}>${esc(lab[i])} : ${esc(RO[i&&foe?foe:cfg['p'+i]].nm)}</button>`).join('');
+ $('chNote').textContent=foe?`Au niveau ${cfg.lvl==='h'?'Difficile':'Boss'}, ton adversaire est imposé : ${RO[foe].nm}.`:'Touche une carte pour choisir. Chaque duelliste a son thème de prédilection et son coup spécial (combo ×5).';
+ const all=['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan','milady','carmen','diva'],cur=cfg['p'+CHT];
+ $('chGrid').innerHTML=all.map(id=>{const c=RO[id],ok=L.includes(id),on=ok&&id===cur;
+  return `<button class="chcard${on?' on':''}${ok?'':' lock'}" data-c="${id}" style="--sig:${c.sig}"${ok?'':' disabled'} aria-pressed="${on}"><span class="chp"><span class="mv">${CHARS[id]('idle').replace('viewBox="0 0 260 280"',id==='diva'?'viewBox="40 -44 180 312"':'viewBox="62 24 136 244"')}</span>${ok?'':'<i>?</i>'}</span><b>${esc(c.nm)}</b><small>${esc(c.boss?c.th:'Champion : '+c.th)} · ${esc(c.sp[0].replace(/ !$/,''))}</small><span class="bio">${ok?esc(BIO[id]):'Boss secret : bats Carmen en solo pour la débloquer.'}</span></button>`}).join('')}
+function mini(id){return `<div class="mv">${CHARS[id]('idle').replace('viewBox="0 0 260 280"',id==='diva'?'viewBox="46 -40 176 308"':'viewBox="46 6 176 262"')}</div>`}
 function paintPick(){const m=cfg.mode,gu=m==='online'&&net.role==='guest',L=PLAY();
  if(!L.includes(cfg.p0))cfg.p0='quasimodo';if(!L.includes(cfg.p1))cfg.p1='cyrano';
  const un=UNL().includes('diva');$('lvD').hidden=!(un&&m==='solo');if(cfg.lvl==='d'&&(!un||m!=='solo')){cfg.lvl='b'}
@@ -1573,7 +1609,7 @@ function paintPick(){const m=cfg.mode,gu=m==='online'&&net.role==='guest',L=PLAY
  const lab=m==='solo'?['Toi','Adversaire']:m==='online'?['Hôte','Invité']:[cfg.n0||'Joueur 1',cfg.n1||'Joueur 2'];
  for(const i of [0,1]){const id=i&&foe?foe:cfg['p'+i],c=RO[id],lock=i===1&&!!foe;
   const box=$('pk'+i);box.style.setProperty('--sig',c.sig);
-  box.innerHTML=`<button class="tb pa" data-i="${i}" data-d="-1" aria-label="Personnage précédent"${lock?' disabled':''}>‹</button>${mini(id)}<div class="pn"><em>${esc(lab[i])}</em><b>${esc(c.nm)}</b><small>${esc(lock?c.th+' · imposé':'Champion : '+c.th)}</small></div><button class="tb pa" data-i="${i}" data-d="1" aria-label="Personnage suivant"${lock?' disabled':''}>›</button>`}
+  box.innerHTML=`<button class="tb pa" data-i="${i}" data-d="-1" aria-label="Personnage précédent"${lock?' disabled':''}>‹</button>${mini(id)}<div class="pn"><em>${esc(lab[i])}</em><b>${esc(c.nm)}</b><small>${esc(lock?c.th+' · imposé':'Champion : '+c.th)}</small><button class="biob" data-bio="${i}">Choisir · bio</button></div><button class="tb pa" data-i="${i}" data-d="1" aria-label="Personnage suivant"${lock?' disabled':''}>›</button>`}
  $('rowP').hidden=gu;$('pkHelp').hidden=gu;
  $('pkHelp').textContent=m==='solo'?(foe?`Niveau ${cfg.lvl==='h'?'Difficile':'Boss'} : ${RO[foe].nm} t’attend. En Normal, choisis ton adversaire.`:'Choisis ton champion et ton adversaire. Chacun a son thème de prédilection et son coup spécial (combo ×5).'):'Chaque joueur choisit son champion. Chacun a son thème de prédilection et son coup spécial (combo ×5).';
  bossTrack();
@@ -1584,7 +1620,7 @@ function start(d){
  if(!d){cfg.n0=$('in0').value.trim()||'Joueur 1';cfg.n1=$('in1').value.trim()||'Joueur 2';save()}
  const c=d&&d.cfg||{},G=d?{th:THK.includes(c.th)?c.th:'all',t:['30','20','12'].includes(c.t)?c.t:'20',dur:c.dur==='10'?'10':'5',lvl:['n','h','b'].includes(c.lvl)?c.lvl:'n'}:cfg.lvl==='d'?{th:'a',t:cfg.t,dur:cfg.dur,lvl:'b',boss:'diva'}:{th:cfg.th,t:cfg.t,dur:cfg.dur,lvl:cfg.lvl};
  Object.assign(G,d?{pred:!!c.pred,hint:!!c.hint,tr:!!c.tr,pg:!!c.pg}:{pred:cfg.pred===true,hint:cfg.hint!==false,tr:cfg.tr!==false,pg:cfg.pg!==false});
- const okId=x=>RO[x]&&(!RO[x].boss||x==='diva')?x:null,dch=d&&Array.isArray(d.ch)?d.ch:[];
+ const okId=x=>RO[x]?x:null,dch=d&&Array.isArray(d.ch)?d.ch:[];
  const ids=m==='solo'?[okId(cfg.p0)||'quasimodo',soloFoe(G)||okId(cfg.p1)||'cyrano']:d?[okId(dch[0])||'quasimodo',okId(dch[1])||'cyrano']:[okId(cfg.p0)||'quasimodo',okId(cfg.p1)||'cyrano'];
  CH[0]=RO[ids[0]];CH[1]=RO[ids[1]];const foeBoss=m==='solo'&&!!CH[1].boss;
  const nm=d&&Array.isArray(d.names)?d.names:[];
@@ -1786,8 +1822,8 @@ function onMsg(d){if(!d||typeof d!=='object')return;const H=net.role==='host';
   case 'menu':if(S)toMenu(false);break}}
 
 addEventListener('keydown',e=>{
- if(e.code==='Escape'){e.preventDefault();if(!$('fiche').hidden){$('fiche').hidden=true;return}if(!$('journal').hidden){$('journal').hidden=true;return}toMenu();return}
- if(!$('fiche').hidden||!$('journal').hidden)return;
+ if(e.code==='Escape'){e.preventDefault();if(!$('fiche').hidden){$('fiche').hidden=true;return}if(!$('journal').hidden){$('journal').hidden=true;return}if(!$('chooser').hidden){$('chooser').hidden=true;return}toMenu();return}
+ if(!$('fiche').hidden||!$('journal').hidden||!$('chooser').hidden)return;
  if(e.target&&e.target.classList&&e.target.classList.contains('pin')){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();engage(+e.target.dataset.p,null)}return}
  if(!$('menu').hidden){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.target.id==='code')join();else if(!$('start').disabled)start()}return}
  if(!S)return;
@@ -1819,7 +1855,10 @@ $('sndM').addEventListener('click',()=>toggleSnd());
 $('vibM').addEventListener('click',()=>{cfg.vib=!cfg.vib;save();paintMenu();vib(40)});
 $('rmM').addEventListener('click',()=>{cfg.rm=!cfg.rm;save();applyRM();paintMenu()});
 for(const [b,k] of [['prM','pred'],['hiM','hint'],['trM','tr'],['pgM','pg']])$(b).addEventListener('click',()=>{cfg[k]=!cfg[k];save();paintMenu()});
-$('jBtn').addEventListener('click',openJournal);$('jBack').addEventListener('click',()=>{$('journal').hidden=true});
+$('jBtn').addEventListener('click',openJournal);
+$('chTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled)return;CHT=+b.dataset.t;paintChooser()});
+$('chGrid').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.disabled)return;cfg['p'+CHT]=b.dataset.c;save();SFX.tick();paintChooser();paintMenu()});
+$('chBack').addEventListener('click',()=>{$('chooser').hidden=true});$('jBack').addEventListener('click',()=>{$('journal').hidden=true});
 $('jCsv').addEventListener('click',()=>dl('gramm-clash-journal-'+today()+'.csv',csvLog(),'text/csv;charset=utf-8'));
 $('jJson').addEventListener('click',()=>dl('gramm-clash-journal-'+today()+'.json',JSON.stringify(loadLog(),null,1),'application/json'));
 $('jPrint').addEventListener('click',()=>{const d=$('jBody').querySelector('details');if(d)d.open=true;document.documentElement.classList.add('ptask');setTimeout(()=>{window.print();setTimeout(()=>document.documentElement.classList.remove('ptask'),800)},50)});
@@ -1828,7 +1867,7 @@ $('fs').hidden=!document.fullscreenEnabled;
 $('fs').addEventListener('click',e=>{e.currentTarget.blur();try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}});
 $('men').addEventListener('click',e=>{e.currentTarget.blur();toMenu()});
 $('start').addEventListener('click',()=>start());
-$('rowP').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const i=+b.dataset.i,L=PLAY(),k='p'+i;cfg[k]=L[(L.indexOf(cfg[k])+(+b.dataset.d)+L.length)%L.length];save();paintMenu()});
+$('rowP').addEventListener('click',e=>{const o=e.target.closest('[data-bio]');if(o){openChooser(+o.dataset.bio);return}const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const i=+b.dataset.i,L=PLAY(),k='p'+i;cfg[k]=L[(L.indexOf(cfg[k])+(+b.dataset.d)+L.length)%L.length];save();paintMenu()});
 $('rules').addEventListener('click',()=>{$('fiche').hidden=false;$('fBack').focus()});$('fBack').addEventListener('click',()=>{$('fiche').hidden=true});$('again').addEventListener('click',again);$('back').addEventListener('click',()=>toMenu());
 
 for(const i of [0,1]){$('F'+i).dataset.pose='idle';drawF(i);$('ch'+i).textContent=CH[i].nm+' · '+CH[i].th}
