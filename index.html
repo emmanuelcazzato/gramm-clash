@@ -189,6 +189,9 @@ body{color:var(--lune)}
 .nm{text-transform:uppercase;letter-spacing:.03em;text-shadow:0 3px 0 var(--encre)}
 .ch{display:block;font:700 13px/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--pl2);margin-top:4px;text-shadow:0 2px 0 var(--encre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r .ch{text-align:right}
+.wz{display:block;font:700 12px/1.2 'Atkinson Hyperlegible',sans-serif;color:var(--pl2,#d9d2ff);margin-top:4px;white-space:nowrap;text-shadow:0 2px 0 var(--encre,#0e0b1f)}.r .wz{text-align:right}
+.wz i{font-style:normal;letter-spacing:1px;color:#ff9a3c}.wz s{text-decoration:none;opacity:.25}.wz.z0 b{color:#7fd6a0}.wz.z1 b{color:#f2c14e}.wz.z2 b{color:#ff9a3c}.wz.z3 b,.wz.z4 b{color:#ff4f79}.wz.z4 b{animation:pulse .5s infinite alternate}
+.bub.w2{rotate:-1deg}.bub.w3{rotate:-2deg;color:#7a1630}.bub.w4{rotate:-3deg;color:#b3123a;border-color:#ff4f79}
 .hp{border:3px solid var(--or);background:var(--encre);border-radius:8px;box-shadow:0 4px 0 rgba(14,11,31,.6)}
 .hp i{background:linear-gradient(#ffe08a,var(--or) 55%,var(--orb))}
 .clock{background:var(--vit);border-color:var(--or);color:var(--lune);box-shadow:0 5px 0 rgba(14,11,31,.6)}
@@ -399,9 +402,9 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
 <body>
 <div class="stage" id="stage">
   <header class="hud">
-    <div class="l"><div class="nm"><span id="n0">Joueur 1</span><span class="lv" id="lv0"></span><em id="c0"></em></div><div class="hp"><b id="hb0"></b><i id="hi0"></i></div><span class="ch" id="ch0"></span></div>
+    <div class="l"><div class="nm"><span id="n0">Joueur 1</span><span class="lv" id="lv0"></span><em id="c0"></em></div><div class="hp"><b id="hb0"></b><i id="hi0"></i></div><span class="wz" id="wz0"></span><span class="ch" id="ch0"></span></div>
     <div class="clock" id="clock">–</div>
-    <div class="r"><div class="nm"><span id="n1">Joueur 2</span><span class="lv" id="lv1"></span><em id="c1"></em></div><div class="hp"><b id="hb1"></b><i id="hi1"></i></div><span class="ch" id="ch1"></span></div>
+    <div class="r"><div class="nm"><span id="n1">Joueur 2</span><span class="lv" id="lv1"></span><em id="c1"></em></div><div class="hp"><b id="hb1"></b><i id="hi1"></i></div><span class="wz" id="wz1"></span><span class="ch" id="ch1"></span></div>
   </header>
   <section class="mid">
     <div class="sun"></div>
@@ -900,10 +903,10 @@ Object.assign(CHARS, { tartuffe, lupin, gavroche, esmeralda, milady, carmen, can
 // ---------------------------------------------------------------- PLANCHES DESSINÉES (validées)
 // Poses découpées sur fond transparent (sprites/*.webp, manifeste sprites/poses.js), comme Bit Clash.
 // Elles remplacent les SVG ; Quasimodo reste en SVG en attendant sa planche. Échelle commune : repos = 480 px → 230 unités.
-const GCP=window.GCPOSES||{},PMAP={idle:'repos',attack:'attaque',hit:'touche',ko:'ko'},SPK=230/480;
+const GCP=window.GCPOSES||{},PMAP={idle:'repos',attack:'attaque',hit:'touche',ko:'ko',win:'victoire',lose:'defaite'},SPK=230/480;
 function sprImg(id,p){const P=GCP[id][p],s=SPK;return `<image href="sprites/${P.f}" x="${(130-P.ax*s).toFixed(1)}" y="${(262-P.ay*s).toFixed(1)}" width="${(P.w*s).toFixed(1)}" height="${(P.h*s).toFixed(1)}" preserveAspectRatio="none"/>`}
 for(const id of ['quasimodo','cyrano','tartuffe','lupin','gavroche','esmeralda','candide','dartagnan','milady','carmen','diva'])
- if(GCP[id]&&GCP[id].attaque)CHARS[id]=pose=>wrap(`<ellipse cx="130" cy="262" rx="${pose==='ko'?110:58}" ry="8" fill="rgba(0,0,0,.4)"/>`+sprImg(id,PMAP[pose]||'repos'));
+ if(GCP[id]&&GCP[id].attaque)CHARS[id]=pose=>wrap(`<ellipse cx="130" cy="262" rx="${pose==='ko'?110:58}" ry="8" fill="rgba(0,0,0,.4)"/>`+sprImg(id,GCP[id][PMAP[pose]]?PMAP[pose]:'repos'));
 // Écrivains coachs : repos, encourage, erreur, bravo
 function coachSvg(id,p){const P=GCP[id]&&GCP[id][p];if(!P)return '';return `<svg viewBox="0 0 ${P.w} ${P.h}" aria-hidden="true"><image href="sprites/${P.f}" width="${P.w}" height="${P.h}"/></svg>`}
 
@@ -1296,15 +1299,15 @@ const SAY={"dumb": ["Wesh j parl bien la fransse", "Sa va ou koi ? jé tou conpr
 // sp : [nom du coup spécial, type d'effet, paramètre]
 const RO={
  quasimodo:{nm:'Quasimodo',tk:'p',th:'Participe passé',sig:'#e0a43a',head:{x:146,y:56},sp:['Onde de cloche !','rings','#f2c14e'],
-  lines:{"ok": ["Dong ! Les cloches sonnent juste, ton accord aussi.", "Notre-Dame approuve. Les gargouilles aussi, pour une fois."], "marque": ["Ce participe a sonné faux : tout Paris l’a entendu.", "Un accord oublié ? Je le sonne à toute volée, que personne ne l’oublie.", "Même sourd comme un bourdon, j’ai entendu ce pluriel manquer."], "faute": ["Aïe… la cloche a sonné faux.", "Même les gargouilles ont grimacé. Et elles en ont vu, des choses."], "combo": ["Les cloches s’emballent ! Paris entier se réveille."], "defaite": ["Je retourne à mes cloches… je reviendrai accordé.", "Le bourdon se tait. Pour l’instant."]}},
+  lines:{"ok": ["Dong ! Les cloches sonnent juste, ton accord aussi.", "Notre-Dame approuve. Les gargouilles aussi, pour une fois."], "marque": ["Ce participe a sonné faux : tout Paris l’a entendu.", "Un accord oublié ? Je le sonne à toute volée, que personne ne l’oublie.", "Même sourd comme un bourdon, j’ai entendu ce pluriel manquer."], "faute": ["Aïe… la cloche a sonné faux.", "Même les gargouilles ont grimacé. Et elles en ont vu, des choses."], "combo": ["Les cloches s’emballent ! Paris entier se réveille."], "defaite": ["Wesh cousin, ma cloche elle é dead, jé plu d’orèye wallah", "Tkt frèr, je retourn a mé cloche, cé mort"]}},
  cyrano:{nm:'Cyrano',tk:'f',th:'Figures de style',sig:'#ef6f8a',head:{x:136,y:30},sp:['Tirade !','tirade',['Touché !','Panache !','Plume','Rime','!','?','…','« »',';','Épée']],
-  lines:{"ok": ["Touché ! Et avec élégance, s’il vous plaît.", "Ma plume vaut bien une épée, et elle accorde mieux."], "marque": ["Un participe sans accord ? Voilà qui manque cruellement de panache.", "Cette métaphore boite. Je lui prête mon bras, pas mon nom.", "C’est un roc ! C’est un pic ! C’est… une faute."], "combo": ["Trois touches ! À la fin de l’envoi, je corrige."], "defaite": ["Je m’incline… provisoirement. Mon panache, lui, reste debout."]}},
+  lines:{"ok": ["Touché ! Et avec élégance, s’il vous plaît.", "Ma plume vaut bien une épée, et elle accorde mieux."], "marque": ["Un participe sans accord ? Voilà qui manque cruellement de panache.", "Cette métaphore boite. Je lui prête mon bras, pas mon nom.", "C’est un roc ! C’est un pic ! C’est… une faute."], "combo": ["Trois touches ! À la fin de l’envoi, je corrige."], "defaite": ["Wesh frèr mon panache il é dead, tkt jé un gro né mé pa de chanse"]}},
  tartuffe:{nm:'Tartuffe',tk:'h',th:'Homophones',sig:'#a98bff',head:{x:132,y:36},sp:['Bas les masques !','rain','mask'],
   lines:{"ok": ["Le Ciel m’inspire. L’orthographe aussi, par chance."], "marque": ["Cachez ce « sa » que je ne saurais voir… c’était « ça ».", "Cet homophone portait un masque. Moi aussi, mais le mien est mieux cousu.", "« Ces » ou « ses » ? Le Ciel le sait. Cette réponse, non."], "contre": ["Mon masque tombe, votre règle tient. Quelle humiliation pieuse.", "Démasqué ? Moi ? … Bon, d’accord."]}},
  lupin:{nm:'Arsène Lupin',tk:'a',th:'Accords piégeux',sig:'#5fc3e4',head:{x:132,y:30},sp:['Carte de visite !','tirade',['A. L.','leur','leurs','tout','tous','même','mêmes','A. L.']],
   lines:{"ok": ["Affaire classée. Signé : A. L."], "marque": ["Encore un déguisement : ce « leur » cachait un pluriel.", "Je vole des diamants, pas des accords. Celui-là s’est perdu tout seul.", "« Tout » ou « tous » ? L’énigme était simple. Le coupable aussi."], "contre": ["Bien vu. Même moi, je n’aurais pas mieux démasqué.", "Bravo, détective. Je vous laisse ma carte… et mes compliments."]}},
  gavroche:{nm:'Gavroche',tk:'j',th:'Conjugaison',sig:'#ff9a3c',head:{x:132,y:40},sp:['Barricade !','rain','pave'],
-  lines:{"ok": ["Trop facile ! Même les barricades conjuguent plus vite.", "Tiens, attrape : un passé simple, livré à domicile."], "marque": ["Hé ! T’as confondu le temps, comme un bourgeois confond les rues.", "Imparfait au lieu du passé simple ? C’est bien imparfait, en effet.", "Ce verbe court plus vite que sa terminaison."], "defaite": ["C’est la faute à Voltaire… non, c’est la mienne."]}},
+  lines:{"ok": ["Trop facile ! Même les barricades conjuguent plus vite.", "Tiens, attrape : un passé simple, livré à domicile."], "marque": ["Hé ! T’as confondu le temps, comme un bourgeois confond les rues.", "Imparfait au lieu du passé simple ? C’est bien imparfait, en effet.", "Ce verbe court plus vite que sa terminaison."], "defaite": ["Wesh cé la fote a Voltaire frèr, pa a moi wallah"]}},
  esmeralda:{nm:'Esmeralda',tk:'k',th:'Classes et fonctions',sig:'#3fd0c0',head:{x:132,y:38},sp:['Danse de Djali !','rings','#3fd0c0'],
   lines:{"ok": ["La danse était juste, la fonction aussi.", "Djali applaudit des sabots."], "marque": ["Perdu le rythme : ce complément ne dansait pas là.", "Djali, une chèvre, a trouvé le COD avant cette réponse.", "Cette fonction a fait un faux pas. Devant tout le parvis."]}},
  candide:{nm:'Candide',tk:'c',th:'Complément du nom',sig:'#7fd6a0',head:{x:132,y:34},welcome:1,sp:['Cultivons notre jardin !','rain','leaf'],
@@ -1312,12 +1315,12 @@ const RO={
  dartagnan:{nm:'d\'Artagnan',tk:'all',th:'Tout mélangé',sig:'#4a8df0',head:{x:132,y:30},welcome:1,sp:['Botte secrète !','tirade',['En garde !','Un pour tous','Tous pour un','Touché !','!','Fer']],
   lines:{"ok": ["Un pour tous, et tous pour l’accord juste !"], "marque": ["En garde ! Cette faute-là, je la transperce.", "Une erreur à découvert ? Botte, parade, touché.", "Mousquetaire, oui. Pardonneur de fautes, non."], "accueil": ["Un pour tous, et tous pour l’accord juste !", "En garde ! Choisis ton champion, et vite."]}},
  milady:{nm:'Milady',boss:'h',th:'Boss du niveau Difficile',sig:'#c04ad6',head:{x:132,y:36},sp:['Sceau fatal !','rain','seal'],
-  lines:{"entree": ["Approchez. Vos fautes m’ont déjà tout raconté, et elles bavardent.", "Asseyez-vous. Votre prochaine erreur est déjà sous scellés."], "marque": ["Une erreur si prévisible… je l’avais scellée d’avance.", "Ce participe vous a trahi. Je m’y connais, en trahison.", "Une faute ? Je la garde. Un secret finit toujours par servir."], "defaite": ["Impossible… ma lettre était pourtant parfaite.", "Vous avez gagné. Je n’oublierai pas. Je n’oublie jamais."]}},
+  lines:{"entree": ["Approchez. Vos fautes m’ont déjà tout raconté, et elles bavardent.", "Asseyez-vous. Votre prochaine erreur est déjà sous scellés."], "marque": ["Une erreur si prévisible… je l’avais scellée d’avance.", "Ce participe vous a trahi. Je m’y connais, en trahison.", "Une faute ? Je la garde. Un secret finit toujours par servir."], "defaite": ["Wesh cousin ma lettr elle été parfète, cé le sso ki é dead"]}},
  carmen:{nm:'Carmen',boss:'b',th:'Boss final',sig:'#e8463a',head:{x:132,y:36},sp:['Habanera !','rain','rose'],
-  lines:{"entree": ["Si tu accordes de travers, prends garde à toi !", "Ici, c’est moi qui mène la danse. Et la grammaire mène la mienne."], "marque": ["Ma rose pour la bonne réponse. Pour celle-ci, une épine.", "Je pardonne tout, sauf un participe qui oublie son COD.", "Olé… non. Cet accord a raté sa passe."], "contre": ["Bien joué. Je déteste qu’on me résiste avec raison."], "defaite": ["Tu as gagné… mais Carmen ne se laisse jamais apprivoiser.", "Garde la victoire. Je garde l’éventail."]}},
+  lines:{"entree": ["Si tu accordes de travers, prends garde à toi !", "Ici, c’est moi qui mène la danse. Et la grammaire mène la mienne."], "marque": ["Ma rose pour la bonne réponse. Pour celle-ci, une épine.", "Je pardonne tout, sauf un participe qui oublie son COD.", "Olé… non. Cet accord a raté sa passe."], "contre": ["Bien joué. Je déteste qu’on me résiste avec raison."], "defaite": ["Wallah frèr, ma roz elle é fané, tkt jé reviendré"]}},
  diva:{nm:'La Diva',boss:'d',th:'Boss secret · accords piégeux',sig:'#ff4fb3',head:{x:132,y:-36},sp:['Onde de basse !','bass','#ff4fb3'],
   // Répliques originales (archétype de diva pop, aucune artiste réelle) : on se moque de l'erreur, jamais de l'élève.
-  lines:{"entree": ["T’as dead ça ? Prouve-le, accord par accord.", "Bienvenue à mon concert. Ici, les accords se chantent juste ou pas du tout.", "J’ai sorti mes plus beaux ongles pour corriger tes accords. Ne me déçois pas.", "Les projecteurs sont sur toi, chéri·e. Zéro fausse note grammaticale, merci."], "marque": ["Ce participe ? Il est dead, mais pas dans le bon sens.", "Ce pluriel a raté son entrée en scène. Rembourse les billets.", "Oh non… ce participe a oublié ses paroles.", "Même mon micro a grésillé en lisant cet accord.", "Cet adjectif s’est trompé de costume : ce soir, c’était le pluriel.", "Cet accord chantait en playback. Et faux.", "Fausse note ! Rassure-toi : c’est l’accord que je hue, pas toi."], "contre": ["Ok, là tu m’as dead ça. Respect.", "Accord parfait. Je déteste admettre que c’était beau.", "Tu m’as volé la vedette… et je ne suis même pas fâchée.", "Arrête, tu vas me faire perdre mon contrat de diva."], "subcombo": ["Doucement, pookie de la grammaire, doucement.", "Trois de suite ? Calme-toi, c’est MON concert.", "Tu enchaînes comme un tube de l’été. C’est vexant."], "ok": ["Accord parfait. Applaudissements, merci, merci.", "Ça, c’est ce qu’on appelle une performance."], "faute": ["Même les divas ratent une note. Je reprends du début, et plus fort."], "defaite": ["Je pars, mais mon flow reste dans ta tête.", "Rideau. Mais je reviens en tournée : révise tes accords.", "Je m’incline… avec style, évidemment."]}}};
+  lines:{"entree": ["T’as dead ça ? Prouve-le, accord par accord.", "Bienvenue à mon concert. Ici, les accords se chantent juste ou pas du tout.", "J’ai sorti mes plus beaux ongles pour corriger tes accords. Ne me déçois pas.", "Les projecteurs sont sur toi, chéri·e. Zéro fausse note grammaticale, merci."], "marque": ["Ce participe ? Il est dead, mais pas dans le bon sens.", "Ce pluriel a raté son entrée en scène. Rembourse les billets.", "Oh non… ce participe a oublié ses paroles.", "Même mon micro a grésillé en lisant cet accord.", "Cet adjectif s’est trompé de costume : ce soir, c’était le pluriel.", "Cet accord chantait en playback. Et faux.", "Fausse note ! Rassure-toi : c’est l’accord que je hue, pas toi."], "contre": ["Ok, là tu m’as dead ça. Respect.", "Accord parfait. Je déteste admettre que c’était beau.", "Tu m’as volé la vedette… et je ne suis même pas fâchée.", "Arrête, tu vas me faire perdre mon contrat de diva."], "subcombo": ["Doucement, pookie de la grammaire, doucement.", "Trois de suite ? Calme-toi, c’est MON concert.", "Tu enchaînes comme un tube de l’été. C’est vexant."], "ok": ["Accord parfait. Applaudissements, merci, merci.", "Ça, c’est ce qu’on appelle une performance."], "faute": ["Même les divas ratent une note. Je reprends du début, et plus fort."], "defaite": ["Wesh pookie, mon micro il é dead, cé fini le concer wallah", "Rido frèr. Jé pa perdu, jé juste pa gagné, tkt"]}}};
 for(const k in RO){RO[k].id=k;const P=GCP[k]&&GCP[k].repos;if(P&&GCP[k].attaque)RO[k].head={x:+(130+(P.hx-P.ax)*SPK).toFixed(1),y:+(262-P.ay*SPK+20).toFixed(1)}}
 const UNL=()=>{try{const a=JSON.parse(localStorage.getItem('grammclash-unlock')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const unlock=id=>{const a=UNL();if(a.includes(id))return false;a.push(id);try{localStorage.setItem('grammclash-unlock',JSON.stringify(a))}catch(e){}return true};
@@ -1336,8 +1339,7 @@ const BIO={quasimodo:'Sonneur de Notre-Dame : bure brune, cloche de bronze, pati
  diva:'Perruque en gratte-ciel, ongles en sabre, ego en stéréo. Elle ne chante que sur des accords parfaits et hue tous les autres. Boss secret : mérite-la d’abord.'};
 const CH=[RO.quasimodo,RO.cyrano];
 const soloFoe=G=>G.lvl==='h'?'milady':G.lvl==='b'?(G.boss==='diva'?'diva':'carmen'):null;
-// Écrivains-coachs : répliques inventées, dans l'esprit de chaque auteur (jamais de vraies citations)
-// Écrivains coachs. Répliques inventées « dans l'esprit de » chaque auteur, jamais de vraies citations.
+// Écrivains coachs.
 const COA={"hugo": {"nm": "Victor Hugo", "err": ["Regarde le sujet en face : un accord se prend de front, comme une barricade.", "Cette faute est misérable. Relève-la, et repars."], "ok": ["Magnifique ! Notre-Dame en sonne encore.", "Voilà une phrase qui mérite d’être gravée dans la pierre."]}, "moliere": {"nm": "Molière", "err": ["Les homophones sont des Tartuffe : démasque-les avant qu’ils te fassent la morale.", "Cette faute jouait la comédie. Ne lui donne pas le premier rôle."], "ok": ["Bravo ! Rideau, et salle comble.", "Voilà une réplique qu’aucun Précieux ne saurait ridiculiser."]}, "voltaire": {"nm": "Voltaire", "err": ["Doute du mot qui paraît évident : c’est souvent lui le fanatique.", "Écrase la faute, puis vérifie la règle."], "ok": ["Tout est pour le mieux dans la meilleure des réponses !", "Voilà de la raison bien employée. Pangloss en pleurerait."]}, "dumas": {"nm": "Alexandre Dumas", "err": ["Un duel se gagne à la préparation : relis la règle, puis frappe.", "Désarmé par cette faute ? Ramasse ton épée : la règle est juste à côté."], "ok": ["Touché ! Un pour tous, et cette réponse pour toi.", "Quelle botte ! D’Artagnan en est vert."]}, "rostand": {"nm": "Edmond Rostand", "err": ["Une figure de style, c’est du panache : cherche ce qui brille, pas ce qui clignote.", "Cette rime a trébuché. Relève-la, avec panache."], "ok": ["Quel panache ! La plume approuve.", "Touché ! Et avec élégance, s’il vous plaît."]}, "merimee": {"nm": "Prosper Mérimée", "err": ["La première réponse t’a fait les yeux doux. Méfie-toi : elle mentait.", "Prends garde : le piège avait l’air si joli."], "ok": ["Juste et élégant : Séville applaudit.", "Juste du premier coup : un vrai coup d’éventail."]}, "leblanc": {"nm": "Maurice Leblanc", "err": ["Relève les indices (sujet, auxiliaire, COD) avant d’accuser une réponse.", "Le coupable était déguisé, et tu lui as serré la main. Regarde mieux."], "ok": ["Affaire résolue ! Tu as démasqué le coupable.", "Élégant comme un gentleman, précis comme un détective."]}, "flaubert": {"nm": "Gustave Flaubert", "err": ["Le mot juste existe. Celui-là n’en était pas un.", "Passe la phrase au gueuloir : le mot faux hurlera tout seul."], "ok": ["Le mot juste ! Je pourrais le relire cent fois.", "Précis, net, exact : du travail d’orfèvre."]}, "baudelaire": {"nm": "Charles Baudelaire", "err": ["Écoute la musique de la phrase : cette faute sonne comme un orgue désaccordé.", "Les fleurs du mal, passe encore. Les accords du mal, non."], "ok": ["Accord parfait : le sujet et le verbe se répondent.", "Luxe, calme et bonne réponse."]}};
 const COACH_TH={h:'moliere',p:'hugo',c:'voltaire',f:'rostand',a:'leblanc',j:'dumas',k:'flaubert'},COACH_BOSS={carmen:'merimee',diva:'baudelaire',milady:'dumas'};
 const coachFor=b=>(S&&S.mode==='solo'&&COACH_BOSS[CH[1].id])||COACH_TH[b.t]||'hugo';
@@ -1349,25 +1351,27 @@ const COACH={h:['Molière','Les homophones sont des Tartuffe : démasque-les ava
 // Voix enregistrées : ajouter ici les fichiers présents, ex. VOICES['quasimodo-ok-1']=1 pour voix/quasimodo-ok-1.mp3
 const VOICES={};
 const BOSS={nm:'Le Boss',line:'Dix questions. Une seule vie. En garde !'};
-const lines=(i,k)=>{if(k==='smart')return SAY.smart;if(k==='dumb')return SAY.dumb;if(k==='piege')return PIEGE;const L=CH[i].lines[k];return L&&L.length?L:(k==='faute'||k==='defaite'?SAY.dumb:SAY.smart)};
+const WESH={"w0": ["Fichtre, raté. Je me ressaisis.", "Une erreur ? Un simple accident de plume.", "Bon. Celle-là, je ne l’avais pas vue venir.", "Diable… je reprends mes esprits."], "w1": ["Ouais bon, ça va, je me suis planté, frère.", "Attends, cousin… c’était pas « a » ?", "Tkt, c’était un échauffement.", "Bah… ça arrive à tout le monde, non ?"], "w2": ["Wesh, c’participe il m’a trahi, cousin.", "Frère, j’te jure, la règle elle a bougé.", "C’est chaud là… tkt, j’gère.", "Wesh c’est quoi c’pluriel, il sort d’où ?"], "w3": ["Wallah j’ai rien capté frère, l’accord il est dead.", "Wesh cousin sa va ou koi, jé tou raté là.", "Frérot c’est dead, mon COD il a fui wallah.", "Tkt frère, la grammaire c’est surcoté, wesh."], "w4": ["Wesh j parl bien la fransse", "Wallah cousin jé tou conpri, tkt, cé dead mé cé bon", "Frèr le partisipe cé ki lui, il é dan ma classe ?", "Jé fé zéro fote frèr, cé le corekteur ki é dead", "Wesh lé omofone cé des téléfone pour omme ou koi", "Tkt cousin, ortograf cé pa mon délire wallah", "Cé dead frèr, mon acor il a pri la fuite", "Wesh moi jécri kom jé envi, cé du stile frèr", "Le prof a di relis-toi, jé relu, cé pariel wallah", "Frèr ya pa de fote, cé une métafore, tkt"]},WN=["Soutenue", "Relâchée", "Wesh léger", "Wesh", "Full wesh"];
+const wl=i=>S?Math.max(0,Math.min(4,Math.floor((100-S.hp[i])/20))):0;
+const lines=(i,k)=>{if(WESH[k])return WESH[k];if(k==='smart')return SAY.smart;if(k==='dumb')return SAY.dumb;if(k==='piege')return PIEGE;const L=CH[i].lines[k];return L&&L.length?L:(k==='defaite'?WESH.w4:k==='faute'?SAY.dumb:SAY.smart)};
 const RM=()=>cfg.rm===true;
 const vib=p=>{try{if(cfg.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const stageR=()=>$('stage').getBoundingClientRect();
 function say(i,k,n){if(!S)return;const f=$('F'+i);if(!f)return;f.querySelectorAll('.bub').forEach(x=>x.remove());const a=lines(i,k),j=Number.isInteger(n)&&n>=0&&n<a.length?n:0;
- const cls=k==='dumb'?'dumb':k==='faute'&&a===SAY.dumb?'dumb':'';f.insertAdjacentHTML('beforeend',`<div class="bub ${cls}">${esc(a[j])}</div>`);const b=f.lastElementChild;setTimeout(()=>b.remove(),3400);
+ const cls=k==='dumb'?'dumb w4':/^w\d$/.test(k)?'w'+k[1]+(k>'w1'?' dumb':''):k==='defaite'?'dumb w4':'';f.insertAdjacentHTML('beforeend',`<div class="bub ${cls}">${esc(a[j])}</div>`);const b=f.lastElementChild;setTimeout(()=>b.remove(),3400);
  const v=`${CH[i].id}-${k}-${j+1}`;if(VOICES[v]&&!cfg.mute){try{new Audio('voix/'+v+'.mp3').play().catch(()=>{})}catch(e){}}}
 function quip(i,k){const a=lines(i,k);fx('say',i,k,Math.floor(Math.random()*a.length))}
 
-// ----- sprite : pose + accessoires de niveau (laurier / bonnet d'âne)
-function overlay(i,L){const h=CH[i].head,x=h.x,y=h.y,ink='#0e0b1f';
+// ----- sprite : pose ; lauriers et bonnet d'âne sont DESSINÉS dans les poses « victoire » / « defaite » (jamais superposés)
+function overlay_old(i,L){const h=CH[i].head,x=h.x,y=h.y,ink='#0e0b1f';
  if(L>=1){const n=L>=2?7:4;let s='<g fill="#5fbf6a" stroke="'+ink+'" stroke-width="2">';for(let k=0;k<n;k++){const a=Math.PI*(1.05+k/(n-1)*.9),lx=x+Math.cos(a)*30,ly=y+8+Math.sin(a)*14;s+=`<ellipse cx="${lx}" cy="${ly}" rx="9" ry="4.5" transform="rotate(${a*180/Math.PI+90} ${lx} ${ly})"/>`}s+='</g>';
   if(L>=2)s+=`<g fill="#f2c14e" stroke="${ink}" stroke-width="1.5"><path d="M${x-44} ${y-14}l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M${x+40} ${y-24}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>`;return s}
  if(L<=-2)return `<g transform="rotate(-14 ${x} ${y})"><path d="M${x-24} ${y+10}L${x-2} ${y-58}L${x+22} ${y+10}Z" fill="#f4eed8" stroke="${ink}" stroke-width="3"/><text x="${x-1}" y="${y-6}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" font-size="13" fill="${ink}">ÂNE</text></g>`;
  if(L<=-1)return `<g fill="none" stroke="#f4eed8" stroke-width="3" opacity=".9"><path d="M${x-14} ${y-18}q10 -10 18 0q-8 8 -14 2"/><path d="M${x+14} ${y-24}q8 -8 14 0q-6 6 -10 2"/></g>`;
  return ''}
 const lvl=i=>{const df=S.hp[i]-S.hp[1-i];return df>=40?2:df>=15?1:df<=-40?-2:df<=-15?-1:0};
-function drawF(i){const f=$('F'+i),p=f.dataset.pose||'idle',L=S&&p!=='ko'?lvl(i):0,key=p+L+CH[i].id;if(f.dataset.k===key)return;f.dataset.k=key;
- f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=CHARS[CH[i].id](p).replace('</svg>',(p==='ko'?'':overlay(i,L))+'</svg>')}
+function drawF(i){const f=$('F'+i),p0=f.dataset.pose||'idle',L=S&&p0!=='ko'?lvl(i):0,G=GCP[CH[i].id]||{},p=p0==='idle'&&L>=1&&G.victoire?'win':p0==='idle'&&L<=-2&&G.defaite?'lose':p0,key=p+CH[i].id;if(f.dataset.k===key)return;f.dataset.k=key;
+ f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=CHARS[CH[i].id](p)}
 function setPose(i,p,ms){const f=$('F'+i);if(f.dataset.pose==='ko'&&p!=='idle'&&p!=='ko')return;f.dataset.pose=p;drawF(i);
  if(ms){const s=S;setTimeout(()=>{if(S===s&&f.dataset.pose===p&&p!=='ko'){f.dataset.pose='idle';drawF(i)}},ms)}}
 
@@ -1405,7 +1409,7 @@ function showRule(coach){const b=BANK[S.q.id],r=$('rule'),c=COACH[b.t];
  $('ruleT').innerHTML=`<span class="ok">✓ Réponse : <b>${esc(b.o[0])}</b></span> ${esc(b.e)}`;
  {const me=S.mode==='solo'?0:S.mode==='online'?meIdx():-1,po=me>=0&&S.G.pred?predOk(me):null;$('ruleT').insertAdjacentHTML('beforeend',(po!==null?`<span class="prd ${po?'y':'n'}">Ta prédiction « ${esc(S.pred[me])} » : ${po?'juste, bravo !':'différente : compare-la avec la règle.'}</span>`:'')+(b.pg?`<span class="prd pg">Piège assumé : ${S.qerr?'tomber dedans fait partie de l’apprentissage.':'bien déjoué !'}</span>`:'')+(b.tr?`<span class="prd tr">Transfert : même règle, ${esc(b.ctx)}.</span>`:''))}
  {const cid=coachFor(b),C=COA[cid],err=!!S.qerr,line=pick1(err?C.err:C.ok);
-  $('cch').innerHTML=`<div class="cfig">${coachSvg(cid,err?'erreur':'bravo')}</div><div class="cbub"><b>${esc(C.nm)}</b> « ${esc(line)} »<small>Réplique inventée, dans l'esprit de ${esc(C.nm)}.</small></div>`}
+  $('cch').innerHTML=`<div class="cfig">${coachSvg(cid,err?'erreur':'bravo')}</div><div class="cbub"><b>${esc(C.nm)}</b> « ${esc(line)} »</div>`}
  $('coach').innerHTML='';
  r.hidden=false;r.classList.remove('up');void r.offsetWidth;r.classList.add('up')}
 
@@ -1671,9 +1675,9 @@ function act(i,k){
 function submit(i,a){if(a===0)win(i);else lose(i,S.q.ord.indexOf(a))}
 function win(i){S.ok[i]++;S.st[i]++;if(S.debt&&S.debt[i]>0){S.debt[i]--;S.st[i]--}logQ(i,1);S.st[1-i]=0;S.best[i]=Math.max(S.best[i],S.st[i]);S.tm[i].push((performance.now()-S.t0)/1000);S.right[i].push(S.q.id);
  const L=S.G.lvl,bon=L==='h'?(S.st[i]>=2?Math.min(20,5*(S.st[i]-1)):0):L==='b'?0:(S.st[i]>=3?5:0);
- const b4=BANK[S.q.id],pk=b4.pg?5:0,po=S.mode==='solo'&&S.G.pred&&predOk(i)===1?5:0;attack(i,S.dmg+bon+pk+po,pk?'Piège déjoué ! +5':po?'Prédiction juste ! +5':bon?`Combo x${S.st[i]} · +${bon}`:'');{const cl=CH[1-i].lines;if(S.mode==='solo'&&i===0&&cl.subcombo&&S.st[0]>=3)quip(1,'subcombo');else if(cl.contre&&Math.random()<.5)quip(1-i,'contre');else quip(i,S.st[i]>=3?'combo':Math.random()<.35?'smart':'ok')}reveal(4200)}
+ const b4=BANK[S.q.id],pk=b4.pg?5:0,po=S.mode==='solo'&&S.G.pred&&predOk(i)===1?5:0;attack(i,S.dmg+bon+pk+po,pk?'Piège déjoué ! +5':po?'Prédiction juste ! +5':bon?`Combo x${S.st[i]} · +${bon}`:'');{const cl=CH[1-i].lines;if(S.mode==='solo'&&i===0&&cl.subcombo&&S.st[0]>=3)quip(1,'subcombo');else if(cl.contre&&Math.random()<.5)quip(1-i,'contre');else{quip(i,S.st[i]>=3?'combo':Math.random()<.35?'smart':'ok');later(()=>quip(1-i,'w'+wl(1-i)),1300)}}reveal(4200)}
 function hurt(i){if(!S.lives)return;S.lives[i]=Math.max(0,S.lives[i]-1);fx('lv',S.lives.slice())}
-function lose(i,k){S.err[i]++;S.st[i]=0;S.miss[i].push(S.q.id);S.qerr=true;hurt(i);logQ(i,0);queueTr(S.q.id);const pg=BANK[S.q.id].pg;if(pg)quip(i,'piege');else{quip(1-i,'marque');later(()=>quip(i,Math.random()<.5?'faute':'dumb'),900)}
+function lose(i,k){S.err[i]++;S.st[i]=0;S.miss[i].push(S.q.id);S.qerr=true;hurt(i);logQ(i,0);queueTr(S.q.id);const pg=BANK[S.q.id].pg;if(pg)quip(i,'piege');else{quip(1-i,'marque');later(()=>quip(i,'w'+wl(i)),900)}
  if(S.mode==='solo'){S.pick[0]=k;fx('err',0,k);attack(1,pg?Math.round(S.dmg/2):S.dmg,pg?'Piège !':'Raté !');reveal(5200);return}
  fx('stun',i,S.st.slice(),k);
  if(S.fz[1-i]===Infinity){fx('ban','Personne !','sm',900);reveal(5000)}}
@@ -1707,7 +1711,7 @@ const FX={
  reveal(c){$('stage').classList.remove('tense');if(guest()&&S.ph==='play')logQ(meIdx(),S.gAns==null?-1:S.gAns===0?1:0);S.ph='reveal';drawQ(true);for(const i of [0,1])$('P'+i).classList.remove('stun');drawPanels();$('clock').classList.remove('low');showRule(!!c)},
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
- say(i,k,n){if(!S)return;if(!['ok','marque','faute','combo','defaite','smart','dumb','contre','subcombo','entree','piege'].includes(k))return;say(i?1:0,k,num(n)|0)},
+ say(i,k,n){if(!S)return;if(!['ok','marque','faute','combo','defaite','smart','dumb','contre','subcombo','entree','piege','w0','w1','w2','w3','w4'].includes(k))return;say(i?1:0,k,num(n)|0)},
  lv(a){if(!S)return;S.lives=Array.isArray(a)?[num(a[0]),num(a[1])]:null;bars();if(S.lives&&(S.lives[0]<=0||S.lives[1]<=0))SFX.bad()},
  ko(l,r){l=(l===-1||l==='-1')?-1:(l?1:0);r=r||{};logEnd(l);S.ph='end';clearInterval(timer);
   const two=x=>[0,1].map(j=>Array.isArray(x)?x[j]:0);
@@ -1717,7 +1721,7 @@ const FX={
   if(l>=0){$('F'+l).classList.remove('dizzy','hit','trail');$('F'+l).classList.add('down');setPose(l,'ko');say(l,'defaite',num(r.dl)|0);pages();vib(200)}$('rule').hidden=true;$('clock').textContent='–';$('clock').classList.remove('low');
   SFX.ko();banner(l<0?'Égalité !':'K.O. !','stay',2600);later(()=>showEnd(l<0?-1:1-l),1700)}};
 
-function bars(){for(const i of [0,1]){$('hi'+i).style.width=S.hp[i]+'%';$('hb'+i).style.width=S.hp[i]+'%';$('c'+i).textContent=S.st[i]>=2?'x'+S.st[i]:'';const L=S.lives,show=L&&!(S.mode==='solo'&&i===1),full=S.G&&S.G.lvl==='b'?1:3;$('lv'+i).innerHTML=show?'♥'.repeat(L[i])+'<s>'+'♥'.repeat(Math.max(0,full-L[i]))+'</s>':''}for(const i of [0,1])drawF(i)}
+function bars(){for(const i of [0,1]){$('hi'+i).style.width=S.hp[i]+'%';$('hb'+i).style.width=S.hp[i]+'%';$('c'+i).textContent=S.st[i]>=2?'x'+S.st[i]:'';const L=S.lives,show=L&&!(S.mode==='solo'&&i===1),full=S.G&&S.G.lvl==='b'?1:3;{const w=wl(i),z=$('wz'+i);z.className='wz z'+w;z.innerHTML='Langue : <b>'+WN[w]+'</b> <i>'+'▮'.repeat(w)+'<s>'+'▮'.repeat(4-w)+'</s></i>'}$('lv'+i).innerHTML=show?'♥'.repeat(L[i])+'<s>'+'♥'.repeat(Math.max(0,full-L[i]))+'</s>':''}for(const i of [0,1])drawF(i)}
 
 function tick(){if(!S||S.ph!=='play')return;
  const r=S.lim-(performance.now()-S.t0)/1000,c=$('clock');c.textContent=Math.max(0,Math.ceil(r));c.classList.toggle('low',r<=3);$('stage').classList.toggle('tense',r<=Math.max(4,S.lim*.3));
@@ -1725,7 +1729,7 @@ function tick(){if(!S||S.ph!=='play')return;
  S.st=[0,0];fx('ban','Temps !','sm',900,'bad');
  for(const i of (S.mode==='solo'?[0]:[0,1]))if(S.fz[i]!==Infinity){S.miss[i].push(S.q.id);hurt(i);logQ(i,-1)}
  S.qerr=true;queueTr(S.q.id);
- if(S.mode==='solo'){S.err[0]++;fx('err',0,-1);attack(1,S.dmg,'');quip(1,'marque');later(()=>quip(0,'dumb'),900);reveal(5200)}else{fx('st',[0,0]);reveal(4500)}}
+ if(S.mode==='solo'){S.err[0]++;fx('err',0,-1);attack(1,S.dmg,'');quip(1,'marque');later(()=>quip(0,'w'+wl(0)),900);reveal(5200)}else{fx('st',[0,0]);reveal(4500)}}
 
 function showEnd(w){const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)+' s':'–',nm=S.names,m=S.mode,cols=m==='solo'?[0]:[0,1];
  $('et').textContent=w<0?'Égalité !':m==='solo'?(w===0?`Victoire ! ${CH[1].nm} est K.O.`:`${CH[1].nm} gagne… Revanche ?`):m==='online'?(w===meIdx()?'Victoire ! Bien joué.':`${nm[w]} gagne… Revanche ?`):`Victoire : ${nm[w]} !`;
