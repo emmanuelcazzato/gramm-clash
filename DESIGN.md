@@ -149,3 +149,12 @@ Les personnages et les écrivains coachs sont désormais des **planches dessiné
 Écran « Choisis ton duelliste » (bouton « Choisir · bio » sur chaque carte de la ligne Duellistes) : tout le roster avec portrait dessiné, thème de prédilection, coup spécial et bio. Jouables : Quasimodo, Cyrano, Tartuffe, Arsène Lupin, Gavroche, Esmeralda, Candide, d'Artagnan, Milady, Carmen, et La Diva une fois débloquée (avant : silhouette et « ? »). En solo aux niveaux Difficile et Boss, l'adversaire reste imposé (Milady, Carmen, La Diva).
 
 Ton des bios et des répliques : piquant et mordant, sans mollesse ; on se moque de l'erreur, jamais de l'élève.
+
+## Lecture guidée (rythme, charge cognitive)
+
+Une information à la fois, et pas de chrono avant que le joueur ait compris la tâche :
+1. **Étape 1/2 · Consigne** : thème et consigne seuls, en grand (« Complément du nom · Quelle est la fonction du groupe en MAJUSCULES ? »). Les bandeaux « Transfert » et « Piège assumé » s'affichent ici, avec une phrase d'explication, au lieu de clignoter par-dessus le combat. Bouton « Suivant › ».
+2. **Étape 2/2 · La phrase** : la phrase seule, la consigne en rappel discret. Bouton « Prêt ! ▶ ».
+3. **Réponses + chrono** : les choix n'apparaissent qu'après « Prêt », et le chrono démarre à ce moment-là (le cadran reste grisé pendant la lecture).
+
+À deux (même téléphone, clavier, en ligne), le chrono part quand les deux sont prêts ; si l'un est prêt et l'autre traîne, il part tout seul au bout de 20 s, avec le décompte affiché. Au clavier, n'importe quelle touche du joueur fait avancer. En ligne, l'invité envoie « prêt » à l'hôte, qui lance le chrono sur les deux téléphones en même temps. Les temps de réponse du journal enseignant sont mesurés depuis « Prêt ».
