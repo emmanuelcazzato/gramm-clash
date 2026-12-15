@@ -588,18 +588,23 @@ html.rm .spr{animation:none!important}
  .f1 .bub{right:calc(100% - 40px)}
 }
 
-/* ===== iPhone portrait prioritaire : explication toujours au premier plan =====
-   La carte sort de la scène (position fixed), les combattants reculent et
-   s'effacent derrière un voile, le texte défile dans la carte et le bouton
-   « J'ai compris » reste toujours visible en pied de carte. */
-.stage.rule-open::after{content:'';position:fixed;inset:0;background:rgba(5,4,18,.48);z-index:20;pointer-events:none}
-.stage.rule-open .hud{z-index:25}
-.stage.rule-open .fighter{opacity:.16;filter:blur(1px) saturate(.6) brightness(.75);transform:scale(.68);transform-origin:50% 100%;z-index:1;pointer-events:none}
+/* ===== Explication au premier plan, personnages toujours visibles =====
+   Ordinateur : aucun voile global, combattants à pleine opacité, sans
+   flou ni réduction. La carte seule porte le contraste (fond quasi
+   opaque, bordure or, ombre) et reste bornée à l'écran : son texte
+   défile dedans, « J'ai compris » reste en pied de carte.
+   Mobile portrait : voile très léger seulement (voir plus bas). */
+.stage.rule-open::after{content:none}
+.stage.rule-open .hud{position:relative;z-index:25}
+.stage.rule-open .fighter{opacity:1;filter:none;transform:none;z-index:4;pointer-events:none}
 .stage.rule-open .fighter .bub{display:none!important}
-.stage.rule-open .q{opacity:.22;filter:blur(1px)}
-.stage.rule-open .ctrl,.stage.rule-open .pan,.stage.rule-open .tools{opacity:.38;pointer-events:none}
-#rule{z-index:50;background:rgba(13,12,36,.985)}
-#rule .rulescroll{min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.stage.rule-open .q{opacity:.72;filter:none}
+.stage.rule-open .ctrl,.stage.rule-open .pan,.stage.rule-open .tools{opacity:.82;pointer-events:none}
+#rule{z-index:50;background:rgba(13,12,36,.985);box-shadow:0 18px 54px rgba(0,0,0,.62),0 6px 0 rgba(14,11,31,.6)}
+#rule:not([hidden]){display:flex;flex-direction:column;max-height:min(72dvh,680px)}
+#rule .cch{flex:none}
+#rule .rulescroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#rule .rulefoot{flex:none}
 #ruleT{display:block;overflow-wrap:anywhere}
 @media(orientation:portrait) and (max-width:820px){
  :root{--fcsz:38px}
@@ -617,6 +622,12 @@ html.rm .spr{animation:none!important}
  .wz i{display:block;font-size:10px;line-height:1;letter-spacing:2px;margin-top:2px}
  .ch{display:none}
  .stage.rule-open .mid{container-type:normal}
+ /* Mobile : voile léger uniquement, personnages nets et presque pleins,
+    visibles au-dessus de la carte ; aucun flou, aucune réduction. */
+ .stage.rule-open::after{content:'';position:fixed;inset:0;background:rgba(5,4,18,.14);z-index:20;pointer-events:none}
+ .stage.rule-open .fighter{opacity:.94;filter:none;transform:none;z-index:4}
+ .stage.rule-open .q{opacity:.78}
+ .stage.rule-open .ctrl,.stage.rule-open .pan,.stage.rule-open .tools{opacity:.86}
  #rule{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));top:auto;translate:none;width:auto;max-height:min(78dvh,660px);display:flex;flex-direction:column;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-width:3px;border-left-width:8px;border-radius:18px;font-size:17px;line-height:1.45;box-shadow:0 18px 54px rgba(0,0,0,.72)}
  #rule[hidden]{display:none!important}
  #rule .cch{align-items:center;gap:10px;margin:0 0 8px;flex:none}
