@@ -315,6 +315,30 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 @keyframes wob{50%{transform:skewX(-9deg) scaleY(1.1);letter-spacing:.05em}}
 html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:none}
 @media(max-width:600px){.pk{flex-basis:100%}.welc .wb{font-size:13px}}
+
+/* ===== étape 4 : prédiction, indices, transferts, pièges, journal */
+.pred{display:grid;gap:8px;text-align:center;padding:6px 2px}
+.pred p{margin:0;font-size:15px;color:var(--lune)}
+.pin{min-height:46px;font:600 18px 'Atkinson Hyperlegible',system-ui,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--pl2);background:var(--vit);color:#fff;text-align:center}
+.engs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eng{min-height:52px;border-radius:12px;border:3px solid var(--vdg);background:rgba(54,194,154,.18);color:var(--lune);font:800 16px 'Atkinson Hyperlegible',sans-serif}
+.eng.hes{border-color:var(--pl2);background:var(--vit)}
+.pred small{font-size:13px;color:var(--pl2)}
+.hb{min-height:34px;padding:4px 10px;border-radius:10px;border:2px solid var(--or);background:rgba(242,193,78,.12);color:var(--or);font:700 13px 'Atkinson Hyperlegible',sans-serif;white-space:nowrap;margin-left:6px}
+.hint{margin-top:8px;padding:8px 10px;border-left:4px solid var(--or);background:rgba(242,193,78,.1);border-radius:8px;font-size:14px;line-height:1.3;text-align:left}
+.hint p{margin:2px 0}.hint b{color:var(--or);margin-right:4px}
+.opt.elim{opacity:.28;text-decoration:line-through;pointer-events:none}
+.tgb{font-style:normal;font-size:12px;margin-left:8px;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.tgb.pg{background:#d6344f;color:#fff}.tgb.tr{background:#36c29a;color:var(--encre)}
+.prd{display:block;margin-top:6px;font-size:.92em}.prd.y{color:var(--vdg)}.prd.n{color:#ff9aa9}.prd.pg{color:var(--or)}.prd.tr{color:#7fe3c3}
+.jbody{max-height:60vh;overflow:auto;font-size:15px}
+.jnote{color:var(--pl2);font-size:14px}
+.jt{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:14px;display:block;overflow-x:auto}.jt th,.jt td{border-bottom:1px solid var(--pierre);padding:5px 6px;text-align:left}.jt th{color:var(--or)}
+.jl{padding-left:20px;line-height:1.4}.jbtn{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.task li{margin:6px 0}.task small{color:var(--pl2)}.cho{color:var(--or)}
+#task details{margin-top:6px}
+@media print{html.ptask body *{visibility:hidden}html.ptask #task,html.ptask #task *{visibility:visible}html.ptask #task{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;padding:20px}html.ptask #task .cho,html.ptask #task small,html.ptask .jnote{color:#333}}
+.m-tap .hint{font-size:13px;padding:6px 8px;margin-top:6px}.m-tap .pred p{font-size:14px}.m-tap .eng{min-height:44px}
 </style>
 </head>
 <body>
@@ -368,11 +392,15 @@ html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:
       <p class="help" id="lvHelp"></p>
       <div class="row" id="namesRow"><span>Noms</span><div class="names"><input id="in0" maxlength="14" aria-label="Nom du joueur 1"><input id="in1" maxlength="14" aria-label="Nom du joueur 2"></div></div>
       <p class="help" id="help"></p>
+      <div class="row" id="rowA"><span>Apprendre</span><div class="comfort"><button class="tb" id="prM">Prédiction : non</button><button class="tb" id="hiM">Indices : oui</button><button class="tb" id="trM">Transferts : oui</button><button class="tb" id="pgM">Pièges assumés : oui</button></div></div>
+      <p class="help" id="aHelp">Prédiction : on s’engage (« sûr·e » ou « j’hésite ») avant de voir les choix ; en solo, une prédiction écrite juste rapporte +5. Indices : 3 niveaux, jamais la réponse, chacun coûte 1 point de combo. Transferts : après une erreur, la même règle revient deux questions plus tard dans un autre contexte (SMS, recette…). Pièges assumés : annoncés, environ une question sur quatre, sans moquerie si on tombe dedans.</p>
       <div class="row"><span>Confort</span><div class="comfort"><button class="tb" id="sndM">Son : oui</button><button class="tb" id="vibM">Vibration : oui</button><button class="tb" id="rmM">Animations : complètes</button></div></div>
       <button class="big" id="start">Combattre ! (Entrée)</button>
       <button class="ghost" id="rules" style="width:100%;margin-top:10px">Revoir les règles</button>
+      <button class="ghost" id="jBtn" style="width:100%;margin-top:10px">Journal de bord (enseignant)</button>
     </div>
   </div>
+  <div class="ov" id="journal" hidden><div class="card"><h2>Journal de bord</h2><div class="jbody" id="jBody"></div><div class="jbtn"><button class="tb" id="jCsv">Exporter (CSV, tableur)</button><button class="tb" id="jJson">Exporter (JSON)</button><button class="tb" id="jPrint">Imprimer la tâche différée</button><button class="tb" id="jClr">Effacer le journal</button></div><button class="big" id="jBack">Retour</button></div></div>
   <div class="ov" id="fiche" hidden>
     <div class="card"><h2>Les règles</h2><div class="fiche">
       <h3>Homophones : remplace !</h3>
@@ -1078,12 +1106,80 @@ RAW.push(
 );
 
 const FIG=['Comparaison','Métaphore','Personnification','Hyperbole','Oxymore'],ADV=['Antithèse','Litote','Euphémisme','Anaphore','Chiasme'];
+// ===== Étape 4 : variantes de TRANSFERT (même règle, autre contexte) et PIÈGES ASSUMÉS.
+// Ajoutées en fin de banque pour ne pas décaler les numéros des questions existantes (liste « À revoir »).
+// Elles ne sortent pas dans le tirage normal : un transfert arrive deux questions après une erreur sur le même thème ;
+// un piège assumé est annoncé, environ une question sur quatre (sauf niveau Boss).
+const TRX=[
+// --- Homophones (fiche 1)
+['dans un SMS',["h","« Je t'attends ___ la gare, le train ___ du retard. »",["à / a","a / à","à / à","a / a"],"On ne peut pas dire « avait la gare » → à. « Le train avait du retard » → a."]],
+['dans une recette',["h","« Mélangez la farine ___ le sucre : la pâte ___ prête quand elle a doublé. »",["et / est","est / et","et / et","est / est"],"« et puis le sucre » → et ; « la pâte était prête » → est."]],
+['dans un article de sport',["h","« Les joueuses ___ gagné : on ne les ___ jamais vues aussi fortes ! »",["ont / a","on / a","ont / à","on / à"],"« elles avaient gagné » → ont ; « on ne les avait jamais vues » → a."]],
+['dans une carte postale',["h","« Mon cousin adore ___ chalet, et ses amis ___ venus le voir. »",["son / sont","sont / son","son / son","sont / sont"],"« mon chalet » → son ; « ils étaient venus » → sont."]],
+['dans un message vocal',["h","« On se voit samedi ___ dimanche ? Dis-moi ___ tu veux aller. »",["ou / où","où / ou","ou / ou","où / où"],"« samedi ou bien dimanche » → ou ; un lieu → où."]],
+['dans une notice de jeu',["h","« Rangez ___ cartes-là ; chaque joueur garde ___ jetons. »",["ces / ses","ses / ces","ces / ces","ses / ses"],"« ces cartes-là » → ces ; « les siens » (à lui) → ses."]],
+['dans un mail',["h","« ___ important : Hugo ___ trompé de salle hier. »",["C'est / s'est","S'est / c'est","C'est / c'est","S'est / s'est"],"« Cela est important » → C'est ; devant le participe « trompé » (se tromper) → s'est."]],
+['dans une publicité',["h","« Avec ___ d'efforts, chacun ___ apprendre à nager ! »",["peu / peut","peut / peu","peu / peu","peut / peut"],"« beaucoup d'efforts » → peu ; « chacun pouvait » → peut."]],
+['dans un guide touristique',["h","« ___ cascade est ___, derrière les arbres. Paul ___ déjà vue. »",["La / là / l'a","Là / la / l'a","La / l'a / là","L'a / là / la"],"Devant le nom → la ; un lieu (ici) → là ; « Paul l'avait vue » → l'a."]],
+['dans un tuto vidéo',["h","« ___ jeu ___ joue à deux. »",["Ce / se","Se / ce","Ce / ce","Se / se"],"Devant un nom (jeu) → Ce ; devant un verbe (se jouer) → se."]],
+// --- Participe passé (fiche 2)
+['dans un journal de bord',["p","« Les fusées que nous avons ___ ont toutes décollé. »",["lancées","lancé","lancés","lancée"],"Avoir + COD « que » (= les fusées) placé AVANT → accord : lancées."]],
+['dans un compte rendu de science',["p","« Arrosées chaque jour, les plantes sont ___ très vite. »",["devenues","devenu","devenus","devenue"],"Avec être, accord avec le sujet « les plantes » (féminin pluriel) → devenues."]],
+['dans un SMS',["p","« Mes sœurs ont ___ toute la tarte ! »",["mangé","mangées","mangée","mangés"],"Avec avoir, le COD « toute la tarte » est APRÈS le verbe → pas d'accord : mangé."]],
+['dans une recette',["p","« Ajoutez les pommes ___ en dés. »",["coupées","coupé","coupés","coupée"],"Sans auxiliaire, le participe s'accorde comme un adjectif avec « les pommes » → coupées."]],
+['dans un article de sport',["p","« La gardienne s'est ___ la cheville à l'échauffement. »",["foulé","foulée","foulés","foulées"],"Verbe pronominal avec un COD APRÈS (la cheville) → pas d'accord : foulé."]],
+['dans une carte postale',["p","« Lina et moi, nous nous sommes bien ___ à la plage ! » (écrit par Zoé)",["amusées","amusé","amusés","amusée"],"Verbe pronominal sans COD après → accord avec « nous » (Lina et Zoé, deux filles) → amusées."]],
+['dans un message',["p","« Ces photos, je les ai ___ hier soir. »",["imprimées","imprimé","imprimés","imprimée"],"Avoir + COD « les » (= ces photos) placé AVANT → accord : imprimées."]],
+// --- Complément du nom (fiche 3)
+['dans une notice',["c","« Branchez le câble DE RECHARGE. »",CF,"« de recharge » complète le nom « câble » → CDN.",FN]],
+['dans un SMS',["c","« J'ai oublié mon sac DE SPORT au collège. »",CF,"« de sport » complète le nom « sac » → CDN.",FN]],
+['dans une recette',["c","« Versez le lait DANS LA CASSEROLE. »",["Complément circonstanciel","Complément du nom","COI"],"Il dit où et peut se déplacer (Dans la casserole, versez le lait) → complément circonstanciel.",FN]],
+['dans un article',["c","« Le match DE SAMEDI est annulé. »",CF,"« de samedi » complète le nom « match » → CDN (on peut le supprimer, pas le déplacer).",FN]],
+['dans un mail',["c","« Il pense À SES EXAMENS. »",["COI","Complément du nom","Complément circonstanciel"],"Penser à quelque chose : le groupe complète le VERBE « pense » → COI.",FN]],
+// --- Figures de style (fiche 4, les 5 figures du cours)
+['dans une publicité',["f","« Ce shampoing rend vos cheveux doux comme la soie. »","Comparaison","Outil « comme » → comparaison."]],
+['dans un commentaire de match',["f","« Ce gardien est un mur. »","Métaphore","Rapprochement sans outil (gardien = mur) → métaphore."]],
+['dans un bulletin météo',["f","« Demain, le soleil boudera derrière les nuages. »","Personnification","« Bouder » est une attitude humaine donnée au soleil → personnification."]],
+['dans un SMS',["f","« J'ai attendu le bus pendant un siècle ! »","Hyperbole","Exagération volontaire (un siècle) → hyperbole."]],
+['dans une critique de film',["f","« Une fin joyeusement triste. »","Oxymore","Deux mots de sens contraires collés (joyeusement / triste) → oxymore."]],
+['dans un récit',["f","« Ton sourire brillait tel un phare dans la nuit. »","Comparaison","Outil « tel » → comparaison."]],
+["dans un poème d'élève",["f","« La forêt retenait son souffle. »","Personnification","Retenir son souffle est une action humaine donnée à la forêt → personnification."]],
+// --- Familles bonus (accords, conjugaison, fonctions)
+['dans une recette',["a","« Laissez cuire une heure et ___. »",["demie","demi","demies"],"Après le nom, « demi » s'accorde en genre (une heure et demie) → demie."]],
+['dans une carte postale',["a","« Ce château, nous l'avons visité nous-___. »",["mêmes","même"],"Après un pronom pluriel (nous), « même » s'accorde → nous-mêmes."]],
+['dans un mail',["j","« Demain, je vous ___ les résultats. »",["enverrai","envoierai","enverrais"],"Futur (demain) du verbe envoyer → j'enverrai (sans i). « J'enverrais » serait un conditionnel."]],
+['dans un SMS',["j","« Hier soir, nous ___ au cinéma. »",["sommes allés","avons allé","sommes allé"],"Action terminée hier → passé composé ; aller se conjugue avec être et s'accorde avec « nous » → sommes allés."]],
+['dans une recette',["k","« Mettez LA PÂTE au frais. »",["COD","Sujet","COI"],"Mettre quoi ? la pâte → COD."]],
+['dans un article',["k","« Le gagnant semble TRÈS ÉMU. »",["Attribut du sujet","COD","Épithète"],"« Sembler » est un verbe d'état : très ému = le gagnant → attribut du sujet."]]];
+const PGX=[
+// Pièges assumés : chaque explication dit pourquoi on tombe dedans, sans juger.
+["h","Ce chien ___ échappé ; ___ le mien !",["s'est / c'est","c'est / s'est","s'est / s'est","c'est / c'est"],"Piège : les deux se prononcent pareil ! « Il s'est échappé » (verbe s'échapper) → s'est ; « cela est le mien » → c'est."],
+["h","___ a tous bien ri.",["On","Ont"],"Piège : « tous » fait penser au pluriel, mais on peut dire « Il a bien ri » → On. « Ont » est un verbe, il ne peut pas être sujet."],
+["h","Je ne sais pas ___ il habite.",["où","ou"],"Piège : la phrase ne commence pas par une question, mais on demande bien un lieu → où (on ne peut pas dire « ou bien il habite »)."],
+["h","Il en a mangé un ___.",["peu","peut"],"Piège : on ne peut pas dire « un pouvait » : c'est une petite quantité, le contraire de beaucoup → peu."],
+["p","Ils ont ___ leurs devoirs.",["fini","finis"],"Piège : le sujet est pluriel, mais avec avoir on n'accorde JAMAIS avec le sujet. Le COD « leurs devoirs » est après → fini."],
+["p","Elle s'est ___ les mains.",["lavé","lavée"],"Piège classique : « elle » est féminin, mais le COD « les mains » est APRÈS le verbe → pas d'accord : lavé."],
+["p","La lettre qu'il a ___ est arrivée.",["écrite","écrit"],"Piège : « il » est masculin, mais le COD « qu' » (= la lettre) est placé AVANT → écrite."],
+["p","Ces chansons, nous les avons ___ cent fois.",["chantées","chanté","chantés"],"Piège : le COD « les » (= ces chansons) est placé AVANT → chantées. « Nous » ne compte pas avec avoir."],
+["c","Il parle À SA VOISINE.",["COI","Complément du nom","Complément circonstanciel"],"Piège vu en cours : « à sa voisine » complète le verbe « parle », pas un nom → COI.",FN],
+["c","C'est une raquette NEUVE.",["Épithète","Complément du nom","COI"],"Piège vu en cours : un adjectif seul, sans préposition, n'est pas un CDN → épithète.",FN],
+["c","La peur DE TOMBER le paralyse.",CF,"Piège : un verbe à l'infinitif peut être CDN. Ici il complète le nom « peur » → CDN.",FN],
+["c","Les gens D'ICI sont accueillants.",CF,"Piège : même un adverbe (ici) peut être CDN : « d'ici » complète le nom « gens » → CDN.",FN],
+["f","Ce garçon ressemble à un ours mal léché.","Comparaison","Piège : pas de « comme », mais « ressembler à » est aussi un outil de comparaison → comparaison."],
+["f","Tu es mon soleil.","Métaphore","Piège : c'est flatteur, mais pas forcément exagéré, et il n'y a aucun outil : tu = soleil → métaphore."],
+["f","C'est un petit géant.","Oxymore","Piège : « géant » fait penser à l'hyperbole, mais « petit » et « géant » sont deux contraires collés → oxymore."],
+["f","La pluie pleurait sur les vitres.","Personnification","Piège : on pense à la tristesse, mais c'est surtout une action humaine (pleurer) donnée à la pluie → personnification."],
+["a","La plupart des élèves ___ venus.",["sont","est"],"Piège : « la plupart » a l'air singulier, mais avec « des élèves » le verbe se met au pluriel → sont."],
+["j","Si tu ___, je viendrais.",["voulais","voudrais"],"Piège : après « si », jamais de conditionnel → voulais (imparfait)."],
+["k","Il est devenu MÉDECIN.",["Attribut du sujet","COD","Complément du nom"],"Piège : ce n'est pas un COD. « Devenir » est un verbe d'état et médecin = il → attribut du sujet."]];
+const TR_FROM=RAW.length;for(const [,r] of TRX)RAW.push(r);const PG_FROM=RAW.length;for(const r of PGX)RAW.push(r);
 // Hors programme de l'épreuve du 15 déc. (le cours ne voit que 5 figures) : gardées dans la banque, mais jamais tirées
 const HORS=['Antithèse','Litote','Euphémisme','Anaphore','Chiasme'];
-const BANK=RAW.map((r,i)=>{const [t,s,o,e,p]=r,hard=i>=HARD_FROM;
+const BANK=RAW.map((r,i)=>{const [t,s,o,e,p]=r,hard=i>=HARD_FROM&&i<TR_FROM;
  if(t==='f'&&typeof o==='string'){const fam=FIG.includes(o)?FIG:ADV,others=fam.filter(x=>x!==o);others.splice(i%4,1);if(o==='Antithèse')others[2]='Oxymore';return {t,s,o:[o,...others],e,p:p||PR.f,hard}}
  return {t,s,o,e,p:p||PR[t],hard}});
 BANK.forEach(b=>{b.hp=b.t==='f'&&HORS.some(h=>b.o[0].includes(h))});
+BANK.forEach((b,i)=>{if(i>=TR_FROM&&i<PG_FROM){b.tr=true;b.ctx=TRX[i-TR_FROM][0]}if(i>=PG_FROM)b.pg=true});
 const THK=['all','h','p','c','f','a','j','k'];
 const MK='grammclash-miss';
 const loadMiss=()=>{try{const a=JSON.parse(localStorage.getItem(MK)||'[]');return Array.isArray(a)?[...new Set(a.filter(x=>Number.isInteger(x)&&x>=0&&x<BANK.length))]:[]}catch(e){return []}};
@@ -1101,11 +1197,12 @@ const clean=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,14)||'Adversaire
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const TOUCH=matchMedia('(pointer:coarse)').matches;if(TOUCH)document.documentElement.classList.add('touch');
 const kb=t=>TOUCH?'':' ('+t+')';
-const cfg={mode:TOUCH?'tap':'duel',th:'all',t:'20',dur:'5',lvl:'n',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false,p0:'quasimodo',p1:'cyrano'};
+const cfg={mode:TOUCH?'tap':'duel',th:'all',t:'20',dur:'5',lvl:'n',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false,p0:'quasimodo',p1:'cyrano',pred:false,hint:true,tr:true,pg:true};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('grammclash')||'{}'))}catch(e){}
 if(!['duel','tap','online','solo'].includes(cfg.mode)||(TOUCH&&cfg.mode==='duel'))cfg.mode=TOUCH?'tap':'duel';
 if(!THK.includes(cfg.th))cfg.th='all';if(!['n','h','b','d'].includes(cfg.lvl))cfg.lvl='n';if(!['30','20','12'].includes(cfg.t))cfg.t='20';if(!['5','10'].includes(cfg.dur))cfg.dur='5';
 const save=()=>{try{localStorage.setItem('grammclash',JSON.stringify(cfg))}catch(e){}};
+for(const [k,v] of [['pred',false],['hint',true],['tr',true],['pg',true]])if(typeof cfg[k]!=='boolean')cfg[k]=v;
 if(typeof cfg.rm!=='boolean')cfg.rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(typeof cfg.vib!=='boolean')cfg.vib=true;
 const applyRM=()=>document.documentElement.classList.toggle('rm',cfg.rm);applyRM();
 let S=null,timer=null,ac=null;
@@ -1179,7 +1276,7 @@ const COACH={h:['Molière','Les homophones sont des Tartuffe : démasque-les ava
 // Voix enregistrées : ajouter ici les fichiers présents, ex. VOICES['quasimodo-ok-1']=1 pour voix/quasimodo-ok-1.mp3
 const VOICES={};
 const BOSS={nm:'Le Boss',line:'Dix questions. Une seule vie. En garde !'};
-const lines=(i,k)=>{if(k==='smart')return SAY.smart;if(k==='dumb')return SAY.dumb;const L=CH[i].lines[k];return L&&L.length?L:(k==='faute'||k==='defaite'?SAY.dumb:SAY.smart)};
+const lines=(i,k)=>{if(k==='smart')return SAY.smart;if(k==='dumb')return SAY.dumb;if(k==='piege')return PIEGE;const L=CH[i].lines[k];return L&&L.length?L:(k==='faute'||k==='defaite'?SAY.dumb:SAY.smart)};
 const RM=()=>cfg.rm===true;
 const vib=p=>{try{if(cfg.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const stageR=()=>$('stage').getBoundingClientRect();
@@ -1233,6 +1330,7 @@ function bossIntro(c){const o=$('bossov'),nm=c?c.nm:BOSS.nm,ln=c?c.lines.entree[
  const s=S;setTimeout(()=>{if(S===s)o.hidden=true},RM()?1600:2500)}
 function showRule(coach){const b=BANK[S.q.id],r=$('rule'),c=COACH[b.t];
  $('ruleT').innerHTML=`<span class="ok">✓ Réponse : <b>${esc(b.o[0])}</b></span> ${esc(b.e)}`;
+ {const me=S.mode==='solo'?0:S.mode==='online'?meIdx():-1,po=me>=0&&S.G.pred?predOk(me):null;$('ruleT').insertAdjacentHTML('beforeend',(po!==null?`<span class="prd ${po?'y':'n'}">Ta prédiction « ${esc(S.pred[me])} » : ${po?'juste, bravo !':'différente : compare-la avec la règle.'}</span>`:'')+(b.pg?`<span class="prd pg">Piège assumé : ${S.qerr?'tomber dedans fait partie de l’apprentissage.':'bien déjoué !'}</span>`:'')+(b.tr?`<span class="prd tr">Transfert : même règle, ${esc(b.ctx)}.</span>`:''))}
  $('coach').innerHTML=coach&&c?`Le coach ${esc(c[0])} te souffle : « ${esc(c[1])} » <small>Réplique inventée, dans l'esprit de ${esc(c[0])}.</small>`:'';
  r.hidden=false;r.classList.remove('up');void r.offsetWidth;r.classList.add('up')}
 
@@ -1280,7 +1378,111 @@ function paintMenu(){paintPick();
   solo:`Touche ou clique la bonne réponse (ou A S D F). Si tu te trompes ou si le temps s'écoule, ton adversaire frappe.`}[m];
  const st=$('start');st.disabled=on&&!(net.role==='host'&&linked());
  st.textContent=!on?'Combattre !'+kb('Entrée'):net.role==='host'?(linked()?`Combattre contre ${net.other} !`:'En attente de ton adversaire…'):gu?'L’hôte va lancer le combat…':'Crée ou rejoins une partie';
- $('snd').textContent=$('sndM').textContent='Son : '+(cfg.mute?'non':'oui');$('vibM').textContent='Vibration : '+(cfg.vib?'oui':'non');$('vibM').hidden=!navigator.vibrate;$('rmM').textContent='Animations : '+(cfg.rm?'réduites':'complètes')}
+ $('snd').textContent=$('sndM').textContent='Son : '+(cfg.mute?'non':'oui');$('vibM').textContent='Vibration : '+(cfg.vib?'oui':'non');$('vibM').hidden=!navigator.vibrate;$('rmM').textContent='Animations : '+(cfg.rm?'réduites':'complètes');
+ $('prM').textContent='Prédiction : '+(cfg.pred?'oui':'non');$('hiM').textContent='Indices : '+(cfg.hint?'oui':'non');$('trM').textContent='Transferts : '+(cfg.tr?'oui':'non');$('pgM').textContent='Pièges assumés : '+(cfg.pg?'oui':'non');$('rowA').hidden=$('aHelp').hidden=gu}
+
+// ===== Étape 4 : prédiction, indices gradués, transferts, pièges assumés, journal de bord enseignant
+const TRI=BANK.map((b,i)=>i).filter(i=>BANK[i].tr),PGI=BANK.map((b,i)=>i).filter(i=>BANK[i].pg);
+const HINT1={h:'Homophones : remplace le mot par un autre (avait, était, il, mon, ou bien…). Si la phrase garde son sens, tu as trouvé.',
+ p:'Participe passé : regarde l\'auxiliaire. Être → accord avec le sujet. Avoir → accord seulement avec un COD placé AVANT. Sans auxiliaire → comme un adjectif.',
+ c:'Complément du nom : il complète un NOM, souvent avec une préposition (de, à, en, sans…). On peut le supprimer, pas le déplacer.',
+ f:'Figures : outil (comme, tel, pareil à) → comparaison ; sans outil → métaphore ; trait humain donné à une chose → personnification ; exagération → hyperbole ; contraires collés → oxymore.',
+ a:'Accords : cherche le vrai mot qui commande l\'accord, même s\'il est loin ou placé après le verbe.',
+ j:'Conjugaison : repère le temps (indices : hier, demain, si…) et la personne (qui fait l\'action ?).',
+ k:'Fonctions : pose la question au verbe (qui ? quoi ? à qui ? où ?) ou au nom, et regarde si le groupe se déplace.'};
+const HINT2={p:'Trois questions : 1) quel auxiliaire ? 2) quel est le sujet ? 3) avec avoir : « avoir quoi ? » La réponse est-elle AVANT le verbe ?',
+ c:'Essaie de supprimer le groupe, puis de le déplacer. Complète-t-il un nom ou un verbe ?',
+ f:'Cherche d\'abord un petit mot-outil (comme, tel, pareil à, ressembler à). Pas d\'outil ? Regarde s\'il y a une exagération, des contraires collés, ou une chose qui agit comme un humain.',
+ a:'Souligne (dans ta tête) le mot qui commande l\'accord avant de choisir.',
+ j:'Dis la phrase à voix basse avec chaque réponse, en remplaçant le sujet par « il » ou « ils ».',
+ k:'Remplace le groupe par un pronom (le, lui, y…) ou déplace-le : ça trahit sa fonction.',
+ h:'Teste chaque réponse en la remplaçant dans la phrase.'};
+const TEST={'a':'a → avait','à':'à → ne se remplace pas par « avait »','est':'est → était','et':'et → et puis','ont':'ont → avaient','on':'on → il','sont':'sont → étaient','son':'son → mon',
+ 'ou':'ou → ou bien','où':'où → un lieu ou un moment','ces':'ces → ces…-là','ses':'ses → les siens','c\'est':'c\'est → cela est','s\'est':'s\'est → devant un participe (verbe en « se »)',
+ 'ce':'ce → devant un nom','se':'se → devant un verbe','la':'la → devant un nom','là':'là → ici','l\'a':'l\'a → l\'avait','peu':'peu → contraire de beaucoup','peut':'peut → pouvait','peux':'peux → pouvais',
+ 'leur':'leur → devant un verbe (= à eux) ou un seul objet','leurs':'leurs → devant un nom au pluriel','quand':'quand → à quel moment','quant':'quant → « quant à »','qu\'en':'qu\'en → que… en','sans':'sans → contraire de « avec »','s\'en':'s\'en → verbe en « s\'en… » (s\'en aller)','cent':'cent → le nombre 100','sang':'sang → le liquide rouge'};
+const PIEGE=['Piège assumé : j\'y suis tombé, mais maintenant je le connais !','Classique ! Ce piège-là ne m\'aura plus.','Tomber dans un piège, c\'est comme ça qu\'on l\'apprend.'];
+const hmax=i=>BANK[S.q.id].o.length>=3?3:2;
+function hintText(i){const b=BANK[S.q.id],n=S.hint[i];if(!n)return '';
+ const out=[HINT1[b.t]||''];
+ if(n>=2){let h2=HINT2[b.t]||'';if(b.t==='h'){const w=[...new Set(b.o.flatMap(x=>x.split(' / ')).map(x=>x.toLowerCase()))].map(x=>TEST[x]).filter(Boolean);if(w.length)h2='Teste : '+w.join(' · ')}out.push(h2)}
+ if(n>=3)out.push(S.elim[i]>=0?'Une mauvaise réponse a été retirée.':'Relis la phrase à voix basse avec chaque réponse.');
+ return out.map((x,k)=>`<p><b>Indice ${k+1}</b> ${esc(x)}</p>`).join('')}
+function payHint(i){if(!S)return;if(S.st[i]>0)S.st[i]--;else S.debt[i]=(S.debt[i]||0)+1;S.hintN[i]=(S.hintN[i]||0)+1;fx('st',S.st.slice())}
+function useHint(i){if(!S||S.ph!=='play'||!S.G.hint||S.fz[i]>performance.now())return;if(S.G.pred&&!S.eng[i])return;if(S.hint[i]>=hmax(i))return;
+ S.hint[i]++;
+ if(S.hint[i]===3){const c=S.q.ord.map((j,k)=>[j,k]).filter(([j,k])=>j!==0);if(c.length>=2)S.elim[i]=c[Math.floor(Math.random()*c.length)][1]}
+ if(guest())send({t:'hint'});else payHint(i);
+ SFX.tick();drawPanels()}
+const norm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/[’`´]/g,"'").replace(/\s*\/\s*/g,' / ').replace(/[«»"!?.]/g,'').replace(/\s+/g,' ').trim();
+const ALIAS={'cdn':'complément du nom','cc':'complément circonstanciel','coi':'coi','cod':'cod','compa':'comparaison','perso':'personnification'};
+function predOk(i){const p=norm(S.pred[i]);if(!p)return null;const b=BANK[S.q.id],c=norm(b.o[0]),pp=ALIAS[p]||p;
+ return pp===c||pp===c.replace(/ \/ /g,' ')||pp===parts(b).map(norm).join(' ')?1:0}
+function engage(i,c){if(!S||S.ph!=='play'||S.eng[i])return;const inp=$('P'+i).querySelector('.pin');if(inp)S.pred[i]=inp.value.trim().slice(0,40);
+ S.eng[i]=true;S.conf[i]=c;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();SFX.tick();drawPanels()}
+function predHTML(i,t){const solo=S.mode==='solo';
+ return `<div class="pred"><p><b>Prédis avant de voir les choix.</b> ${solo?'Écris ta réponse (facultatif), puis engage-toi :':'Trouve la réponse dans ta tête, puis engage-toi :'}</p>
+ ${solo?`<input class="pin" data-p="${i}" maxlength="40" placeholder="Ma réponse…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.pred[i]||'')}">`:''}
+ <div class="engs"><button class="eng" data-eng="${i}" data-c="1">Je suis sûr·e</button><button class="eng hes" data-eng="${i}" data-c="0">J'hésite</button></div>
+ ${t?'':`<small>Clavier : appuie sur une de tes touches pour t'engager.</small>`}</div>`}
+
+// ----- transferts et pièges dans le tirage
+function queueTr(id){if(!S.G.tr||S.trQ===S.qn)return;const b=BANK[id];if(b.tr)return;S.trQ=S.qn;
+ const ws=new Set(b.o.flatMap(x=>x.split(' / ')).map(x=>x.toLowerCase())),free=TRI.filter(j=>BANK[j].t===b.t&&!S.used.includes(j)&&!S.tq.some(x=>x.id===j));if(!free.length)return;
+ const near=free.filter(j=>BANK[j].o.some(x=>x.split(' / ').some(y=>ws.has(y.toLowerCase())))),pool=near.length?near:free;
+ S.tq.push({id:pool[Math.floor(Math.random()*pool.length)],at:S.qn+2})}
+function pickNext(){const k=S.tq.findIndex(x=>x.at<=S.qn);
+ if(k>=0)return S.tq.splice(k,1)[0].id;
+ if(S.G.pg&&S.G.lvl!=='b'&&S.qn>1&&S.qn%4===0){const p=PGI.filter(j=>(S.G.th==='all'||BANK[j].t===S.G.th)&&!S.used.includes(j));if(p.length)return p[Math.floor(Math.random()*p.length)]}
+ if(!S.deck.length)S.deck=buildDeck();return S.deck.pop()}
+
+// ----- journal de bord (stocké uniquement sur cet appareil)
+const LK='grammclash-log';
+const loadLog=()=>{try{const a=JSON.parse(localStorage.getItem(LK)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const saveLog=a=>{try{localStorage.setItem(LK,JSON.stringify(a.slice(-300)))}catch(e){}};
+const locals=()=>S.mode==='solo'?[0]:S.mode==='online'?[meIdx()]:[0,1];
+function logStart(){S.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);const G=S.G,a=loadLog();
+ a.push({sid:S.sid,d:new Date().toISOString(),mode:S.mode,lvl:G.boss==='diva'?'diva':G.lvl,th:G.th,ch:[CH[0].id,CH[1].id],nm:S.names.slice(),loc:locals(),pred:!!G.pred,hint:!!G.hint,tr:!!G.tr,pg:!!G.pg,q:[],res:null});saveLog(a)}
+function logQ(i,ok){if(!S||!S.sid||!locals().includes(i)||!S.q)return;const a=loadLog(),s=a.find(x=>x.sid===S.sid);if(!s)return;const b=BANK[S.q.id];
+ if(s.q.some(x=>x.n===S.qc&&x.p===i))return;
+ s.q.push({n:S.qc,id:S.q.id,t:b.t,p:i,ok,ms:Math.round((guest()&&S.gAt?S.gAt:performance.now())-S.t0),h:S.hint[i]||0,eng:S.G.pred?(S.eng[i]?1:0):null,cf:S.conf[i],pr:S.G.pred?predOk(i):null,tr:b.tr?1:0,pg:b.pg?1:0});saveLog(a)}
+function logEnd(l){if(!S||!S.sid)return;const a=loadLog(),s=a.find(x=>x.sid===S.sid);if(!s)return;s.res={w:l<0?-1:1-l,ok:S.ok.slice(),err:S.err.slice()};saveLog(a)}
+const pc=(n,d)=>d?Math.round(100*n/d)+' %':'–';
+const fmtD=d=>{try{return new Date(d).toLocaleString('fr-CH',{dateStyle:'short',timeStyle:'short'})}catch(e){return d}};
+const LVN={n:'Normal',h:'Difficile',b:'Boss',diva:'La Diva'},MDN={solo:'Solo',tap:'Face à face',duel:'Clavier',online:'En ligne'};
+function renderJournal(){const L=loadLog(),Q=L.flatMap(s=>s.q.map(q=>({...q,s}))),ans=Q.filter(q=>q.ok!==-1);
+ let h=`<p class="jnote">Usage réel enregistré uniquement sur cet appareil (rien n'est envoyé). ${L.length} partie${L.length>1?'s':''}, ${Q.length} réponse${Q.length>1?'s':''}${L.length?`, de ${fmtD(L[0].d)} à ${fmtD(L[L.length-1].d)}`:''}.</p>`;
+ if(!Q.length)return h+'<p>Aucune réponse enregistrée pour l\'instant. Le journal se remplit dès qu\'une partie est jouée sur cet appareil.</p>';
+ const th=['h','p','c','f','a','j','k'].filter(t=>Q.some(q=>q.t===t));
+ h+='<h3>Par thème</h3><table class="jt"><thead><tr><th>Thème</th><th>Réponses</th><th>Réussite</th><th>Temps moyen</th><th>Indices / question</th></tr></thead><tbody>'+th.map(t=>{const q=Q.filter(x=>x.t===t),ok=q.filter(x=>x.ok===1);
+  return `<tr><td>${esc(TH[t])}</td><td>${q.length}</td><td>${pc(ok.length,q.length)}</td><td>${q.length?(q.reduce((a,x)=>a+x.ms,0)/q.length/1000).toFixed(1)+' s':'–'}</td><td>${(q.reduce((a,x)=>a+x.h,0)/q.length).toFixed(2)}</td></tr>`}).join('')+'</tbody></table>';
+ const pe=Q.filter(q=>q.eng!==null),sure=pe.filter(q=>q.cf===1),hes=pe.filter(q=>q.cf===0),pw=Q.filter(q=>q.pr!==null&&q.pr!==undefined);
+ const tr=Q.filter(q=>q.tr),pg=Q.filter(q=>q.pg),hi=Q.filter(q=>q.h>0);
+ h+=`<h3>Engagement et métacognition</h3><ul class="jl">
+  <li>Prédiction : ${pe.length?`${pc(pe.filter(q=>q.eng).length,pe.length)} des questions engagées avant de voir les choix`:'mode prédiction pas encore utilisé'}.</li>
+  ${sure.length||hes.length?`<li>Quand l'élève se dit <b>sûr·e</b> : ${pc(sure.filter(q=>q.ok===1).length,sure.length)} de réussite (${sure.length}) · quand il <b>hésite</b> : ${pc(hes.filter(q=>q.ok===1).length,hes.length)} (${hes.length}).</li>`:''}
+  ${pw.length?`<li>Prédictions écrites justes : ${pc(pw.filter(q=>q.pr===1).length,pw.length)} (${pw.length}).</li>`:''}
+  <li>Indices : utilisés sur ${pc(hi.length,Q.length)} des questions ; réussite après indice : ${pc(hi.filter(q=>q.ok===1).length,hi.length)}.</li>
+  <li>Transferts (même règle, autre contexte) : ${tr.length?`${pc(tr.filter(q=>q.ok===1).length,tr.length)} réussis (${tr.length})`:'aucun pour l\'instant'}.</li>
+  <li>Pièges assumés : ${pg.length?`${pc(pg.filter(q=>q.ok===1).length,pg.length)} déjoués (${pg.length})`:'aucun pour l\'instant'}.</li>
+  <li>Temps écoulé sans réponse : ${Q.filter(q=>q.ok===-1).length} fois.</li></ul>`;
+ h+='<h3>Dernières parties</h3><table class="jt"><thead><tr><th>Date</th><th>Mode</th><th>Niveau</th><th>Thème</th><th>Bonnes / erreurs</th></tr></thead><tbody>'+L.slice(-10).reverse().map(s=>{const q=s.q;
+  return `<tr><td>${esc(fmtD(s.d))}</td><td>${esc(MDN[s.mode]||s.mode)}</td><td>${esc(LVN[s.lvl]||s.lvl)}</td><td>${esc(s.th==='all'?'Mélangé':TH[s.th]||s.th)}</td><td>${q.filter(x=>x.ok===1).length} / ${q.filter(x=>x.ok!==1).length}</td></tr>`}).join('')+'</tbody></table>';
+ // tâche de transfert différée : les thèmes les plus ratés, avec des variantes de transfert (sans les réponses, corrigé à part)
+ const miss=th.map(t=>[t,Q.filter(q=>q.t===t&&q.ok!==1).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ h+='<div id="task"><h3>Tâche de transfert différée</h3><p class="jnote">À proposer dans quelques jours, sans le jeu : mêmes règles, autres contextes. Thèmes les plus ratés sur cet appareil.</p>';
+ if(!miss.length)h+='<p>Pas encore assez d\'erreurs enregistrées pour proposer une tâche.</p>';
+ else{const items=miss.flatMap(([t])=>{const pool=TRI.filter(j=>BANK[j].t===t),seen=new Set(Q.map(q=>q.id)),fresh=pool.filter(j=>!seen.has(j));return (fresh.length>=2?fresh:pool).slice(0,3)});
+  h+='<ol class="task">'+items.map(j=>{const b=BANK[j];return `<li><small>${esc(TH[b.t])} · ${esc(b.ctx)}</small><br>${esc(b.p)} : ${esc(sent(b))}<br><span class="cho">${shuffle(b.o.slice()).map(esc).join(' · ')}</span></li>`}).join('')+'</ol>';
+  h+='<details><summary>Corrigé</summary><ol>'+items.map(j=>`<li><b>${esc(BANK[j].o[0])}</b> — ${esc(BANK[j].e)}</li>`).join('')+'</ol></details>'}
+ return h+'</div>'}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function csvLog(){const L=loadLog(),q=v=>{const s=v==null?'':String(v);return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const rows=[['partie','date','mode','niveau','theme_partie','joueur','personnage','question','theme','phrase','bonne_reponse','resultat','temps_s','indices','prediction_engagee','confiance','prediction_ecrite_juste','transfert','piege']];
+ for(const s of L)for(const x of s.q){const b=BANK[x.id]||{};rows.push([s.sid,s.d,s.mode,s.lvl,s.th,s.nm[x.p],s.ch[x.p],x.id,TH[x.t]||x.t,b.s||b.p||'',b.o?b.o[0]:'',x.ok===1?'juste':x.ok===0?'faux':'temps écoulé',(x.ms/1000).toFixed(1),x.h,x.eng==null?'':x.eng?'oui':'non',x.cf==null?'':x.cf?'sûr':'hésite',x.pr==null?'':x.pr?'oui':'non',x.tr?'oui':'non',x.pg?'oui':'non'])}
+ return '﻿'+rows.map(r=>r.map(q).join(';')).join('\n')}
+const today=()=>new Date().toISOString().slice(0,10);
+function openJournal(){$('jBody').innerHTML=renderJournal();$('jClr').textContent='Effacer le journal';$('jClr').dataset.ok='';$('journal').hidden=false;$('jBack').focus()}
 
 function mini(id){return `<div class="mv">${CHARS[id]('idle').replace('viewBox="0 0 260 280"','viewBox="46 6 176 262"')}</div>`}
 function paintPick(){const m=cfg.mode,gu=m==='online'&&net.role==='guest',L=PLAY();
@@ -1299,12 +1501,14 @@ function start(d){
  if(m==='online'&&!d&&!(net.role==='host'&&linked()))return;
  if(!d){cfg.n0=$('in0').value.trim()||'Joueur 1';cfg.n1=$('in1').value.trim()||'Joueur 2';save()}
  const c=d&&d.cfg||{},G=d?{th:THK.includes(c.th)?c.th:'all',t:['30','20','12'].includes(c.t)?c.t:'20',dur:c.dur==='10'?'10':'5',lvl:['n','h','b'].includes(c.lvl)?c.lvl:'n'}:cfg.lvl==='d'?{th:'a',t:cfg.t,dur:cfg.dur,lvl:'b',boss:'diva'}:{th:cfg.th,t:cfg.t,dur:cfg.dur,lvl:cfg.lvl};
+ Object.assign(G,d?{pred:!!c.pred,hint:!!c.hint,tr:!!c.tr,pg:!!c.pg}:{pred:cfg.pred===true,hint:cfg.hint!==false,tr:cfg.tr!==false,pg:cfg.pg!==false});
  const okId=x=>RO[x]&&(!RO[x].boss||x==='diva')?x:null,dch=d&&Array.isArray(d.ch)?d.ch:[];
  const ids=m==='solo'?[okId(cfg.p0)||'quasimodo',soloFoe(G)||okId(cfg.p1)||'cyrano']:d?[okId(dch[0])||'quasimodo',okId(dch[1])||'cyrano']:[okId(cfg.p0)||'quasimodo',okId(cfg.p1)||'cyrano'];
  CH[0]=RO[ids[0]];CH[1]=RO[ids[1]];const foeBoss=m==='solo'&&!!CH[1].boss;
  const nm=d&&Array.isArray(d.names)?d.names:[];
  const names=m==='solo'?['Toi',CH[1].nm]:m==='online'?(d?[clean(nm[0]),clean(nm[1])]:[myName(),net.other]):[cfg.n0,cfg.n1];
  S={mode:m,G,dmg:G.lvl==='b'?10:G.dur==='10'?10:20,names,hp:[100,100],fz:[0,0],pick:[-1,-1],st:[0,0],best:[0,0],ok:[0,0],err:[0,0],tm:[[],[]],miss:[[],[]],right:[[],[]],deck:[],qn:0,lives:G.lvl==='h'?[3,3]:G.lvl==='b'?[1,1]:null,q:null,ph:'wait',t0:0,lim:0};
+ Object.assign(S,{tq:[],used:[],trQ:-1,qc:0,hintN:[0,0],debt:[0,0],eng:[false,false],conf:[null,null],pred:['',''],hint:[0,0],elim:[-1,-1],gAns:null});logStart();
  if(G.lvl==='b'&&!guest())S.deck=bossDeck();
  if(m==='online'&&net.role==='host')send({t:'start',cfg:G,names,ch:ids});
  $('stage').className='stage m-'+m+(TOUCH&&m!=='duel'?' m-tap':'')+(m==='solo'||m==='online'?' m-one':'');
@@ -1323,7 +1527,7 @@ function start(d){
  $('stage').classList.remove('bass');
  if(!guest())later(nextQ,G.lvl==='b'||foeBoss?2700:800)}
 
-const inTh=i=>!BANK[i].hp&&(S.G.th==='all'||BANK[i].t===S.G.th);
+const inTh=i=>!BANK[i].hp&&!BANK[i].tr&&!BANK[i].pg&&(S.G.th==='all'||BANK[i].t===S.G.th);
 function buildDeck(){const all=BANK.map((b,i)=>i).filter(inTh),N=shuffle(all.filter(i=>!BANK[i].hard)),H=shuffle(all.filter(i=>BANK[i].hard));
  if(S.G.lvl==='n')return N;
  const d=[];while(N.length||H.length){if(H.length)d.push(H.pop());if(N.length)d.push(N.pop());if(N.length)d.push(N.pop())}return d.reverse()}
@@ -1331,13 +1535,13 @@ function bossDeck(){const miss=shuffle(loadMiss().filter(inTh)),fill=buildDeck()
  const pick=[...miss.slice(0,10)];const hard=fill.filter(i=>BANK[i].hard),rest=fill.filter(i=>!BANK[i].hard);
  for(const i of [...hard,...rest]){if(pick.length>=10)break;pick.push(i)}return shuffle(pick)}
 function nextQ(){
- if(!S.deck.length)S.deck=buildDeck();
  S.qn++;
- const L=S.G.lvl,id=S.deck.pop(),q={id,ord:shuffle(BANK[id].o.map((x,j)=>j))},
+ const L=S.G.lvl,id=pickNext(),q={id,ord:shuffle(BANK[id].o.map((x,j)=>j))},
   lim=L==='h'?Math.max(7,Math.round(+S.G.t*.6))+(S.mode==='solo'?3:0):L==='b'?Math.round(+S.G.t*.75)+(S.mode==='solo'?3:0):+S.G.t+(S.mode==='solo'?5:0);
- if(S.mode==='online')send({t:'q',q,lim});
- showQ(q,lim)}
-function showQ(q,lim){S.q=q;S.fz=[0,0];S.pick=[-1,-1];S.lim=lim;S.t0=performance.now();S.ph='play';S.qerr=false;$('rule').hidden=true;
+ const lp=lim+(S.G.pred?8:0);S.used.push(id);{const b=BANK[id];if(b.tr)fx('ban','Transfert !','sm',1000);else if(b.pg)fx('ban','Piège assumé !','sm',1200)}
+ if(S.mode==='online')send({t:'q',q,lim:lp});
+ showQ(q,lp)}
+function showQ(q,lim){S.q=q;S.fz=[0,0];S.pick=[-1,-1];S.lim=lim;S.t0=performance.now();S.ph='play';S.qerr=false;$('rule').hidden=true;S.qc=(S.qc||0)+1;S.eng=[false,false];S.conf=[null,null];S.pred=['',''];S.hint=[0,0];S.elim=[-1,-1];S.gAns=null;S.gAt=0;
  for(const i of [0,1]){$('F'+i).classList.remove('dizzy');$('P'+i).classList.remove('stun')}
  drawQ(false);drawPanels()}
 
@@ -1346,7 +1550,7 @@ const parts=b=>{const n=b.s.split('___').length-1,a=b.o[0].split(' / ');return n
 const fillT=(b,f)=>{const a=parts(b);let k=0;return b.s.split('___').map((x,j)=>j?f(a[Math.min(k++,a.length-1)])+x:x).join('')};
 const qline=()=>{const b=BANK[S.q.id];return S.ph==='reveal'?(b.s?(b.s.includes('___')?fillT(b,x=>x.toUpperCase()):b.s+' → '+b.o[0]):'✔ '+b.o[0])+` — ${b.e}`:(b.s?`${b.p} : ${sent(b)}`:b.p)};
 function drawQ(rv){const b=BANK[S.q.id];
- $('qp').textContent=TH[b.t]+' · '+b.p;
+ $('qp').textContent=(b.tr?'Transfert ('+b.ctx+') · ':b.pg?'Piège assumé · ':'')+TH[b.t]+' · '+b.p;
  const s=b.s||'Choisis la bonne phrase.';
  if(rv&&b.s.includes('___')){const a=parts(b);let k=0;$('qv').innerHTML=b.s.split('___').map((x,j)=>(j?'<mark>'+esc(a[Math.min(k++,a.length-1)])+'</mark>':'')+esc(x)).join('')}
  else $('qv').textContent=rv&&!b.s?b.o[0]:s.split('___').join('____');
@@ -1354,25 +1558,28 @@ function drawQ(rv){const b=BANK[S.q.id];
 
 function panel(i){const q=S.q,b=BANK[q.id],t=touchable(i),tag=t?'button':'div',rv=S.ph==='reveal';
  const name=S.names[i]+(S.mode==='online'&&i===meIdx()?' (toi)':''),lock=S.fz[i]>performance.now();
- const body=`<div class="opts">`+q.ord.map((j,k)=>{const cl=rv&&j===0?' ok':S.pick[i]===k?' bad':'';
+ const body=`<div class="opts">`+q.ord.map((j,k)=>{const cl=(rv&&j===0?' ok':S.pick[i]===k?' bad':'')+(!rv&&S.elim&&S.elim[i]===k?' elim':'');
   return `<${tag} class="opt${cl}" data-o="${k}"><span class="kc">${lab(OP[i][k])}</span>${esc(b.o[j])}</${tag}>`}).join('')+'</div>';
+ const pre=S.G.pred&&S.ph==='play'&&S.eng&&!S.eng[i]&&!lock,mine=S.mode!=='online'||i===meIdx(),canH=S.G.hint&&S.ph==='play'&&!lock&&!pre&&mine&&S.hint&&S.hint[i]<hmax(i);
+ const hb=canH?`<button class="hb" data-hint="${i}">Indice ${S.hint[i]+1}/${hmax(i)} · −1 combo</button>`:'',ht=mine&&S.hint&&S.hint[i]&&S.ph==='play'?`<div class="hint">${hintText(i)}</div>`:'',tg=b.pg&&!rv?'<em class="tgb pg">Piège assumé</em>':b.tr?'<em class="tgb tr">Transfert</em>':'';
  const foot=`<span>${rv?'Lis bien la règle !':lock?'Raté… attends la question suivante.':(t?'Touche':'Tape la touche de')+' la bonne réponse.'}</span>`;
- return `<div class="ph"><strong>${esc(name)}</strong><span>${lock&&!rv?'Bloqué !':''}</span></div><div class="pq">${esc(qline())}</div>${body}<div class="pf">${foot}</div>`}
+ return `<div class="ph"><strong>${esc(name)}${tg}</strong><span>${lock&&!rv?'Bloqué !':''}${hb}</span></div><div class="pq">${esc(qline())}</div>${pre?predHTML(i,t):body+ht}<div class="pf">${foot}</div>`}
 function drawPanels(){for(const i of [0,1])if(!$('P'+i).hidden)$('P'+i).innerHTML=panel(i)}
 
 function act(i,k){
  if(!S||S.ph!=='play'||!S.q||S.fz[i]>performance.now())return;
+ if(S.G.pred&&!S.eng[i]){engage(i,null);return}if(S.elim[i]===k)return;
  const a=S.q.ord[k];if(a==null)return;
- if(guest()){send({t:'ans',a});S.fz[i]=performance.now()+500;return}
+ if(guest()){S.gAns=a;S.gAt=performance.now();send({t:'ans',a});S.fz[i]=performance.now()+500;return}
  submit(i,a)}
 
 function submit(i,a){if(a===0)win(i);else lose(i,S.q.ord.indexOf(a))}
-function win(i){S.ok[i]++;S.st[i]++;S.st[1-i]=0;S.best[i]=Math.max(S.best[i],S.st[i]);S.tm[i].push((performance.now()-S.t0)/1000);S.right[i].push(S.q.id);
+function win(i){S.ok[i]++;S.st[i]++;if(S.debt&&S.debt[i]>0){S.debt[i]--;S.st[i]--}logQ(i,1);S.st[1-i]=0;S.best[i]=Math.max(S.best[i],S.st[i]);S.tm[i].push((performance.now()-S.t0)/1000);S.right[i].push(S.q.id);
  const L=S.G.lvl,bon=L==='h'?(S.st[i]>=2?Math.min(20,5*(S.st[i]-1)):0):L==='b'?0:(S.st[i]>=3?5:0);
- attack(i,S.dmg+bon,bon?`Combo x${S.st[i]} · +${bon}`:'');{const cl=CH[1-i].lines;if(S.mode==='solo'&&i===0&&cl.subcombo&&S.st[0]>=3)quip(1,'subcombo');else if(cl.contre&&Math.random()<.5)quip(1-i,'contre');else quip(i,S.st[i]>=3?'combo':Math.random()<.35?'smart':'ok')}reveal(4200)}
+ const b4=BANK[S.q.id],pk=b4.pg?5:0,po=S.mode==='solo'&&S.G.pred&&predOk(i)===1?5:0;attack(i,S.dmg+bon+pk+po,pk?'Piège déjoué ! +5':po?'Prédiction juste ! +5':bon?`Combo x${S.st[i]} · +${bon}`:'');{const cl=CH[1-i].lines;if(S.mode==='solo'&&i===0&&cl.subcombo&&S.st[0]>=3)quip(1,'subcombo');else if(cl.contre&&Math.random()<.5)quip(1-i,'contre');else quip(i,S.st[i]>=3?'combo':Math.random()<.35?'smart':'ok')}reveal(4200)}
 function hurt(i){if(!S.lives)return;S.lives[i]=Math.max(0,S.lives[i]-1);fx('lv',S.lives.slice())}
-function lose(i,k){S.err[i]++;S.st[i]=0;S.miss[i].push(S.q.id);S.qerr=true;hurt(i);quip(1-i,'marque');later(()=>quip(i,Math.random()<.5?'faute':'dumb'),900);
- if(S.mode==='solo'){S.pick[0]=k;fx('err',0,k);attack(1,S.dmg,'Raté !');reveal(5200);return}
+function lose(i,k){S.err[i]++;S.st[i]=0;S.miss[i].push(S.q.id);S.qerr=true;hurt(i);logQ(i,0);queueTr(S.q.id);const pg=BANK[S.q.id].pg;if(pg)quip(i,'piege');else{quip(1-i,'marque');later(()=>quip(i,Math.random()<.5?'faute':'dumb'),900)}
+ if(S.mode==='solo'){S.pick[0]=k;fx('err',0,k);attack(1,pg?Math.round(S.dmg/2):S.dmg,pg?'Piège !':'Raté !');reveal(5200);return}
  fx('stun',i,S.st.slice(),k);
  if(S.fz[1-i]===Infinity){fx('ban','Personne !','sm',900);reveal(5000)}}
 function attack(a,dmg,label){const d=1-a;S.hp[d]=Math.max(0,S.hp[d]-dmg);fx('atk',a,dmg,label,S.hp.slice(),S.st.slice())}
@@ -1402,12 +1609,12 @@ const FX={
  boss(){bossIntro()},
  stun(i,st,k){i=i?1:0;S.st=[num(st[0]),num(st[1])];bars();
   S.fz[i]=Infinity;S.pick[i]=num(k)|0;$('F'+i).classList.add('dizzy');$('P'+i).classList.add('stun');drawPanels();FX.err(i,k)},
- reveal(c){S.ph='reveal';drawQ(true);for(const i of [0,1])$('P'+i).classList.remove('stun');drawPanels();$('clock').classList.remove('low');showRule(!!c)},
+ reveal(c){if(guest()&&S.ph==='play')logQ(meIdx(),S.gAns==null?-1:S.gAns===0?1:0);S.ph='reveal';drawQ(true);for(const i of [0,1])$('P'+i).classList.remove('stun');drawPanels();$('clock').classList.remove('low');showRule(!!c)},
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
- say(i,k,n){if(!S)return;if(!['ok','marque','faute','combo','defaite','smart','dumb','contre','subcombo','entree'].includes(k))return;say(i?1:0,k,num(n)|0)},
+ say(i,k,n){if(!S)return;if(!['ok','marque','faute','combo','defaite','smart','dumb','contre','subcombo','entree','piege'].includes(k))return;say(i?1:0,k,num(n)|0)},
  lv(a){if(!S)return;S.lives=Array.isArray(a)?[num(a[0]),num(a[1])]:null;bars();if(S.lives&&(S.lives[0]<=0||S.lives[1]<=0))SFX.bad()},
- ko(l,r){l=(l===-1||l==='-1')?-1:(l?1:0);r=r||{};S.ph='end';clearInterval(timer);
+ ko(l,r){l=(l===-1||l==='-1')?-1:(l?1:0);r=r||{};logEnd(l);S.ph='end';clearInterval(timer);
   const two=x=>[0,1].map(j=>Array.isArray(x)?x[j]:0);
   S.miss=two(r.miss).map(a=>Array.isArray(a)?a.map(x=>num(x)|0).filter(x=>x>=0&&x<BANK.length):[]);S.ok=two(r.ok).map(num);S.err=two(r.err).map(num);S.best=two(r.best).map(num);S.tm=two(r.tm).map(a=>Array.isArray(a)?a.map(num):[]);
   {const ids=a=>Array.isArray(a)?a.map(x=>num(x)|0).filter(x=>x>=0&&x<BANK.length):[],R=two(r.right).map(ids),loc=S.mode==='solo'?[0]:S.mode==='online'?[meIdx()]:[0,1];
@@ -1421,8 +1628,8 @@ function tick(){if(!S||S.ph!=='play')return;
  const r=S.lim-(performance.now()-S.t0)/1000,c=$('clock');c.textContent=Math.max(0,Math.ceil(r));c.classList.toggle('low',r<=3);
  if(r>0||guest())return;
  S.st=[0,0];fx('ban','Temps !','sm',900,'bad');
- for(const i of (S.mode==='solo'?[0]:[0,1]))if(S.fz[i]!==Infinity){S.miss[i].push(S.q.id);hurt(i)}
- S.qerr=true;
+ for(const i of (S.mode==='solo'?[0]:[0,1]))if(S.fz[i]!==Infinity){S.miss[i].push(S.q.id);hurt(i);logQ(i,-1)}
+ S.qerr=true;queueTr(S.q.id);
  if(S.mode==='solo'){S.err[0]++;fx('err',0,-1);attack(1,S.dmg,'');quip(1,'marque');later(()=>quip(0,'dumb'),900);reveal(5200)}else{fx('st',[0,0]);reveal(4500)}}
 
 function showEnd(w){const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)+' s':'–',nm=S.names,m=S.mode,cols=m==='solo'?[0]:[0,1];
@@ -1491,12 +1698,14 @@ function onMsg(d){if(!d||typeof d!=='object')return;const H=net.role==='host';
    if(!b||o.length!==b.o.length||new Set(o).size!==o.length||o.some(x=>x<0||x>=o.length))return;showQ({id,ord:o},Math.min(60,Math.max(3,num(d.lim))))}break;
   case 'fx':if(!H&&S&&Object.prototype.hasOwnProperty.call(FX,d.n)&&Array.isArray(d.a))FX[d.n](...d.a);break;
   case 'ans':if(H&&S&&S.mode==='online'&&S.ph==='play'&&S.fz[1]<=performance.now()){const a=num(d.a)|0;if(a>=0&&a<S.q.ord.length)submit(1,a)}break;
+  case 'hint':if(H&&S&&S.mode==='online'&&S.ph==='play')payHint(1);break;
   case 'again':if(H&&S&&S.ph==='end')start();break;
   case 'menu':if(S)toMenu(false);break}}
 
 addEventListener('keydown',e=>{
- if(e.code==='Escape'){e.preventDefault();if(!$('fiche').hidden){$('fiche').hidden=true;return}toMenu();return}
- if(!$('fiche').hidden)return;
+ if(e.code==='Escape'){e.preventDefault();if(!$('fiche').hidden){$('fiche').hidden=true;return}if(!$('journal').hidden){$('journal').hidden=true;return}toMenu();return}
+ if(!$('fiche').hidden||!$('journal').hidden)return;
+ if(e.target&&e.target.classList&&e.target.classList.contains('pin')){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();engage(+e.target.dataset.p,null)}return}
  if(!$('menu').hidden){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.target.id==='code')join();else if(!$('start').disabled)start()}return}
  if(!S)return;
  if(S.ph==='end'){if(e.code==='KeyR'){e.preventDefault();again()}return}
@@ -1510,6 +1719,8 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(S&&$('menu').hidden&&S.ph!=='end'&&(e.code==='Space'||e.code==='Enter'))e.preventDefault()});
 $('stage').addEventListener('pointerdown',e=>{if(!S)return;const p=e.target.closest('.pan');if(!p)return;const i=p.id==='P1'?1:0;if(!touchable(i))return;
  const b=e.target.closest('[data-o]');if(!b)return;e.preventDefault();act(i,+b.dataset.o)});
+$('stage').addEventListener('pointerdown',e=>{if(!S)return;const h=e.target.closest('[data-hint],[data-eng]');if(!h)return;const i=+(h.dataset.hint!=null?h.dataset.hint:h.dataset.eng);if(!(touchable(i)||S.mode==='duel'))return;e.preventDefault();if(h.dataset.eng!=null)engage(i,+h.dataset.c);else useHint(i)});
+$('stage').addEventListener('input',e=>{if(S&&e.target.classList.contains('pin'))S.pred[+e.target.dataset.p]=e.target.value.slice(0,40)});
 
 document.querySelectorAll('.seg[data-k]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(s.dataset.k==='mode'&&b.dataset.v!=='online'&&net.role){netReset();setNst(NST0)}
@@ -1524,6 +1735,12 @@ $('snd').addEventListener('click',e=>{e.currentTarget.blur();toggleSnd()});
 $('sndM').addEventListener('click',()=>toggleSnd());
 $('vibM').addEventListener('click',()=>{cfg.vib=!cfg.vib;save();paintMenu();vib(40)});
 $('rmM').addEventListener('click',()=>{cfg.rm=!cfg.rm;save();applyRM();paintMenu()});
+for(const [b,k] of [['prM','pred'],['hiM','hint'],['trM','tr'],['pgM','pg']])$(b).addEventListener('click',()=>{cfg[k]=!cfg[k];save();paintMenu()});
+$('jBtn').addEventListener('click',openJournal);$('jBack').addEventListener('click',()=>{$('journal').hidden=true});
+$('jCsv').addEventListener('click',()=>dl('gramm-clash-journal-'+today()+'.csv',csvLog(),'text/csv;charset=utf-8'));
+$('jJson').addEventListener('click',()=>dl('gramm-clash-journal-'+today()+'.json',JSON.stringify(loadLog(),null,1),'application/json'));
+$('jPrint').addEventListener('click',()=>{const d=$('jBody').querySelector('details');if(d)d.open=true;document.documentElement.classList.add('ptask');setTimeout(()=>{window.print();setTimeout(()=>document.documentElement.classList.remove('ptask'),800)},50)});
+$('jClr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.ok){try{localStorage.removeItem(LK)}catch(x){}openJournal();b.textContent='Journal effacé'}else{b.dataset.ok=1;b.textContent='Confirmer : tout effacer ?'}});
 $('fs').hidden=!document.fullscreenEnabled;
 $('fs').addEventListener('click',e=>{e.currentTarget.blur();try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}});
 $('men').addEventListener('click',e=>{e.currentTarget.blur();toMenu()});

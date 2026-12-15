@@ -126,6 +126,9 @@ Voix : emplacements prévus pour des répliques enregistrées plus tard, avec le
 ## 10. Pédagogie visible
 
 - **La règle passe avant le spectacle** : la carte règle reste lisible, sans effet par-dessus.
-- **Indice gradué** : trois niveaux (piste, règle, méthode), jamais la réponse. Chaque indice coûte un cran de combo, affiché sur le bouton.
-- **Mode prédiction** : l'élève écrit ou choisit la règle avant de voir les réponses.
+- **Indice gradué** : trois niveaux, jamais la réponse : 1) rappel de la règle du cours, 2) méthode adaptée à la question (ex. pour les homophones, les tests de remplacement des mots proposés), 3) une mauvaise réponse est retirée (seulement s'il en reste au moins deux). Chaque indice coûte 1 point de combo ; à combo nul, il « gèle » la prochaine bonne réponse.
+- **Mode prédiction** : avant de voir les choix, l'élève s'engage (« Je suis sûr·e » / « J'hésite ») ; en solo il peut écrire sa réponse (+5 si elle est juste). Temps de réponse rallongé de 8 s.
+- **Transfert** : après une erreur, la même règle revient deux questions plus tard dans un autre contexte (SMS, recette, notice, article…), étiquetée « Transfert ».
+- **Pièges assumés** : annoncés (« Piège assumé ! »), environ une question sur quatre hors niveau Boss ; si l'élève tombe dedans, pas de moquerie : son personnage dit que c'est ainsi qu'on apprend, et l'adversaire ne frappe qu'à moitié.
+- **Journal de bord enseignant** : chaque réponse est enregistrée sur l'appareil (thème, résultat, temps, indices, engagement, confiance, transfert, piège). Synthèse par thème, calibration « sûr / hésite », export CSV (tableur) ou JSON, et tâche de transfert différée imprimable (avec corrigé séparé) construite sur les thèmes les plus ratés.
 - **Erreurs** : visibles mais jamais humiliantes. Pas de rire enregistré, pas de mot dévalorisant.
