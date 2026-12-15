@@ -336,6 +336,22 @@ html.rm .stage.bass,html.rm .stage.bass .q p,html.rm .stage.bass .opt{animation:
 .rdn{min-height:52px;min-width:180px;padding:10px 22px;border-radius:14px;border:3px solid var(--or,#f2c14e);background:rgba(242,193,78,.15);color:var(--lune,#fff6dc);font:800 18px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
 .rdn.go{background:var(--or,#f2c14e);color:#1a1230}.clock.wait{opacity:.45}
 .m-tap .rdc{font-size:17px;margin-bottom:8px}.m-tap .rds{font-size:18px}.m-tap .rdt{font-size:18px}.m-tap .rdn{min-height:46px}
+.ig{z-index:9;background:rgba(9,6,24,.88)}
+.igw{position:relative;width:min(380px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.igskip{align-self:flex-end;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--or,#f2c14e);background:rgba(0,0,0,.4);color:var(--lune,#fff6dc);font:700 15px 'Atkinson Hyperlegible',sans-serif;z-index:2}
+.ignar{margin:0;font:700 17px/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--lune,#fff6dc);text-align:center;min-height:44px}
+.igph{width:300px;height:520px;max-height:68vh;border-radius:34px;border:8px solid #111;background:#fafafa;color:#111;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.igtop{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 8px;border-bottom:1px solid #e5e5e5;font:600 12px system-ui,sans-serif;color:#555}.igtop b{font:900 20px Cinzel,Georgia,serif;color:#111}
+.igfeed{flex:1;overflow:hidden;position:relative}.igtrack{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.igpost{padding:10px 12px 14px;border-bottom:1px solid #eee}.igu{font:700 13px system-ui,sans-serif;margin-bottom:6px}.igu i{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.igimg{height:150px;border-radius:12px;display:grid;place-items:center;font-size:64px}.igcap{font:15px/1.35 system-ui,sans-serif;margin:8px 0 4px}.iglk{font:700 13px system-ui,sans-serif;color:#555}
+.igq{font:700 14px system-ui,sans-serif;color:#7c3aed;margin:6px 0}.igo{display:flex;gap:8px}.igo button{flex:1;min-height:46px;border-radius:12px;border:2px solid #111;background:#fff;font:700 15px system-ui,sans-serif;color:#111}
+.igo button.ok{background:#22c55e;color:#fff;border-color:#15803d}.igo button.no{background:#fee2e2;border-color:#ef4444;text-decoration:line-through}
+.igex{font:14px/1.35 system-ui,sans-serif;margin-top:8px;padding:8px;border-radius:10px;background:#f3f0ff}
+.igheart{position:absolute;left:50%;top:40%;font-size:70px;transform:translate(-50%,-50%) scale(0);animation:igh .8s ease-out forwards;pointer-events:none}@keyframes igh{40%{transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.ig.glitch .igph{animation:igg .5s steps(2) 2}@keyframes igg{0%{transform:translate(2px,-1px) skewX(4deg);filter:hue-rotate(90deg)}100%{transform:translate(-2px,1px) skewX(-3deg)}}
+.igfoot{font:700 15px 'Atkinson Hyperlegible',sans-serif;color:var(--or,#f2c14e);min-height:22px;margin:0;text-align:center}
+html.rm .igtrack{transition:none}html.rm .igheart,html.rm .ig.glitch .igph{animation:none}
 .hint{margin-top:8px;padding:8px 10px;border-left:4px solid var(--or);background:rgba(242,193,78,.1);border-radius:8px;font-size:14px;line-height:1.3;text-align:left}
 .hint p{margin:2px 0}.hint b{color:var(--or);margin-right:4px}
 .opt.elim{opacity:.28;text-decoration:line-through;pointer-events:none}
@@ -469,6 +485,12 @@ html.rm .spr,html.rm .stage.tense .spr{animation:none!important}html.rm .stage.t
   </div>
   <div class="ov" id="chooser" hidden><div class="card chc"><h2>Choisis ton duelliste</h2><div class="chtabs" id="chTabs"></div><p class="help" id="chNote"></p><div class="chgrid" id="chGrid"></div><button class="big" id="chBack">C’est parti</button></div></div>
   <div class="ov" id="journal" hidden><div class="card"><h2>Journal de bord</h2><div class="jbody" id="jBody"></div><div class="jbtn"><button class="tb" id="jCsv">Exporter (CSV, tableur)</button><button class="tb" id="jJson">Exporter (JSON)</button><button class="tb" id="jPrint">Imprimer la tâche différée</button><button class="tb" id="jClr">Effacer le journal</button></div><button class="big" id="jBack">Retour</button></div></div>
+<div class="ov ig" id="ig" hidden><div class="igw">
+ <button class="igskip" id="igSkip">Passer ›</button>
+ <p class="ignar" id="igNar">Pendant ce temps, un ado scrolle…</p>
+ <div class="igph"><div class="igtop"><b id="igApp">Scrollo</b><span id="igSt">Temps d’écran : 3 h 12</span></div>
+  <div class="igfeed" id="igFeed"></div></div>
+ <p class="igfoot" id="igFoot"></p></div></div>
   <div class="ov" id="fiche" hidden>
     <div class="card"><h2>Les règles</h2><div class="fiche">
       <h3>Homophones : remplace !</h3>
@@ -1648,7 +1670,8 @@ function nextQ(){
  const lp=lim+(S.G.pred?8:0);S.used.push(id);if(!READ){const b=BANK[id];if(b.tr)fx('ban','Transfert !','sm',1000);else if(b.pg)fx('ban','Piège assumé !','sm',1200)}
  if(S.mode==='online')send({t:'q',q,lim:lp});
  showQ(q,lp)}
-const READ=true;
+const READ=true,INTER=true;
+const POSTS=[["skate_ou_rien", "#ff7a59", "🛹", "On c’est fait une session de ouf 🔥", "On s’est fait", "On c’est fait", "« s’est » = se + est : on s’est fait. « c’est » = cela est. Le skate, lui, ne fait pas de faute.", "2,4 k"], ["lea.pastel", "#a78bfa", "📸", "Les photos que j’ai pris hier sont trop belles", "prises", "pris", "COD « que » (= les photos) placé avant avoir : on accorde. Les photos sont belles, l’accord aussi maintenant.", "812"], ["gamer_du_dimanche", "#22c55e", "🎮", "J’ai jouer toute la nuit, zéro regret", "joué", "jouer", "Après « avoir », participe passé : joué. Remplace par « mordu » : j’ai mordu, pas j’ai mordre.", "5,1 k"], ["mon_chat_juge", "#f59e0b", "🐈", "Mon chat et plus malin que mon frère", "est", "et", "« est » = était. « Mon chat était plus malin. » Le chat a validé, le frère moins.", "19 k"], ["foot_ou_rien", "#0ea5e9", "⚽", "Sa fait 3 matchs qu’on gagne 💪", "Ça", "Sa", "« Ça » = cela. « Sa » = la sienne. Trois victoires, une faute : score à corriger.", "1,2 k"], ["cantine_officielle", "#ef4444", "🍟", "Les frites de la cantine sont froide 😤", "froides", "froide", "L’adjectif s’accorde avec « les frites » : féminin pluriel. Froides, comme d’habitude.", "3,3 k"], ["ils_ont_gagne", "#14b8a6", "🏆", "Ils on gagné le tournoi !!!", "ont", "on", "« ont » = avaient. « Ils avaient gagné. » « On », c’est quelqu’un. Pas un verbe.", "7,7 k"], ["pizza_addict", "#f97316", "🍕", "La pizza qu’elle a mangé était énorme", "mangée", "mangé", "COD « qu’ » (= la pizza) placé avant : mangée. La pizza a disparu, pas l’accord.", "640"], ["merci_tlm", "#ec4899", "🎂", "Merci a tous pour vos messages ❤️", "à", "a", "« a » = avait ; « à » = préposition. Merci avait tous ? Non. Merci à tous.", "230"], ["poete_du_bus", "#6366f1", "🚌", "Ce bus est un escargot. Je vieillis à l’arrêt.", "Métaphore", "Comparaison", "Pas de « comme » : c’est une métaphore. Le bus, lui, reste un escargot.", "4,4 k", "Quelle figure de style ?"], ["drama_queen", "#d946ef", "⏳", "J’ai attendu un million d’années ma pizza", "Hyperbole", "Métaphore", "Exagération énorme = hyperbole. Un million d’années ? La pizza serait fossilisée.", "9 k", "Quelle figure de style ?"], ["pull_moche_club", "#84cc16", "🧶", "Mon pull en laine DE MOUTON gratte", "Complément du nom", "COD", "« de mouton » complète le nom « laine » : complément du nom. Le mouton, lui, ne gratte pas.", "150", "Fonction de « DE MOUTON » ?"], ["meteo_ado", "#38bdf8", "🌧️", "Le ciel pleure sur ma journée", "Personnification", "Hyperbole", "Le ciel ne pleure pas pour de vrai : on lui prête une action humaine, c’est une personnification.", "1,9 k", "Quelle figure de style ?"], ["silence_assourdissant", "#64748b", "🤫", "Dans la salle d’exam, un silence assourdissant", "Oxymore", "Comparaison", "« silence » + « assourdissant » : deux mots contraires collés, c’est un oxymore.", "2,2 k", "Quelle figure de style ?"]];
 // joueurs qui doivent taper « Prêt » : solo → toi ; même téléphone / clavier → les deux ; en ligne → les deux (l'hôte décide du départ)
 const needRd=()=>S.mode==='solo'?[0]:[0,1];
 function rdNext(i){if(!S||S.ph!=='read'||S.rd[i]>=2)return;const b=BANK[S.q.id];S.rd[i]++;if(S.rd[i]===1&&!b.s)S.rd[i]=2;SFX.tick();
@@ -1770,11 +1793,39 @@ function showEnd(w){const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFi
  $('es').insertAdjacentHTML('beforeend',rv);
  if(m==='solo'&&w===0&&CH[1].boss)unlock(CH[1].id+'-ko');
  if(m==='solo'&&w===0&&CH[1].id==='carmen'&&unlock('diva')){$('es').insertAdjacentHTML('afterbegin',`<div class="unl"><div class="bpv">${CHARS.diva('idle')}</div><p><b>Boss secret débloqué : La Diva !</b> Choisis le niveau « La Diva » dans le menu (mode solo). Elle devient aussi jouable en duel.</p></div>`);SFX.boss()}
- $('end').hidden=false;$('again').focus()}
+ DUELS++;$('end').hidden=false;$('again').focus()}
 function again(){if(!S)return;
  if(S.mode==='online'){if(!linked()){toMenu(false);return}if(net.role==='guest'){send({t:'again'});$('again').textContent='Revanche demandée…';return}}
- start()}
+ goDuel()}
 
+
+// ----- Interlude « Insta-grammaire » entre deux duels (jamais pendant un combat : aucun chrono touché)
+let IG=null,DUELS=0;
+function igPost(p,q){return `<div class="igpost"><div class="igu"><i style="background:${p[1]}"></i>@${esc(p[0])}</div><div class="igimg" style="background:${p[1]}22">${p[2]}</div><p class="igcap">${esc(p[3])}</p>`+
+ (q?`<p class="igq">${esc(p[8]||'Corrige la faute :')}</p><div class="igo">${shuffle([p[4],p[5]]).map(o=>`<button data-ig="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="igex" hidden></div>`:`<p class="iglk">♡ ${p[7]} j’aime</p>`)+`</div>`}
+function interlude(then){if(!INTER||cfg.inter===false){then();return}
+ const pool=shuffle(POSTS.map((p,j)=>j)),scr=pool.slice(0,3).map(j=>POSTS[j]),game=pool.slice(3,6).map(j=>POSTS[j]);
+ IG={then,step:0,game,k:0,ok:0,tm:[]};const o=$('ig');o.hidden=false;o.classList.remove('glitch');
+ $('igNar').textContent='Pendant ce temps, un ado scrolle…';$('igFoot').textContent='';$('igApp').textContent='Scrollo';
+ $('igFeed').innerHTML=`<div class="igtrack" id="igTr">${scr.map(p=>igPost(p,false)).join('')}</div>`;$('igSkip').focus();
+ let mn=192;const T=(f,ms)=>IG.tm.push(setTimeout(f,ms));
+ const clock=()=>{mn+=7;const e=$('igSt');if(e)e.textContent=`Temps d’écran : ${Math.floor(mn/60)} h ${String(mn%60).padStart(2,'0')}`};
+ [1,2].forEach((k,n)=>T(()=>{const t=$('igTr');if(t)t.style.transform=`translateY(-${k*265}px)`;clock();clock()},1300+n*1500));
+ T(()=>$('igNar').textContent='3 h 40 de scroll. Le cerveau envoie une alerte…',3000);
+ T(()=>{o.classList.add('glitch');$('igNar').textContent='Et si, au lieu de scroller… tu corrigeais ?';SFX.tick();vib(30)},4700);
+ T(()=>{$('igApp').textContent='Insta-grammaire';$('igSt').textContent='Score : 0/3';igShow()},5700)}
+function igShow(){const p=IG.game[IG.k];$('igNar').textContent=`Post ${IG.k+1}/3 : trouve la bonne version.`;$('igFeed').innerHTML=igPost(p,true)}
+function igPick(v){if(!IG||IG.k>=3)return;const p=IG.game[IG.k],box=$('igFeed').querySelector('.igex');if(!box||!box.hidden)return;const good=v===p[4];
+ $('igFeed').querySelectorAll('[data-ig]').forEach(b=>{b.disabled=true;if(b.dataset.ig===p[4])b.classList.add('ok');else if(b.dataset.ig===v)b.classList.add('no')});
+ box.hidden=false;box.textContent=p[6];if(good){IG.ok++;SFX.tick();$('igFeed').insertAdjacentHTML('beforeend','<div class="igheart">❤️</div>')}else{SFX.bad();vib(60)}
+ $('igSt').textContent=`Score : ${IG.ok}/3`;
+ $('igFoot').textContent=good?['Like de ton prof de français.','Le dictionnaire te suit maintenant.','Influenceur·se grammaire confirmé·e.'][IG.k]:['Le correcteur automatique a fait une crise.','Même le chat a liké l’explication.','Ça arrive. Le duel, lui, n’attend pas.'][IG.k];
+ IG.k++;$('igSkip').textContent=IG.k<3?'Passer ›':'Retour au duel ›';
+ IG.tm.push(setTimeout(()=>{if(!IG)return;if(IG.k<3){$('igFoot').textContent='';igShow()}else{$('igNar').textContent=IG.ok===3?'3/3. Ton fil n’a jamais été aussi propre.':IG.ok?`${IG.ok}/3. Retour au duel, plume affûtée.`:'0/3. Allez, le duel va te réveiller.';IG.tm.push(setTimeout(igEnd,1800))}},2600))}
+function igEnd(){if(!IG)return;const f=IG.then;IG.tm.forEach(clearTimeout);IG=null;$('ig').hidden=true;f()}
+$('ig').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ig]');if(b&&!b.disabled){e.preventDefault();igPick(b.dataset.ig)}});
+$('igSkip').addEventListener('click',igEnd);
+function goDuel(){if(DUELS>0&&cfg.mode!=='online'&&(!S||S.mode!=='online'))interlude(()=>start());else start()}
 function banner(t,cls,ms){const b=$('ban');b.innerHTML=`<span class="${cls}">${esc(t)}</span>`;const sp=b.firstChild;setTimeout(()=>{if(b.firstChild===sp)b.innerHTML=''},ms)}
 function toMenu(notify){if(notify!==false&&S&&S.mode==='online')send({t:'menu'});
  clearInterval(timer);S=null;$('end').hidden=true;$('menu').hidden=false;$('ban').innerHTML='';$('clock').textContent='–';$('clock').classList.remove('low');paintMenu()}
@@ -1835,10 +1886,11 @@ function onMsg(d){if(!d||typeof d!=='object')return;const H=net.role==='host';
   case 'menu':if(S)toMenu(false);break}}
 
 addEventListener('keydown',e=>{
+ if(!$('ig').hidden){if(e.code==='Escape'||e.code==='Enter'||e.code==='Space'){e.preventDefault();igEnd()}return}
  if(e.code==='Escape'){e.preventDefault();if(!$('fiche').hidden){$('fiche').hidden=true;return}if(!$('journal').hidden){$('journal').hidden=true;return}if(!$('chooser').hidden){$('chooser').hidden=true;return}toMenu();return}
  if(!$('fiche').hidden||!$('journal').hidden||!$('chooser').hidden)return;
  if(e.target&&e.target.classList&&e.target.classList.contains('pin')){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();engage(+e.target.dataset.p,null)}return}
- if(!$('menu').hidden){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.target.id==='code')join();else if(!$('start').disabled)start()}return}
+ if(!$('menu').hidden){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.target.id==='code')join();else if(!$('start').disabled)goDuel()}return}
  if(!S)return;
  if(S.ph==='end'){if(e.code==='KeyR'){e.preventDefault();again()}return}
  if(e.code==='KeyM'){toggleSnd();return}
@@ -1880,7 +1932,7 @@ $('jClr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.ok){
 $('fs').hidden=!document.fullscreenEnabled;
 $('fs').addEventListener('click',e=>{e.currentTarget.blur();try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}});
 $('men').addEventListener('click',e=>{e.currentTarget.blur();toMenu()});
-$('start').addEventListener('click',()=>start());
+$('start').addEventListener('click',()=>goDuel());
 $('rowP').addEventListener('click',e=>{const o=e.target.closest('[data-bio]');if(o){openChooser(+o.dataset.bio);return}const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const i=+b.dataset.i,L=PLAY(),k='p'+i;cfg[k]=L[(L.indexOf(cfg[k])+(+b.dataset.d)+L.length)%L.length];save();paintMenu()});
 $('rules').addEventListener('click',()=>{$('fiche').hidden=false;$('fBack').focus()});$('fBack').addEventListener('click',()=>{$('fiche').hidden=true});$('again').addEventListener('click',again);$('back').addEventListener('click',()=>toMenu());
 

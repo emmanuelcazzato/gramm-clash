@@ -158,3 +158,13 @@ Une information à la fois, et pas de chrono avant que le joueur ait compris la 
 3. **Réponses + chrono** : les choix n'apparaissent qu'après « Prêt », et le chrono démarre à ce moment-là (le cadran reste grisé pendant la lecture).
 
 À deux (même téléphone, clavier, en ligne), le chrono part quand les deux sont prêts ; si l'un est prêt et l'autre traîne, il part tout seul au bout de 20 s, avec le décompte affiché. Au clavier, n'importe quelle touche du joueur fait avancer. En ligne, l'invité envoie « prêt » à l'hôte, qui lance le chrono sur les deux téléphones en même temps. Les temps de réponse du journal enseignant sont mesurés depuis « Prêt ».
+
+## Interlude « Insta-grammaire »
+
+Entre deux duels (Revanche ou nouveau combat depuis le menu, jamais pendant un combat, donc aucun chrono touché ; pas en mode en ligne), un court interlude de 20 à 30 s :
+1. Un ado scrolle « Scrollo », un fil de réseau social inventé (aucun logo ni nom réel) : trois posts aux légendes fautives, le temps d'écran grimpe.
+2. Bascule (glitch) : « Et si, au lieu de scroller… tu corrigeais ? » L'appli devient **Insta-grammaire**.
+3. Trois posts à corriger en un toucher (homophones, participe passé, accords, figures de style, complément du nom), avec explication piquante et cœur si c'est juste.
+4. Retour au duel.
+
+Bouton « Passer › » à tout moment (ou Échap / Entrée au clavier). 14 posts dans la banque, tirés au hasard.
