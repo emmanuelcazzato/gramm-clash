@@ -51,7 +51,7 @@
   function frame() { const off = $('dock').classList.contains('off'), a = off ? 0 : ($('p0') || $('p1') || $('dock')).offsetHeight / innerHeight, b = off || !face ? 0 : $('p1').offsetHeight / innerHeight; const h = $('hud').offsetHeight / innerHeight * 1.25; S.lift(face ? a - b - h : Math.max(0, a - h), a + b); }
   // Langue : elle dérape avec les points de vie perdus et les erreurs (soutenue → full wesh)
   const wl = i => { const P = G.P[i]; return clamp(Math.floor((100 - P.hp + 12 * P.err) / 20), 0, 4); };
-  const wesh = (i, sec = 2.6) => { const w = wl(i); say(i, pick(LANGUE.dit['w' + w]), sec, w); };
+  const wesh = (i, sec = 4.6) => { const w = wl(i); say(i, pick(LANGUE.dit['w' + w]), sec, w); };
   // celui qui mène porte les lauriers, celui qui est loin derrière le bonnet d'âne (dessins d'origine)
   const pose = i => { const d = G.P[i].hp - G.P[1 - i].hp; return d >= 15 ? 'victoire' : d <= -40 ? 'defaite' : 'repos'; };
   const coach = q => LANGUE.coachs[q.t];
@@ -94,8 +94,8 @@
     $('menu').hidden = $('end').hidden = $('online').hidden = true; $('hud').hidden = false; $('dock').className = 'off ' + (solo || net ? 'solo' : 'duo'); $('dock').innerHTML = [0, 1].filter(human).map(i => `<div class="pn p${i}" id="p${i}"></div>`).join('');
     for (const i of [0, 1]) { S.setPose(i, 'repos'); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0, stun: 0 }); S.setWord(i, ''); S.showWord(i, false); }
     layout(); bars(); panels(); Sound.play(true); cine(true);
-    const D = 1; S.shot('close', 0, 2.6); later(.35 * D, () => say(0, C(0).say.intro, 2.2 * D)); later(2.6 * D, () => { S.shot('close', 1, 3.2); say(1, C(1).say.intro, 2.0 * D); });
-    later(4.7 * D, () => { S.shot('base', 0, 4); cine(false); banner('Combat !', '', .9); SND.power(); S.shake(.5); }); later(5.3 * D, play);
+    const D = 1; S.shot('close', 0, 2.6); later(.35 * D, () => say(0, C(0).say.intro, 3 * D)); later(3.4 * D, () => { S.shot('close', 1, 3.2); say(1, C(1).say.intro, 3 * D); });
+    later(6.5 * D, () => { S.shot('base', 0, 4); cine(false); banner('Combat !', '', .9); SND.power(); S.shake(.5); }); later(7.1 * D, play);
   }
   function play() { G.ph = 'play'; S.setWorld(1); cine(false); $('dock').classList.remove('off'); S.shot('base', 0, 3.2); for (const i of [0, 1]) { S.setPose(i, pose(i)); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0 }); shown(i); S.showWord(i, true); } if (G.solo && !G.P[1].ai) planAI(); panels(); if (G.net) drain(); }
   const can = i => G && G.ph === 'play' && (human(i) || G.solo) && !G.P[i].pend && !G.P[i].rule && G.P[i].bound <= 0;
@@ -109,7 +109,7 @@
     if (!okW || !okP) { S.fighters[i].stun = 1.1; S.fighters[i].vsq = -2; SND.err(); oops(i); if (G.net) Net.send({ t: 'err' }); if (human(i)) { wrong(i, q, okW ? '' : w, okW ? 'Bon mot, mais ce n’est pas la bonne preuve' : `« ${esc(w)} » ne convient pas ici`); const f = $('p' + i); f.classList.remove('err'); void f.offsetWidth; f.classList.add('err'); } newQ(P); S.setWord(i, ''); wordOut(i); panel(i); return; }
     act(i, { k: 'atk', q: P.id, h: +!!P.hv });
   }
-  function oops(i) { G.P[i].err++; bars(); wesh(i); later(1.3, () => { if (G && G.ph === 'play') say(1 - i, pick(C(1 - i).say.miss), 2.4); }); }
+  function oops(i) { G.P[i].err++; bars(); wesh(i); later(innerWidth < 700 ? 2.6 : 1.4, () => { if (G && G.ph === 'play') say(1 - i, pick(C(1 - i).say.miss), 4.4); }); }
   function gotIt(i) { const P = G && G.P[i]; if (!P || !P.rule || P.par || G.ph !== 'play' || clock - P.rule.at < .6) return; P.rule = null; SND.ui(); shown(i); panel(i); }
 
   // ------------------------------------------------------------ en ligne
@@ -163,10 +163,10 @@
         else { const g = s.w, last = k === sh.length - 1; tot += g; hurt(d, g, 1); if (S.fighters[d].pose !== 'touche') S.setPose(d, 'touche'); E.vsq = -3.4; E.dashT = -.55 - k * .05; E.tiltT = .06; E.fl = .22; E.gt = .1; S.burst(p, s.big ? 2 : .9); S.letters(p, s.big ? 0xffc860 : S.SIG[F.id], s.big ? 20 : 8, 5); S.spark(p, S.SIG[F.id], s.big ? 30 : 12, 8, .5, .17); S.light(p, 0xffc070, s.big ? 3 : 1.6, .3); SND.hit(s.big ? 1 : .5); S.shake(s.big ? .45 : .2); if (last) popup('-' + Math.round(tot), d, '#ffe7a6', .7, 0); freeze = last ? .11 : s.big ? .06 : .02; if (last) { S.ring(S.V3(E.x, .06, 0), S.GOLD, 5, true); S.ring(p, 0xffffff, 3.4); flash('#fff3d0', .16); } if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {} } }; }); });
       if (!ok) S.shot('impact', i, 9);
       const T = sh.length * gap + .25; later(T, () => {
-        bravo(Q, 3.1, i); P.gz = Math.min(100, P.gz + (ok ? 6 : heavy ? 34 : 20)); if (!ok) D.gz = Math.min(100, D.gz + 10); P.best = Math.max(P.best, tot);
+        bravo(Q, 5.2, i); P.gz = Math.min(100, P.gz + (ok ? 6 : heavy ? 34 : 20)); if (!ok) D.gz = Math.min(100, D.gz + 10); P.best = Math.max(P.best, tot);
         if (per) { const p = S.V3(F.x, 1.9, .2), a = S.V3(E.x - E.side * .8, 1.9, .2); for (let k = 0; k < 40; k++) { const t = k / 40; S.spark(S.V3(a.x + (p.x - a.x) * t, 1.9, .2), 0x9fe8ff, 1, .6, .4, .2); } hurt(i, 8, 1); S.setPose(i, 'touche'); F.vsq = -3; F.fl = .8; F.dashT = -.4; S.burst(p, 2); S.letters(p, 0x9fe8ff, 18, 5); SND.hit(1); S.shake(.5); popup('Renvoi 8', i, '#bff2ff'); }
-        bars(); if (!ok) { D.err++; bars(); say(i, pick(C(i).say.score), 2.6); later(1.1, () => { if (innerWidth < 700 && G.bub[i]) { G.bub[i].remove(); G.bub[i] = null; } wesh(d, 2.8); }); } else say(d, pick(C(d).say.score), 2.2); });
-      later(T + 3, () => { S.setShield(d, false); D.par = null; G.A = null; if (G.net && human(i)) G.net.mine = null; newQ(P); S.setWord(i, ''); if (D.rule) D.rule.at = clock; P.ai = 0; if (dead()) return; if (G.solo && i === 1) planAI(); play(); });
+        bars(); if (!ok) { D.err++; bars(); say(i, pick(C(i).say.score), 4.4); later(innerWidth < 700 ? 2.5 : 1.3, () => { if (innerWidth < 700 && G.bub[i]) { G.bub[i].remove(); G.bub[i] = null; } wesh(d, 4.6); }); } else say(d, pick(C(d).say.score), 4.4); });
+      later(T + 5, () => { S.setShield(d, false); D.par = null; G.A = null; if (G.net && human(i)) G.net.mine = null; newQ(P); S.setWord(i, ''); if (D.rule) D.rule.at = clock; P.ai = 0; if (dead()) return; if (G.solo && i === 1) planAI(); play(); });
     };
   }
   function hurt(i, g, big) { const P = G.P[i]; P.hp = Math.max(0, Math.round((P.hp - g) * 100) / 100); if (P.hp < .5) P.hp = 0; if (big) bars(); else bars(); }
@@ -175,9 +175,9 @@
     G.ph = 'end'; const E = S.fighters[l], W = S.fighters[1 - l]; $('dock').classList.add('off'); for (const i of [0, 1]) S.showWord(i, false); G.bub.forEach(b => b && b.remove()); cine(true);
     S.setPose(l, 'touche'); E.vsq = -4; E.fl = 1; S.shot('ko', l, 6); S.setWorld(.18); Sound.play(false); SND.ko(); S.shake(1); flash('#fff', .45); S.letters(S.V3(E.x, 1.9, .3), 0xffc860, 130, 9); S.ring(S.V3(E.x, 1.8, .2), 0xffffff, 6); S.burst(S.V3(E.x, 1.9, .3), 3.6); S.light(S.V3(E.x, 2.4, 1.4), 0xffc070, 8, 1.2);
     later(.9, () => { S.setPose(l, 'ko'); E.dashT = -.2; E.tiltT = 0; E.vsq = -3; S.setWorld(1); S.shake(.5); S.ring(S.V3(E.x, .06, 0), S.GOLD, 5, true); banner('K.O.', '', 1.5); });
-    later(2.4, () => { G.last = pick(LANGUE.ko[cfg.c[l]] || LANGUE.dit.w4); say(l, G.last, 2.6, 4); });
-    later(4.6, () => { S.shot('win', 1 - l, 2.5); S.setPose(1 - l, 'victoire'); W.dashT = .3; W.vsq = 3; SND.win(); for (let k = 0; k < 5; k++) later(k * .25, () => S.letters(S.V3(W.x + rnd(-1.5, 1.5), 3.4, 0), pick([0xffc860, S.PLAYER[1 - l]]), 26, 5)); });
-    later(5.4, () => { cine(false); const w = 1 - l; $('et').textContent = G.net ? (w === G.net.me ? 'Victoire !' : `${G.net.names[w]} gagne`) : G.solo ? (w ? `${C(1).sh} gagne` : `${C(1).sh} est K.O. !`) : `${C(w).sh} gagne !`; const line = P => `${P.ok} réponse${P.ok > 1 ? 's' : ''} juste${P.ok > 1 ? 's' : ''}, ${P.pared} parade${P.pared > 1 ? 's' : ''}, meilleur coup ${Math.round(P.best)}`;
+    later(2.4, () => { G.last = pick(LANGUE.ko[cfg.c[l]] || LANGUE.dit.w4); say(l, G.last, 4.4, 4); });
+    later(6.8, () => { S.shot('win', 1 - l, 2.5); S.setPose(1 - l, 'victoire'); W.dashT = .3; W.vsq = 3; SND.win(); for (let k = 0; k < 5; k++) later(k * .25, () => S.letters(S.V3(W.x + rnd(-1.5, 1.5), 3.4, 0), pick([0xffc860, S.PLAYER[1 - l]]), 26, 5)); });
+    later(7.6, () => { cine(false); const w = 1 - l; $('et').textContent = G.net ? (w === G.net.me ? 'Victoire !' : `${G.net.names[w]} gagne`) : G.solo ? (w ? `${C(1).sh} gagne` : `${C(1).sh} est K.O. !`) : `${C(w).sh} gagne !`; const line = P => `${P.ok} réponse${P.ok > 1 ? 's' : ''} juste${P.ok > 1 ? 's' : ''}, ${P.pared} parade${P.pared > 1 ? 's' : ''}, meilleur coup ${Math.round(P.best)}`;
       $('es').textContent = G.net ? line(G.P[G.net.me]) : G.solo ? line(G.P[0]) : `Joueur 1 : ${line(G.P[0])}. Joueur 2 : ${line(G.P[1])}.`; $('rev').innerHTML =  (G.net ? [G.P[G.net.me]] : G.P.slice(0, G.solo ? 1 : 2)).flatMap(P => P.miss).slice(-6).map(([q, g]) => `<li>${fill(q, q.g, 'b')}${g ? ` (pas <s>${esc(g)}</s>)` : ''}<small>${nb(esc(q.x))}</small></li>`).join('') || '<li>Rien à revoir. Bravo !</li>'; if ($('rev').querySelector('small')) $('rev').insertAdjacentHTML('afterbegin', '<li><b>À revoir</b></li>'); $('hud').hidden = true; document.body.classList.remove('face'); $('again').textContent = 'Revanche'; $('again').disabled = false; $('end').hidden = false; $('again').focus(); });
   }
   function power(i) { if (can(i) && G.P[i].gz >= 100) act(i, { k: 'pw' }); }
