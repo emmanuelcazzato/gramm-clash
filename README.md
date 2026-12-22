@@ -2,11 +2,13 @@
 
 Un jeu de combat arcade pour réviser la grammaire française (niveau 10e) : chaque bonne réponse fait frapper ton écrivain avec sa plume géante. Celui qui mène prend des lunettes puis une couronne de laurier ; celui qui perd louche, tire la langue et finit avec le bonnet d'âne.
 
-**Jouer en ligne : https://emmanuelcazzato.github.io/gramm-clash/**
+**Jouer en ligne : https://emmanuelcazzato.github.io/gramm-clash/** (en 3D)
 
-## Version 3D (essai)
+Première version du jeu, toujours jouable : https://emmanuelcazzato.github.io/gramm-clash/classique/
 
-Un combat en 3D sur le parvis de la cathédrale, à part du jeu principal : https://emmanuelcazzato.github.io/gramm-clash/3d/
+## Le jeu en 3D
+
+Un combat en 3D sur le parvis de la cathédrale : https://emmanuelcazzato.github.io/gramm-clash/
 
 - La phrase est l'arme : le mot écrit part en lettres d'or, et les lettres de l'accord frappent le plus fort.
 - Coup rapide : la bonne réponse. Coup lourd : la bonne réponse et sa preuve.
@@ -18,7 +20,7 @@ Un combat en 3D sur le parvis de la cathédrale, à part du jeu principal : http
 - Deux thèmes pour commencer : participe passé et homophones (91 questions reprises du jeu). Six personnages, un pouvoir chacun.
 - Contre l'ordi, à 2 sur un écran (téléphone posé à plat ou un seul clavier), à 2 en ligne (code de 4 lettres, QR code ou lien).
 - En ligne : quatre relais MQTT publics utilisés en même temps. Ils sont publics : prendre un pseudo.
-- Three.js et qrcode-generator (Kazuhiko Arase), licence MIT. Tout est dans le dossier `3d/`.
+- Three.js et qrcode-generator (Kazuhiko Arase), licence MIT. Tout est à la racine du dépôt.
 
 ## Thèmes (236 questions)
 
