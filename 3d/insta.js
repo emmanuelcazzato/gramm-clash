@@ -31,7 +31,7 @@ function open(o) {
   if (bag.length < 3) bag = mix(POSTS.map((p, j) => j)); posts = bag.splice(0, 3); set();
   // la story part des erreurs du combat ; sans erreur, un écrivain au hasard
   const m = (o.miss || []).slice(-1)[0]; L = { m, d: LESSON[m ? LK[m[0].k] || 'h' : mix(['fig', 'loin', 'cdn', 'cod', 'h'])[0]] };
-  $('bg').hidden = false; void $('bg').offsetWidth; $('bg').classList.add('on'); render(); $('bgNext').focus({ preventScroll: true });
+  $('bg').hidden = false; void $('bg').offsetWidth; $('bg').classList.add('on'); render(); const b = $('bgNext') || $('bg').querySelector('[data-ig]'); b.focus({ preventScroll: true });
 }
 const set = () => { const p = POSTS[posts[k]]; opts = mix([p[4], p[5]]); picked = null; };
 function close() { if (!O) return; const o = O; O = null; clearTimeout(timer); $('bg').classList.remove('on'); $('bg').hidden = true; o.done(ok); }
