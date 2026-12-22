@@ -4,6 +4,19 @@ Un jeu de combat arcade pour réviser la grammaire française (niveau 10e) : cha
 
 **Jouer en ligne : https://emmanuelcazzato.github.io/gramm-clash/**
 
+## Version 3D (essai)
+
+Un combat en 3D sur le parvis de la cathédrale, à part du jeu principal : https://emmanuelcazzato.github.io/gramm-clash/3d/
+
+- La phrase est l'arme : le mot écrit part en lettres d'or, et les lettres de l'accord frappent le plus fort.
+- Coup rapide : la bonne réponse. Coup lourd : la bonne réponse et sa preuve.
+- Parade : relire une phrase et toucher le mot fautif, ou dire qu'il n'y a aucune faute.
+- Après une erreur, la règle reste affichée jusqu'à « J'ai compris », et la même règle revient deux questions plus tard.
+- Deux thèmes pour commencer : participe passé et homophones (91 questions reprises du jeu). Six personnages, un pouvoir chacun.
+- Contre l'ordi, à 2 sur un écran (téléphone posé à plat ou un seul clavier), à 2 en ligne (code de 4 lettres, QR code ou lien).
+- En ligne : quatre relais MQTT publics utilisés en même temps. Ils sont publics : prendre un pseudo.
+- Three.js et qrcode-generator (Kazuhiko Arase), licence MIT. Tout est dans le dossier `3d/`.
+
 ## Thèmes (236 questions)
 
 - Homophones (a/à, et/est, on/ont, son/sont, ou/où, ces/ses/c'est/s'est, ce/se, la/là/l'a, peu/peut/peux, quand/quant/qu'en, leur/leurs, quel/qu'elle, ni/n'y, davantage/d'avantage, sans/s'en)

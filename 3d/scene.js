@@ -1,0 +1,220 @@
+// Gramm'Clash 3D : personnages, lettres, effets et caméra (Three.js). Le décor est dans decor.js.
+// Unités : un personnage au repos mesure 3,4. Sol à y = 0, combat dans le plan z = 0.
+const Stage = (() => {
+  const T = THREE, V3 = (x, y, z) => new T.Vector3(x, y, z);
+  const GOLD = 0xf2c14e, SIG = { quasimodo: 0xe0a43a, cyrano: 0xef6f8a, tartuffe: 0xa98bff, lupin: 0x5fc3e4, gavroche: 0xff9a3c, esmeralda: 0x3fd0c0 }, PLAYER = [0xf08a4b, 0x4fb6ff];
+  const PX = 3.4 / 900;
+  let res = 1, ren, scene, cam, composer, bloom, W = 1, H = 1, high = true, reduced = false, time = 0, world = 1, sep = 3.3;
+  const L = [0, 1, 2, 3].map(() => ({ p: V3(0, -50, 0), c: new T.Color(0, 0, 0), life: 0, max: 1, base: new T.Color(0, 0, 0) }));
+  const LU = { uLP: { value: L.map(l => l.p) }, uLC: { value: L.map(l => l.c) }, uT: { value: 0 } };
+  const LIGHTS = 'uniform vec3 uLP[4]; uniform vec3 uLC[4]; uniform float uT;';
+  const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
+  const FOGC = 'vec3(0.030,0.026,0.085)';
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function canvasTex(w, h, draw, srgb = true) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  function buildWorld() { buildCathedral({ T, scene, LU, LIGHTS, END, FOGC, canvasTex, softTex, pxr }); }
+  const heat = { value: 0 }, pxr = { value: 1 };
+
+  // ------------------------------------------------------------ combattants : dessins éclairés et déformés
+  const texs = {}, fighters = [];
+  const FV = `uniform vec4 P; uniform float flip; uniform float mir; uniform float bend; uniform float sq; uniform float br; uniform float tilt; varying vec2 u; varying vec3 w; varying float h;
+    void main(){ u=uv; vec3 p=vec3((uv.x*P.x-P.z)*${PX.toFixed(6)}, (P.w-(1.-uv.y)*P.y)*${PX.toFixed(6)}, 0.); h=clamp(p.y/3.4,0.,1.2);
+      p.x*=flip; p.y*=sq*(1.+br*.012*smoothstep(.1,.8,h)); p.x*=mix(1.,1./sq,.8)*(1.+br*.01*smoothstep(.45,.7,h)*smoothstep(1.,.75,h));
+      p.x+=bend*h*h*flip; float c=cos(tilt*flip),s=sin(tilt*flip); p.xy=mat2(c,s,-s,c)*p.xy; p.y*=mir;
+      vec4 q=modelMatrix*vec4(p,1.); w=q.xyz; gl_Position=projectionMatrix*viewMatrix*q; }`;
+  const FF = `${LIGHTS} uniform sampler2D m; uniform vec4 P; uniform float flip; uniform float mir; uniform vec3 flash; uniform float fl; uniform float al; uniform float ghost; uniform vec3 aura; varying vec2 u; varying vec3 w; varying float h;
+    void main(){ vec4 t=texture2D(m,u); if(t.a<.02) discard; vec2 e=9./P.xy;
+      vec2 n=vec2(texture2D(m,u-vec2(e.x,0.)).a-texture2D(m,u+vec2(e.x,0.)).a, texture2D(m,u-vec2(0.,e.y)).a-texture2D(m,u+vec2(0.,e.y)).a); n.x*=flip; n=-n; n=-n;
+      vec3 col=t.rgb*vec3(.80,.84,1.0);
+      float back=max(n.y,0.)*.8+abs(n.x)*.35; col+=vec3(1.,.62,.25)*back*.30*h;
+      for(int i=0;i<4;i++){ vec3 l=uLP[i]-w; float a=1./(1.+dot(l,l)*.22); vec2 d=normalize(l.xy+1e-4); col+=uLC[i]*a*(t.rgb*.3+max(dot(n,d),0.)*.62); }
+      col+=aura*(abs(n.x)+max(n.y,0.));
+      col=mix(col,flash,fl); float a=t.a*al;
+      if(ghost>.5){ col=aura*1.4*(.35+t.g); }
+      if(mir<0.){ a*=.34*(1.-smoothstep(0.,.75,h)); col*=vec3(.55,.7,1.1); }
+      gl_FragColor=vec4(col,a); ${END} }`;
+  const plane = new Map();
+  function fmat() {
+    return new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, vertexShader: FV, fragmentShader: FF,
+      uniforms: { ...LU, m: { value: null }, P: { value: new T.Vector4(1, 1, 0, 0) }, flip: { value: 1 }, mir: { value: 1 }, bend: { value: 0 }, sq: { value: 1 }, br: { value: 0 }, tilt: { value: 0 }, flash: { value: new T.Color(1, 1, 1) }, fl: { value: 0 }, al: { value: 1 }, ghost: { value: 0 }, aura: { value: new T.Color(0, 0, 0) } } });
+  }
+  function buildFighter(i, id) {
+    const geo = plane.get('f') || plane.set('f', new T.PlaneGeometry(1, 1, 10, 22)).get('f');
+    const mesh = new T.Mesh(geo, fmat()), ref = new T.Mesh(geo, fmat()), ghosts = [];
+    mesh.renderOrder = 10; ref.renderOrder = 2; ref.material.uniforms.mir.value = -1; mesh.frustumCulled = ref.frustumCulled = false; scene.add(ref, mesh);
+    for (let k = 0; k < 6; k++) { const g = new T.Mesh(geo, fmat()); g.material.blending = T.AdditiveBlending; g.material.uniforms.ghost.value = 1; g.renderOrder = 8; g.frustumCulled = false; g.visible = false; g.life = 0; scene.add(g); ghosts.push(g); }
+    const sh = new T.Mesh(new T.PlaneGeometry(2.6, .9).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: softTex(), color: 0x000000, transparent: true, opacity: .75, depthWrite: false }));
+    sh.position.y = .01; sh.renderOrder = 3; scene.add(sh);
+    const F = { i, id, side: i ? 1 : -1, mesh, ref, ghosts, sh, pose: 'repos', x: 0, y: 0, vx: 0, sq: 1, vsq: 0, bend: 0, vb: 0, bendT: 0, tilt: 0, tiltT: 0, fl: 0, aura: 0, dash: 0, dashT: 0, gt: 0, talk: 0, stun: 0 };
+    for (const o of [mesh, ref, ...ghosts]) o.material.uniforms.flip.value = i ? -1 : 1;
+    fighters[i] = F; setPose(i, 'repos'); return F;
+  }
+  function uniP(mat, id, pose) { const p = POSES[id][pose], u = mat.uniforms; u.m.value = texs[id + pose]; u.P.value.set(p.w, p.h, p.ax, p.ay); }
+  function setPose(i, pose) { const F = fighters[i]; F.pose = pose; uniP(F.mesh.material, F.id, pose); uniP(F.ref.material, F.id, pose); }
+  function stepFighter(F, dt, rdt) {
+    const u = F.mesh.material.uniforms, idle = F.pose === 'repos';
+    // ressorts : écrasement et flexion
+    F.vsq += ((1 - F.sq) * 260 - F.vsq * 15) * dt; F.sq = clamp(F.sq + F.vsq * dt, .6, 1.4);
+    F.vb += ((F.bendT - F.bend) * 150 - F.vb * 11) * dt; F.bend += F.vb * dt;
+    F.tilt = lerp(F.tilt, F.tiltT, 1 - Math.exp(-dt * 12)); F.dash = lerp(F.dash, F.dashT, 1 - Math.exp(-dt * 11));
+    F.fl = Math.max(0, F.fl - rdt * 6); F.aura = Math.max(0, F.aura - rdt * 1.4); F.stun = Math.max(0, F.stun - rdt);
+    const wob = idle && !reduced ? Math.sin(time * 2.1 + F.i * 1.3) : 0, step = idle && !reduced ? Math.sin(time * 1.3 + F.i * 2) : 0;
+    F.x = F.side * sep - F.side * F.dash + step * .05;
+    u.br.value = wob; u.bend.value = F.bend + step * .05 + (F.stun ? Math.sin(time * 9) * .16 : 0) + (F.talk > 0 ? Math.sin(time * 14) * .02 : 0); F.talk -= rdt;
+    u.sq.value = F.sq * (F.talk > 0 ? 1 + Math.sin(time * 17) * .006 : 1); u.tilt.value = F.tilt; u.fl.value = F.fl;
+    u.aura.value.set(SIG[F.id]).multiplyScalar(F.aura);
+    F.mesh.position.set(F.x, F.y, 0); F.ref.position.set(F.x, -F.y, 0);
+    const v = F.ref.material.uniforms; for (const k of ['br', 'bend', 'sq', 'tilt', 'fl']) v[k].value = u[k].value; v.aura.value.copy(u.aura.value);
+    F.sh.position.x = F.x; F.sh.scale.x = F.pose === 'ko' ? 1.7 : F.pose === 'attaque' ? 1.35 : 1;
+    // traînée
+    if (F.gt > 0) { F.gt -= rdt; F.ga = (F.ga || 0) - rdt; if (F.ga <= 0) { F.ga = .035; const g = F.ghosts.find(g => !g.visible); if (g) { uniP(g.material, F.id, F.pose); for (const k of ['bend', 'sq', 'tilt']) g.material.uniforms[k].value = u[k].value; g.position.set(F.x, F.y, -.05); g.material.uniforms.aura.value.set(SIG[F.id]); g.life = 1; g.visible = true; } } }
+    for (const g of F.ghosts) if (g.visible) { g.life -= rdt * 3.4; g.material.uniforms.al.value = Math.max(0, g.life) * .45; if (g.life <= 0) g.visible = false; }
+  }
+
+  // ------------------------------------------------------------ textures d'effets
+  let _soft; const softTex = () => _soft || (_soft = canvasTex(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }));
+  const glyphs = {};
+  function glyph(s) { return glyphs[s] || (glyphs[s] = canvasTex(192, 192, g => { g.fillStyle = '#fff'; g.font = `700 ${s.length > 2 ? 96 : 140}px "Atkinson Hyperlegible",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 96, 104); })); }
+  let _burst; const burstTex = () => _burst || (_burst = canvasTex(256, 256, g => {
+    const star = (R, r, c, off) => { g.beginPath(); for (let k = 0; k < 28; k++) { const a = k / 28 * 6.283 + off, q = (k % 2 ? r : R * (.78 + .22 * Math.abs(Math.sin(k * 2.7)))); g.lineTo(128 + Math.cos(a) * q, 128 + Math.sin(a) * q); } g.closePath(); g.fillStyle = c; g.fill(); };
+    star(126, 74, '#0e0b1f', 0); star(114, 66, '#f2c14e', 0); star(84, 46, '#fff6dc', .1);
+  }));
+  const sprite = (map, color, order, add = true) => { const m = new T.Mesh(plane.get('q') || plane.set('q', new T.PlaneGeometry(1, 1)).get('q'), new T.MeshBasicMaterial({ map, color, transparent: true, depthWrite: false, depthTest: false, blending: add ? T.AdditiveBlending : T.NormalBlending, side: T.DoubleSide })); m.renderOrder = order; m.visible = false; scene.add(m); return m; };
+
+  // ------------------------------------------------------------ le mot : il s'écrit au-dessus de la tête, puis ses lettres partent en relief
+  const MAXL = 12, words = [[], []], shots = [], faces = {}, wl = ['', ''], wOn = [false, false];
+  const letterTex = (ch, side) => faces[ch + side] || (faces[ch + side] = canvasTex(192, 192, g => { g.font = '900 156px Cinzel,serif'; g.textAlign = 'center'; g.lineJoin = 'round'; let f = '#5a3208'; if (!side) { f = g.createLinearGradient(0, 34, 0, 154); f.addColorStop(0, '#fff8d8'); f.addColorStop(.5, '#f2c14e'); f.addColorStop(1, '#a86a12'); g.lineWidth = 11; g.strokeStyle = '#fff0b8'; g.strokeText(ch, 96, 150); } g.fillStyle = f; g.fillText(ch, 96, 150); }));
+  function buildWords() {
+    for (const i of [0, 1]) for (let k = 0; k < MAXL; k++) { const d = sprite(letterTex('A', 0), 0xffffff, 12, false), g = sprite(softTex(), PLAYER[i], 11); words[i].push({ d, g, k, vis: 0, visT: 0, pop: 0, big: 0, ch: '' }); }
+    const q = plane.get('q'), N = 9;
+    for (let j = 0; j < MAXL; j++) { const o = new T.Group(), halo = sprite(softTex(), 0xffa030, 14), m = []; for (let k = 0; k < N; k++) { const e = new T.Mesh(q, new T.MeshBasicMaterial({ map: letterTex('A', k === N - 1 ? 0 : 1), color: new T.Color().setScalar(k === N - 1 ? 1.02 : .6 + k * .07), transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide })); e.position.z = -.24 + k * .03; e.renderOrder = 15 + j * .1 + k * .01; o.add(e); m.push(e); } o.visible = false; scene.add(o); shots.push({ on: false, o, m, halo, core: o, from: V3(0, 0, 0), to: V3(0, 0, 0), hand: V3(0, 0, 0), u: 0, w: 1, seed: j }); }
+  }
+  // big : combien de lettres finales portent l'accord (elles sont plus grosses)
+  function setWord(i, txt, big = 0) { txt = txt.toUpperCase().slice(0, MAXL); const old = wl[i]; wl[i] = txt; words[i].forEach((b, k) => { const c = txt[k] || ''; if (c) { if (c !== b.ch || k >= old.length) b.pop = 1; b.ch = c; b.d.material.map = letterTex(c, 0); b.big = k >= txt.length - big ? 1 : 0; } b.visT = wOn[i] && c ? 1 : 0; }); }
+  function showWord(i, on) { wOn[i] = on; for (const b of words[i]) { b.visT = on && b.k < wl[i].length ? 1 : 0; if (!on) b.vis = 0; } }
+  function wordPos(i, k) { const n = wl[i].length || 1, st = Math.min(.46, 3.6 / n) * (sep < 2 ? .56 : 1), F = fighters[i]; return V3(F.side * sep + (k - (n - 1) / 2) * st, 3.92 + Math.sin(time * 1.6 + k * .6) * .04, .1); }
+  function stepWords(rdt) {
+    for (const i of [0, 1]) for (const b of words[i]) { b.vis = lerp(b.vis, b.visT, 1 - Math.exp(-rdt * 12)); b.pop = Math.max(0, b.pop - rdt * 4); const vis = b.vis > .02; b.d.visible = b.g.visible = vis; if (!vis) continue;
+      const p = wordPos(i, b.k), s = Math.min(.72, 5.4 / wl[i].length) * (sep < 2 ? .58 : 1) * (1 + b.pop * .5 + b.big * .22) * b.vis; b.d.position.copy(p); b.d.scale.setScalar(s); b.d.material.opacity = b.vis; b.g.position.copy(p); b.g.position.z = 0; b.g.scale.setScalar(s * 1.9); b.g.material.opacity = (b.big ? .4 : .16) * b.vis; for (const m of [b.d, b.g]) m.quaternion.copy(cam.quaternion); }
+  }
+  const tmpC = new T.Color();
+  function light(p, color, power, life) { let l = L[0]; for (const q of L) if (q.life / q.max < l.life / l.max) l = q; l.p.copy(p); l.base.set(color).multiplyScalar(power); l.life = l.max = life; return l; }
+  function launch(i, txt, big, heavy) {
+    const F = fighters[i], D = fighters[1 - i]; txt = txt.toUpperCase().slice(0, MAXL); wl[i] = txt; const n = txt.length, k0 = sep < 2 ? .5 : 1;
+    [...txt].forEach((c, j) => { const s = shots[j], b = j >= n - big; s.on = true; s.big = b; s.ch = c; s.u = 0; s.i = i; s.color = b ? 0xffd060 : SIG[F.id]; s.size = (b ? 1.12 : .66) * (heavy ? 1.18 : 1) * k0 * (n > 8 ? .85 : 1); s.m.forEach((e, k) => { e.material.map = letterTex(c, k === s.m.length - 1 ? 0 : 1); });
+      const v = n > 1 ? j / (n - 1) : .5; s.v = v; s.from.copy(wordPos(i, j)); s.to.set(D.x + F.side * .25, 2.7 - v * 1.5, .2); s.hand.set(F.x - F.side * .7, 2.6, .3); s.fin = null; s.t = 0; });
+    return shots.slice(0, n);
+  }
+  // les lettres se rangent dans l'ordre de lecture : la première arrive devant quand on tire vers la gauche, derrière sinon
+  function shotPos(s, u, out) {
+    if (u < .2) { const a = u / .2; out.lerpVectors(s.from, s.hand, a * a); out.x += (s.v - .5) * 1.6 * (sep < 2 ? .55 : 1) * a; return out; }
+    const v = (u - .2) / .8, sp = sep < 2 ? .5 : 1, w = Math.sin(Math.min(1, v * 1.05) * 3.14) * 2.7 + 1.6 * (1 - v); out.lerpVectors(s.hand, s.to, v); out.x += (s.v - .5) * w * sp; out.y += Math.sin(v * 3.14) * .75 - (s.v - .5) * .5 * v * sp; out.z += Math.sin(v * 3.14) * .9; return out;
+  }
+  function stepShots(rdt) {
+    for (const s of shots) { s.o.visible = s.halo.visible = s.on; if (!s.on) continue; s.t += rdt; const p = shotPos(s, s.u, s.o.position), q = 1 + Math.sin(time * 9 + s.seed) * .03; s.o.scale.setScalar(s.size * q);
+      s.o.rotation.set(.08 + Math.sin(time * 2 + s.seed) * .08, (s.i ? .42 : -.42) + Math.sin(time * 1.6 + s.seed) * .08, (.5 - s.v) * .3); s.halo.position.copy(p); s.halo.position.z -= .3; s.halo.scale.setScalar(s.size * 2.1); s.halo.material.color.set(s.color); s.halo.material.opacity = s.big ? .34 : .16; s.halo.quaternion.copy(cam.quaternion);
+      s.em = (s.em || 0) + rdt; if (s.em > (s.big ? .05 : .1)) { s.em = 0; spark(p, s.color, 1, .5, .5, .11); } }
+    const act = shots.filter(s => s.on); if (act.length) { const b = act.reduce((a, s) => s.u > a.u ? s : a); const l = L[3]; l.p.copy(b.o.position); l.p.z += .8; l.base.set(0xffb040).multiplyScalar(1.5); l.life = l.max = .12; }
+  }
+
+  // ------------------------------------------------------------ particules : étincelles, lettres et pages
+  const NP = 1400, PP = { x: new Float32Array(NP * 3), c: new Float32Array(NP * 3), a: new Float32Array(NP * 4), v: new Float32Array(NP * 3), life: new Float32Array(NP), max: new Float32Array(NP).fill(1), s0: new Float32Array(NP), g: new Float32Array(NP) }; let pi = 0, pts;
+  function buildParticles() {
+    const atlas = canvasTex(512, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 30); r.addColorStop(0, '#fff'); r.addColorStop(.3, 'rgba(255,255,255,.7)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); g.fillStyle = '#fff'; g.font = '900 50px Cinzel,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; [...'ÉSÇ?!A'].forEach((c, k) => g.fillText(c, 96 + k * 64, 36));
+      g.fillStyle = '#f4e6c0'; g.fillRect(460, 4, 40, 56); g.globalCompositeOperation = 'destination-out'; for (let y = 0; y < 6; y++) g.fillRect(465, 11 + y * 8, 14 + (y * 7) % 16, 3); }, false);
+    const g = new T.BufferGeometry(); for (const [n, a, k] of [['position', PP.x, 3], ['c', PP.c, 3], ['a', PP.a, 4]]) { const b = new T.BufferAttribute(a, k); b.setUsage(T.DynamicDrawUsage); g.setAttribute(n, b); }
+    pts = new T.Points(g, new T.ShaderMaterial({ uniforms: { m: { value: atlas }, px: pxr }, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending,
+      vertexShader: 'attribute vec3 c; attribute vec4 a; uniform float px; varying vec3 vc; varying vec3 va; void main(){ vc=c; va=vec3(a.y,a.z,a.w); vec4 q=modelViewMatrix*vec4(position,1.); gl_PointSize=a.x*px*1000./max(.5,-q.z); gl_Position=a.y<=0.?vec4(2.,2.,2.,1.):projectionMatrix*q; }',
+      fragmentShader: `uniform sampler2D m; varying vec3 vc; varying vec3 va; void main(){ vec2 p=gl_PointCoord-.5; float s=sin(va.z),c=cos(va.z); p=mat2(c,-s,s,c)*p+.5; if(p.x<0.||p.x>1.||p.y<0.||p.y>1.) discard; vec4 t=texture2D(m,vec2((p.x+va.y)/8.,1.-p.y)); gl_FragColor=vec4(vc*t.rgb*t.a*va.x,1.); ${END} }` }));
+    pts.frustumCulled = false; pts.renderOrder = 18; scene.add(pts);
+  }
+  function emit(x, y, z, vx, vy, vz, col, size, life, kind, grav) { const i = pi = (pi + 1) % NP; PP.x.set([x, y, z], i * 3); PP.v.set([vx, vy, vz], i * 3); tmpC.set(col); PP.c.set([tmpC.r * .9, tmpC.g * .9, tmpC.b * .9], i * 3); PP.a[i * 4 + 2] = kind; PP.a[i * 4 + 3] = rnd(0, 6); PP.life[i] = PP.max[i] = life; PP.s0[i] = size; PP.g[i] = grav; }
+  function spark(p, col, n, sp, life, size, up = 0) { if (reduced) n = Math.ceil(n * .3); for (let k = 0; k < n; k++) { const a = rnd(0, 6.283), e = rnd(-1, 1), q = rnd(.2, 1) * sp; emit(p.x, p.y, p.z, Math.cos(a) * q, Math.sin(a) * q + up, e * q, col, size * rnd(.5, 1.2), life * rnd(.5, 1.1), 0, -3); } }
+  function letters(p, col, n, sp) { if (reduced) n = Math.ceil(n * .25); for (let k = 0; k < n; k++) { const a = rnd(0, 6.283), q = rnd(.3, 1) * sp; emit(p.x, p.y, p.z, Math.cos(a) * q, Math.sin(a) * q + 2, rnd(-1, 2) * sp * .3, col, rnd(.16, .34), rnd(.7, 1.5), 1 + Math.floor(Math.random() * 6), -9); } }
+  function pageRain(x, col = 0x9a7a48) { for (let k = 0; k < (reduced ? 12 : 46); k++) emit(x + rnd(-1.8, 1.8), rnd(5.5, 12), rnd(-1, 1.4), rnd(-.4, .4), rnd(-9, -7), 0, col, rnd(.4, .65), rnd(1.2, 1.7), 7, -6); }
+  function stepParticles(dt) {
+    for (let i = 0; i < NP; i++) { if (PP.life[i] <= 0) { PP.a[i * 4 + 1] = 0; continue; } PP.life[i] -= dt; const j = i * 3, dr = Math.exp(-dt * 1.6); PP.v[j] *= dr; PP.v[j + 2] *= dr; PP.v[j + 1] += PP.g[i] * dt; for (let k = 0; k < 3; k++) PP.x[j + k] += PP.v[j + k] * dt;
+      if (PP.x[j + 1] < .06) { PP.x[j + 1] = .06; PP.v[j + 1] *= -.45; PP.v[j] *= .7; } const f = clamp(PP.life[i] / PP.max[i]); PP.a[i * 4] = PP.s0[i] * (PP.a[i * 4 + 2] ? 1 : .4 + .6 * f); PP.a[i * 4 + 1] = Math.min(1, f * 2.5); if (PP.a[i * 4 + 2]) PP.a[i * 4 + 3] += dt * 5; }
+    for (const k of ['position', 'c', 'a']) pts.geometry.attributes[k].needsUpdate = true;
+  }
+  // anneaux de choc, éclats de BD, bouclier, ruban
+  const rings = [], bursts = []; let shield, tape;
+  function buildFx() {
+    for (let k = 0; k < 6; k++) { const m = new T.Mesh(new T.RingGeometry(.86, 1, 64), new T.MeshBasicMaterial({ color: GOLD, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, side: T.DoubleSide })); m.renderOrder = 13; m.visible = false; scene.add(m); rings.push({ m, t: 1 }); }
+    for (let k = 0; k < 5; k++) bursts.push({ m: sprite(burstTex(), 0xffffff, 17, false), t: 1 });
+    shield = new T.Mesh(new T.CircleGeometry(2.15, 48), new T.ShaderMaterial({ uniforms: { uT: LU.uT, k: { value: 0 }, hit: { value: 0 }, c: { value: new T.Color(GOLD) } }, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+      vertexShader: 'varying vec2 u; void main(){ u=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: `uniform float uT; uniform float k; uniform float hit; uniform vec3 c; varying vec2 u;
+        float hex(vec2 p){ p.x*=1.1547; p.y+=mod(floor(p.x),2.)*.5; p=abs(fract(p)-.5); return abs(max(p.x*1.5+p.y,p.y*2.)-1.); }
+        void main(){ float r=length(u); float e=smoothstep(.12,.0,hex(u*7.)); float a=(e*.34*r*r+smoothstep(.07,0.,abs(r-.93))*.9+hit*.12*r)*smoothstep(1.,.97,r); a*=smoothstep(k*1.3,k*1.3-.25,r)*step(.01,k); gl_FragColor=vec4(c*a,1.); ${END} }` }));
+    shield.renderOrder = 13; shield.visible = false; scene.add(shield); shield.kT = 0;
+    tape = new T.Group(); for (let k = 0; k < 4; k++) { const m = new T.Mesh(new T.TorusGeometry(1, .035, 8, 60).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: new T.Color(1.6, 1.05, .35), transparent: true, depthTest: false, depthWrite: false, blending: T.AdditiveBlending })); m.renderOrder = 11; tape.add(m); } tape.visible = false; tape.t = 0; scene.add(tape);
+    bl = buildBell(T, scene, LU);
+  }
+  function ring(p, col, size, flat) { const r = rings.reduce((a, b) => b.t > a.t ? b : a); r.t = 0; r.size = size; r.m.position.copy(p); r.m.material.color.set(col); r.flat = flat; }
+  function burst(p, size) { const b = bursts.reduce((a, c) => c.t > a.t ? c : a); b.t = 0; b.size = size; b.m.position.copy(p); b.rot = rnd(0, 6); }
+  function setShield(i, on, col = GOLD) { if (on) { const F = fighters[i]; shield.position.set(F.x - F.side * .55, 1.8, .15); shield.rotation.y = F.side * .55; shield.material.uniforms.c.value.set(col); } shield.kT = on ? 1 : 0; }
+  let bl; function bell(x) { bell.t = 1.9; bell.x = x; } bell.t = 0;
+  function bind(i, sec) { tape.t = sec; tape.i = i; }
+  function stepFx(rdt) {
+    for (const r of rings) { r.t += rdt * 2.4; r.m.visible = r.t < 1; if (r.t < 1) { const e = 1 - Math.pow(1 - r.t, 3); r.m.scale.setScalar(.2 + e * r.size); r.m.material.opacity = (1 - r.t) * .55; if (r.flat) r.m.rotation.set(-Math.PI / 2, 0, 0); else r.m.quaternion.copy(cam.quaternion); } }
+    for (const b of bursts) { b.t += rdt * 5.5; b.m.visible = b.t < 1; if (b.t < 1) { b.m.quaternion.copy(cam.quaternion); b.m.rotateZ(b.rot); b.m.scale.setScalar(b.size * (.5 + .7 * Math.pow(b.t, .4))); b.m.material.opacity = 1 - Math.pow(b.t, 3); } }
+    const u = shield.material.uniforms; u.k.value = lerp(u.k.value, shield.kT, 1 - Math.exp(-rdt * (shield.kT ? 16 : 8))); u.hit.value = Math.max(0, u.hit.value - rdt * 4); shield.visible = u.k.value > .02;
+    tape.t -= rdt; tape.visible = tape.t > 0; if (tape.visible) { const F = fighters[tape.i]; tape.position.set(F.x, 0, 0); tape.children.forEach((m, k) => { const v = (time * .7 + k / 4) % 1; m.position.y = .2 + v * 3.6; m.rotation.set(.12 * Math.sin(time * 5 + k), 0, .12 * Math.cos(time * 4 + k)); m.scale.setScalar((.95 + .25 * Math.sin(v * 3.14)) * (sep < 2 ? .8 : 1)); m.material.opacity = Math.sin(v * 3.14) * clamp(tape.t * 3); }); }
+    if (bell.t > 0) { bell.t -= rdt; const e = 1.9 - bell.t, k = sep < 2 ? .6 : 1; bl.visible = bell.t > 0; bl.position.set(bell.x, 3 + Math.max(0, .35 - e) * 16 + Math.max(0, e - 1.5) * 16, .6); bl.rotation.set(0, e * .4, Math.sin(e * 6.2) * .5 * Math.min(1, e * 2)); bl.scale.setScalar(.85 * k); }
+    for (const l of L) { l.life = Math.max(0, l.life - rdt); l.c.copy(l.base).multiplyScalar(l.life / l.max); }
+  }
+
+  // ------------------------------------------------------------ caméra
+  const C = { pos: V3(0, 2.2, 12), look: V3(0, 1.55, 0), fov: 35, tp: V3(0, 2.2, 12), tl: V3(0, 1.55, 0), tf: 35, sp: 3, roll: 0, tr: 0, trauma: 0, base: 12, l: 0, lt: 0, z: 0, zt: 0, zs: 0 };
+  // place prise par les pupitres (fraction de l'écran) : l'image monte et la caméra recule
+  function lift(up, tot) { C.lt = up; C.zt = tot; }
+  function layout() { const a = W / H, t = Math.tan(35 * Math.PI / 360); sep = a > 1.15 ? 3.3 : a > .8 ? 2.5 : 1.32; const hw = sep + (a > 1.15 ? 1.75 : a > .8 ? 1.5 : 1.0); C.base = Math.max(7.6 / 2 / t, hw / (t * a)); C.ly = H < 520 ? 1.75 : 1.5; }
+  function shot(name, i = 0, sp = 4) {
+    const F = fighters[i], s = F ? F.side : 1, k = W / H < .8 ? 1.25 : 1; C.sp = sp; C.tr = 0; C.tf = 35; C.zs = name === 'base' ? 1 : name === 'follow' ? .45 : .12;
+    if (reduced && name !== 'menu') name = 'base';
+    if (name === 'base') { C.tp.set(0, 2.25, C.base); C.tl.set(0, C.ly, 0); }
+    if (name === 'menu') { const wd = W / H > 1.15, o = wd ? -1.6 : 0; C.tp.set(o * .6, 1.35, C.base * (wd ? .92 : 1)); C.tl.set(o, wd ? 1.35 : -.4, 0); }
+    if (name === 'attack') { C.tp.set(s * (sep - 1.6), 1.7, 7.2 * k); C.tl.set(s * (sep - .9), 1.75, 0); C.tr = s * .05; }
+    if (name === 'follow') { C.tp.set(-s * .6, 2.0, C.base * .86); C.tl.set(-s * .7, 1.55, 0); C.tr = -s * .025; }
+    if (name === 'impact') { C.tp.set(-s * (sep - 1.2), 1.75, 7.8 * k); C.tl.set(-s * (sep - .5), 1.5, 0); C.tr = -s * .07; }
+    if (name === 'close') { C.tp.set(s * (sep - .5), 2.35, 4.6 * k); C.tl.set(s * (sep - .12), 2.45, 0); C.tr = s * .06; C.tf = 32; }
+    if (name === 'ko') { C.tp.set(s * (sep - .4), 1.0, 6.2 * k); C.tl.set(s * (sep - .1), 1.1, 0); C.tr = s * .09; }
+    if (name === 'win') { C.tp.set(s * (sep - 1.5), 1.35, 6.6 * k); C.tl.set(s * sep - (W / H > 1.15 ? 1.5 : 0), W / H > 1.15 ? 1.8 : .9, 0); C.tr = 0; }
+  }
+  function shake(v) { if (!reduced) C.trauma = Math.min(1, C.trauma + v); }
+  function stepCam(rdt) {
+    const e = 1 - Math.exp(-rdt * C.sp); C.l = lerp(C.l, C.lt * (C.zs > .3 ? 1 : .3), e); C.z = lerp(C.z, C.zt * C.zs, e); cam.setViewOffset(W, H, 0, C.l * H * .5, W, H); C.pos.lerp(C.tp, e); C.look.lerp(C.tl, e); C.fov = lerp(C.fov, C.tf, e); C.roll = lerp(C.roll, C.tr, e); C.trauma = Math.max(0, C.trauma - rdt * 1.9);
+    const s = C.trauma * C.trauma * .32, q = reduced ? 0 : 1; cam.position.set(C.pos.x + Math.sin(time * .35) * .18 * q + (Math.random() - .5) * s, C.pos.y + Math.sin(time * .5) * .06 * q + (Math.random() - .5) * s, C.pos.z + C.z * C.base * .95);
+    cam.fov = C.fov; cam.lookAt(C.look); cam.rotateZ(C.roll + (Math.random() - .5) * s * .12); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  }
+
+  // ------------------------------------------------------------ vie de la scène
+  // les dessins d'un pionnier ne sont chargés que s'il est choisi
+  const ld = new T.TextureLoader(), loads = {};
+  function loadChar(id, tick) { return loads[id] || (loads[id] = Promise.all(Object.keys(POSES[id]).map(p => ld.loadAsync('assets/' + POSES[id][p].f).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; texs[id + p] = t; tick && tick(); }))).catch(e => { delete loads[id]; throw e; })); }
+  async function setChar(i, id) { want[i] = id; await loadChar(id); if (want[i] !== id) return; const F = fighters[i]; if (F.id === id) return; F.id = id; F.ghosts.forEach(g => { g.visible = false; }); setPose(i, 'repos'); F.vsq = 2.5; F.aura = .8; }
+  const want = [];
+  // éclair en zigzag entre deux points
+  function bolt(a, b, col) { for (let q = 0; q < 3; q++) { let ox = 0, oy = 0; for (let k = 0; k <= 46; k++) { const t = k / 46, e = Math.sin(t * 3.14); if (k % 5 === 0) { ox = rnd(-.45, .45) * e; oy = rnd(-.6, .6) * e; } emit(a.x + (b.x - a.x) * t + ox, a.y + (b.y - a.y) * t + oy, .3, rnd(-.4, .4), rnd(-.4, .4), 0, col, .3, rnd(.25, .5), 0, 0); } } }
+  function rise(x, col, kind = 0) { for (let k = 0; k < (reduced ? 12 : 60); k++) { const a = rnd(0, 6.3); emit(x + Math.cos(a) * 1.1, rnd(0, 1), Math.sin(a) * .6, 0, rnd(2, 5), 0, col, kind ? .3 : .16, rnd(.7, 1.4), kind ? 1 + k % 6 : 0, 0); } }
+  async function init(canvas, opts) {
+    reduced = !!opts.reduced; ren = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); ren.toneMapping = T.NeutralToneMapping;
+    scene = new T.Scene(); scene.background = new T.Color(.030, .026, .085); cam = new T.PerspectiveCamera(35, 1, .1, 120);
+    await Promise.all(opts.ids.map(id => loadChar(id, () => opts.progress && opts.progress(Object.keys(texs).length / 10))));
+    buildWorld(); buildFighter(0, opts.ids[0]); buildFighter(1, opts.ids[1]); buildWords(); buildParticles(); buildFx();
+    resize(); shot('menu', 0, 3); C.pos.copy(C.tp); C.look.copy(C.tl); setQuality(opts.high !== false);
+  }
+  function setQuality(h) { high = h; if (composer) { composer.dispose(); bloom.dispose(); composer = null; } if (h) { composer = new T.EffectComposer(ren); composer.addPass(new T.RenderPass(scene, cam)); bloom = new T.UnrealBloomPass(new T.Vector2(W, H), .3, .45, .88); composer.addPass(bloom); composer.addPass(new T.OutputPass()); } resize(); }
+  function resize() { W = innerWidth; H = innerHeight; const pr = Math.min(devicePixelRatio || 1, high ? 1.75 : 1) * res; ren.setPixelRatio(pr); ren.setSize(W, H, false); if (composer) { composer.setPixelRatio(pr); composer.setSize(W, H); } cam.aspect = W / H; pxr.value = pr * H / 900; layout(); }
+  function lowerRes() { if (res > .5) { res = Math.max(.5, res - .2); resize(); } }
+  function step(rdt) { const dt = rdt * world; time += dt; LU.uT.value = time; for (const F of fighters) stepFighter(F, dt, rdt); stepShots(rdt); stepParticles(dt); stepFx(rdt); stepCam(rdt); stepWords(rdt); }
+  function render() { if (composer) composer.render(); else ren.render(scene, cam); }
+  function project(x, y, z = 0) { const v = V3(x, y, z).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
+  return { init, lift, setChar, bolt, rise, step, render, resize, setQuality, lowerRes, isHigh: () => high, setReduced: v => { reduced = v; }, setPose, fighters, shot, shake, setWord, showWord, launch, bell, shots, spark, letters, pageRain, ring, burst, light, setShield, hitShield: () => { shield.material.uniforms.hit.value = 1; }, bind, project, V3, PLAYER, SIG, GOLD, setWorld: v => { world = v; }, setHeat: v => { heat.value = v; }, get sep() { return sep; }, C, info: () => ren.info };
+})();
