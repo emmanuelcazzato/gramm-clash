@@ -104,13 +104,23 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
 .face .pn .sent{font-size:20px}.face .pn .op button{font-size:18px;min-height:50px}.face .pn .op.pf button{font-size:14px}.face .pn .wd button{font-size:18px}
 @media(max-height:520px){.pn{flex-basis:700px}.sent{font-size:18px;margin-bottom:5px}.top{margin-bottom:3px}.op{gap:5px;margin-bottom:5px}.op button{min-height:44px;font-size:17px}.op.pf button{min-height:40px;font-size:13px}.go{min-height:42px;font-size:16px}.wd button,.no{min-height:42px;font-size:16px}.pq{display:none}.rule .x{font-size:15px;margin-bottom:6px}.rule h3{font-size:17px;margin-bottom:2px}}
 @media(max-width:600px){#menu h1{font-size:44px}.ov .seg button{padding:0 8px;font-size:14px}}
-</style></head>
+ /* langue, coachs et explication */
+.lg{font-size:14px;font-weight:700;margin-top:5px;color:var(--lune);text-shadow:0 1px 4px #000;white-space:nowrap}.lg i{font-style:normal;letter-spacing:1px;color:var(--cram)}.lg s{text-decoration:none;opacity:.35;color:var(--lune)}#h1 .lg{text-align:right}.lg.z3 b,.lg.z4 b{color:#ff9aa8}
+.bub.w2{rotate:-1deg}.bub.w3{rotate:-2deg;color:#7a1630}.bub.w4{rotate:-3deg;color:#a80f33;border-color:#ff4f79;font-size:17px}
+.co{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:end;margin-bottom:8px}.co img{height:128px;width:auto;margin-top:-46px;filter:drop-shadow(0 3px 0 #0e0b1f)}.co q{quotes:none;display:block;background:var(--lune);color:var(--encre);border:3px solid var(--encre);border-radius:14px;padding:7px 11px;font-size:16px;line-height:1.25;font-weight:700}.co q b{display:block;font:900 15px Cinzel,serif;color:#7a4a08}
+.rule .pz{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--pl)}.rule .x{font-size:18px}.rule .pv{margin:0 0 6px;font-size:16px;font-weight:700;color:#8fe5c8}
+#ok{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--dk,20%) + 14px);width:min(600px,calc(100vw - 20px));background:linear-gradient(#0f5a4b,#0a2a35);border:2px solid var(--vdg);border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end;animation:bn .22s cubic-bezier(.2,1.6,.4,1)}#ok img{height:140px;width:auto;margin:-54px 0 -4px;filter:drop-shadow(0 3px 0 #0e0b1f)}#ok .fam{font-size:24px;color:#ffe7a6}#ok p{margin:3px 0 0;font-size:18px;line-height:1.3}#ok small{font-size:15px;color:#bfeee0;font-weight:700}
+@media(max-width:600px){.lg{font-size:13px;white-space:normal;line-height:1.15}.lg i{display:block}.co img{height:104px;margin-top:-34px}.co q{font-size:15px}#ok img{height:108px;margin-top:-34px}#ok p{font-size:16px}}
+.duo .co img{height:84px;margin-top:-24px}.duo .co q{font-size:14px;padding:5px 9px}.face .pn .co img{height:92px}.duo .rule .x{font-size:16px}.duo .rule .pz{display:none}
+@media(max-height:520px){.lg{font-size:13px;margin-top:2px}.co{margin-bottom:4px}.co img{height:82px;margin-top:-32px}.co q{font-size:14px;padding:4px 9px}.rule .pz{display:none}#ok img{height:86px;margin-top:-30px}#ok{padding:8px 12px}#ok p{font-size:15px}}
+.bub{width:max-content}#ok.dn{bottom:6px!important}#ok.up{bottom:auto!important;top:6px;rotate:180deg}
+</style><link rel="stylesheet" href="insta.css?v=20261222d"></head>
 <body>
 <canvas id="gl" aria-label="Arène du combat"></canvas><div id="vig"></div><div id="fl"></div><div class="cine t"></div><div class="cine b"></div>
 <div id="hud" hidden>
-  <div class="hp" id="h0" style="--c:var(--j0)"><div class="nm"><span>Ada Lovelace</span><small></small></div><div class="bar"><i class="lag"></i><i class="cur"></i></div><div class="gz"><i></i></div></div>
+  <div class="hp" id="h0" style="--c:var(--j0)"><div class="nm"><span>Ada Lovelace</span><small></small></div><div class="bar"><i class="lag"></i><i class="cur"></i></div><div class="gz"><i></i></div><div class="lg"></div></div>
   <div id="tools"><button class="tool" id="snd">Son</button><button class="tool" id="quit">Menu</button></div>
-  <div class="hp" id="h1" style="--c:var(--j1)"><div class="nm"><span>Alan Turing</span><small></small></div><div class="bar"><i class="lag"></i><i class="cur"></i></div><div class="gz"><i></i></div></div>
+  <div class="hp" id="h1" style="--c:var(--j1)"><div class="nm"><span>Alan Turing</span><small></small></div><div class="bar"><i class="lag"></i><i class="cur"></i></div><div class="gz"><i></i></div><div class="lg"></div></div>
 </div>
 <div id="fx"><div id="ban" hidden></div></div>
 <div id="dock" class="off"></div>
@@ -118,7 +128,7 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
   <div><h1>Gramm’<br>Clash</h1><p>Choisis ton personnage. Ta phrase est ton arme.</p></div>
   <div>
     <div class="ros"><div><b style="color:var(--j0)">Joueur 1</b><div class="pk" id="c0" style="--c:var(--j0)"></div><p id="w0"></p></div><div><b style="color:var(--j1)">Adversaire ou joueur 2</b><div class="pk" id="c1" style="--c:var(--j1)"></div><p id="w1"></p></div></div>
-    <div class="row"><button class="big" id="solo">Contre l’ordi</button><button class="big b" id="duo">À 2 sur cet écran</button><button class="big o" id="net">À 2 en ligne</button>
+    <div class="row"><button class="big" id="solo">Contre l’ordi</button><button class="big b" id="duo">À 2 sur cet écran</button><button class="big o" id="net">À 2 en ligne</button><button class="big g" id="insta">Instagrammaire</button>
       <div class="seg" id="th" role="group" aria-label="Thème"><button data-v="2">Tout</button><button data-v="0">Participe passé</button><button data-v="1">Homophones</button></div>
       <div class="seg" id="lv" role="group" aria-label="Niveau de l’ordinateur"><button data-v="0">Tranquille</button><button data-v="1">Normal</button><button data-v="2">Rapide</button></div></div>
     <ul class="how"><li><b>Attaque.</b> Complète la phrase. Le mot part en lettres d’or, et l’accord frappe le plus fort.</li><li><b>Coup lourd.</b> Donne aussi la preuve : le coup fait presque deux fois plus mal.</li><li><b>Parade.</b> Relis la phrase adverse et touche le mot fautif. Parfois, il n’y a aucune faute.</li><li><b>Pouvoir.</b> Remplis ta jauge en touchant et en parant, puis déclenche-le.</li></ul>
@@ -133,12 +143,16 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
   <div id="oRoom" hidden><div id="oWait"><p id="oHow">Ton adversaire scanne ce code ou le tape :</p><div class="qr"><canvas id="oQr" aria-label="Code QR de la partie"></canvas><div id="oBig" class="fam"></div></div><button class="lk" id="oCopy">Copier le lien</button></div><p id="oMsg" role="status"></p><div class="row"><button class="big" id="oGo" hidden>Combattre !</button></div></div>
   <p id="oNet" role="status"></p><button class="lk" id="oBack">Retour au menu</button></div></section>
 <section class="ov" id="end" hidden><h2 id="et"></h2><p id="es" style="margin:0;font-size:19px"></p><ul id="rev"></ul><div class="row"><button class="big" id="again">Revanche</button><button class="big b" id="back">Menu</button></div></section>
+<div id="bg" hidden role="dialog" aria-modal="true" aria-label="Interlude Instagrammaire"><section class="bg-phone"><div class="bg-screen">
+  <div class="bg-status"><span>21:41</span><span id="bgScr">Temps d’écran : 3 h 40</span></div>
+  <div class="bg-appbar"><div class="bg-logo" aria-hidden="true"></div><div class="bg-brand">Instagrammaire<small>le fil où chaque post cache une faute</small></div></div>
+  <div id="bgIn"></div><div class="bg-notice" id="bgNo" role="status"></div></div></section></div>
 <div class="sig" id="sig" role="status" hidden></div>
 <div id="load"><span class="fam" style="font-size:40px">Gramm’Clash</span><i></i><span id="lt">La cathédrale s’éclaire…</span></div>
 <script>
 // Si le navigateur a gardé une ancienne version en mémoire, on recharge la bonne (une seule fois).
-const VERSION = '20261222a';
+const VERSION = '20261222d';
 if (/github\.io$/.test(location.hostname)) fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VERSION).then(t => { t = t.trim(); if (t !== VERSION && !location.search.includes(t)) location.replace(location.pathname + '?v=' + encodeURIComponent(t) + location.hash); }).catch(() => {});
 </script>
-<script src="three.pack.js?v=20261222a"></script><script src="poses.js?v=20261222a"></script><script src="questions.js?v=20261222a"></script><script src="decor.js?v=20261222a"></script><script src="scene.js?v=20261222a"></script><script src="audio.js?v=20261222a"></script><script src="qrcode.js?v=20261222a"></script><script src="net.js?v=20261222a"></script><script src="online.js?v=20261222a"></script><script src="game.js?v=20261222a"></script>
+<script src="three.pack.js?v=20261222d"></script><script src="poses.js?v=20261222d"></script><script src="questions.js?v=20261222d"></script><script src="decor.js?v=20261222d"></script><script src="scene.js?v=20261222d"></script><script src="audio.js?v=20261222d"></script><script src="qrcode.js?v=20261222d"></script><script src="net.js?v=20261222d"></script><script src="online.js?v=20261222d"></script><script src="langue.js?v=20261222d"></script><script src="insta.js?v=20261222d"></script><script src="game.js?v=20261222d"></script>
 </body></html>

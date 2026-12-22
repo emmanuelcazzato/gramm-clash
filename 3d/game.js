@@ -8,12 +8,12 @@
   const lab = c => ({ Space: 'Espace', Enter: 'Entrée' }[c] || c.replace(/Key|Digit/, '').replace('Comma', ','));
   // personnages : répliques reprises de Gramm'Clash ou inventées pour le jeu ; on se moque de l'erreur, jamais de l'élève
   const CH = {
-    cyrano: { nm: 'Cyrano', sh: 'Cyrano', pw: ['Tirade', 'Une rafale de mots, impossible à parer'], say: { intro: 'Ma plume vaut bien une épée, et elle accorde mieux.', score: ['Touché ! Et avec élégance, s’il vous plaît.', 'C’est un roc ! C’est un pic ! C’est… une touche.'], hit: ['Bel accord. Mon nez s’incline.', 'Touché. Et je le dis en alexandrins, d’ordinaire.'], ko: 'Je tombe, mais avec panache.' } },
-    quasimodo: { nm: 'Quasimodo', sh: 'Quasimodo', pw: ['Onde de cloche', 'Sa cloche étourdit l’adversaire quelques secondes'], say: { intro: 'Mes cloches n’attendent qu’un participe mal accordé.', score: ['Dong ! Les cloches sonnent juste, l’accord aussi.', 'Notre-Dame approuve. Les gargouilles aussi, pour une fois.'], hit: ['Même sourd comme un bourdon, j’ai entendu que c’était juste.', 'Bien sonné. Je n’aurais pas tiré la corde mieux.'], ko: 'La cloche se tait. Pour ce soir.' } },
-    esmeralda: { nm: 'Esmeralda', sh: 'Esmeralda', pw: ['Danse de Djali', 'La danse lui rend 25 points de vie'], say: { intro: 'Djali compte les fautes. Du bout du sabot.', score: ['Djali applaudit des sabots.', 'La danse était juste, l’accord aussi.'], hit: ['Joli pas. Djali en redemande.', 'Tu as trouvé le rythme de la phrase.'], ko: 'La musique s’arrête. Djali boude déjà.' } },
-    lupin: { nm: 'Arsène Lupin', sh: 'Lupin', pw: ['Carte de visite', 'Il vole 12 points de vie à l’adversaire'], say: { intro: 'Je vole les bijoux, jamais les accords.', score: ['Affaire classée. Signé : A. L.', 'Le coupable était un homophone. Comme souvent.'], hit: ['Bien vu. Même moi, je n’aurais pas mieux démasqué.', 'Bravo, détective. Je vous laisse ma carte.'], ko: 'Je disparais. Vérifiez vos poches.' } },
-    gavroche: { nm: 'Gavroche', sh: 'Gavroche', pw: ['Barricade', 'Le prochain coup adverse sera bloqué'], say: { intro: 'Hé ! Ma casquette est trop grande, pas mes fautes.', score: ['Trop facile ! Tiens, attrape.', 'Livré à domicile, et sans une faute.'], hit: ['Oh, celle-là, je l’avais pas vue venir.', 'Bien envoyé, citoyen !'], ko: 'Je suis tombé par terre… la suite, tu la connais.' } },
-    tartuffe: { nm: 'Tartuffe', sh: 'Tartuffe', pw: ['Bas les masques', 'Trois coups, et la moitié de la jauge adverse s’envole'], say: { intro: 'Le Ciel m’inspire. L’orthographe aussi, par chance.', score: ['Cet homophone portait un masque. Moi aussi, mais mieux cousu.', 'Cachez cette faute que je ne saurais voir.'], hit: ['Mon masque tombe, votre règle tient. Quelle humiliation pieuse.', 'Démasqué ? Moi ? … Bon, d’accord.'], ko: 'Je me retire. En toute humilité, bien sûr.' } } };
+    cyrano: { nm: 'Cyrano', sh: 'Cyrano', pw: ['Tirade', 'Une rafale de mots, impossible à parer'], say: { miss: ['Un participe sans accord ? Voilà qui manque cruellement de panache.', 'C’est un roc ! C’est un pic ! C’est… une faute.'], intro: 'Ma plume vaut bien une épée, et elle accorde mieux.', score: ['Touché ! Et avec élégance, s’il vous plaît.', 'À la fin de l’envoi, je touche.'], hit: ['Bel accord. Mon nez s’incline.', 'Touché. Et je le dis en alexandrins, d’ordinaire.'], ko: 'Je tombe, mais avec panache.' } },
+    quasimodo: { nm: 'Quasimodo', sh: 'Quasimodo', pw: ['Onde de cloche', 'Sa cloche étourdit l’adversaire quelques secondes'], say: { miss: ['Ce participe a sonné faux : tout Paris l’a entendu.', 'Un accord oublié ? Je le sonne à toute volée.'], intro: 'Mes cloches n’attendent qu’un participe mal accordé.', score: ['Dong ! Les cloches sonnent juste, l’accord aussi.', 'Notre-Dame approuve. Les gargouilles aussi, pour une fois.'], hit: ['Même sourd comme un bourdon, j’ai entendu que c’était juste.', 'Bien sonné. Je n’aurais pas tiré la corde mieux.'], ko: 'La cloche se tait. Pour ce soir.' } },
+    esmeralda: { nm: 'Esmeralda', sh: 'Esmeralda', pw: ['Danse de Djali', 'La danse lui rend 25 points de vie'], say: { miss: ['Djali, une chèvre, l’avait vue avant tout le monde.', 'Cette phrase a fait un faux pas. Devant tout le parvis.'], intro: 'Djali compte les fautes. Du bout du sabot.', score: ['Djali applaudit des sabots.', 'La danse était juste, l’accord aussi.'], hit: ['Joli pas. Djali en redemande.', 'Tu as trouvé le rythme de la phrase.'], ko: 'La musique s’arrête. Djali boude déjà.' } },
+    lupin: { nm: 'Arsène Lupin', sh: 'Lupin', pw: ['Carte de visite', 'Il vole 12 points de vie à l’adversaire'], say: { miss: ['Je vole des diamants, pas des accords. Celui-là s’est perdu tout seul.', 'L’énigme était simple. Le coupable aussi.'], intro: 'Je vole les bijoux, jamais les accords.', score: ['Affaire classée. Signé : A. L.', 'Le coupable était un homophone. Comme souvent.'], hit: ['Bien vu. Même moi, je n’aurais pas mieux démasqué.', 'Bravo, détective. Je vous laisse ma carte.'], ko: 'Je disparais. Vérifiez vos poches.' } },
+    gavroche: { nm: 'Gavroche', sh: 'Gavroche', pw: ['Barricade', 'Le prochain coup adverse sera bloqué'], say: { miss: ['Ce verbe court plus vite que sa terminaison.', 'Hé ! La faute, elle s’est vue depuis la barricade.'], intro: 'Hé ! Ma casquette est trop grande, pas mes fautes.', score: ['Trop facile ! Tiens, attrape.', 'Livré à domicile, et sans une faute.'], hit: ['Oh, celle-là, je l’avais pas vue venir.', 'Bien envoyé, citoyen !'], ko: 'Je suis tombé par terre… la suite, tu la connais.' } },
+    tartuffe: { nm: 'Tartuffe', sh: 'Tartuffe', pw: ['Bas les masques', 'Trois coups, et la moitié de la jauge adverse s’envole'], say: { miss: ['Cachez cette faute que je ne saurais voir.', 'Cet homophone portait un masque. Mal cousu.'], intro: 'Le Ciel m’inspire. L’orthographe aussi, par chance.', score: ['Cet homophone portait un masque. Moi aussi, mais mieux cousu.', 'Le Ciel m’a soufflé la réponse. Avec l’accent.'], hit: ['Mon masque tombe, votre règle tient. Quelle humiliation pieuse.', 'Démasqué ? Moi ? … Bon, d’accord.'], ko: 'Je me retire. En toute humilité, bien sûr.' } } };
   const IDS = Object.keys(CH);
   const LV = [{ t: [22, 30], err: .2, par: .3, pt: [3, 5], max: 14 }, { t: [14, 20], err: .1, par: .5, pt: [2.4, 4], max: 11 }, { t: [9, 13], err: .05, par: .7, pt: [1.8, 3.2], max: 8 }];
   const cfg = { lv: 0, th: 2, mute: false, c: ['cyrano', 'quasimodo'] };
@@ -32,10 +32,11 @@
   // ------------------------------------------------------------ affichage
   function banner(t, sub = '', sec = 1.1, low = false) { const b = $('ban'); b.hidden = false; b.className = low ? 'lo' : ''; b.style.bottom = low && $('dock').classList.contains('off') ? '10vh' : ''; b.textContent = t; if (sub) { const s = document.createElement('small'); s.textContent = sub; b.append(s); } void b.offsetWidth; b.classList.add('in'); const id = banner.id = {}; later(sec, () => { if (banner.id === id) b.hidden = true; }); }
   function popup(txt, i, color, dy = 0, dx = null) { const F = S.fighters[i], p = S.project(F.x, 2.6 + dy), d = document.createElement('div'); d.className = 'dmg'; d.textContent = txt; d.style.cssText = `left:${clamp(p.x + (dx == null ? rnd(-90, 90) : dx), 50, innerWidth - 50)}px;top:${Math.max(p.y, $('hud').getBoundingClientRect().bottom + 44)}px;white-space:nowrap;color:${color}`; $('fx').append(d); { const w = d.offsetWidth / 2 + 8; d.style.left = clamp(parseFloat(d.style.left), w, innerWidth - w) + 'px'; } setTimeout(() => d.remove(), 950); }
-  function say(i, txt, sec = 2.4) { if (!G) return; const o = G.bub[i]; if (o) o.remove(); const b = document.createElement('div'); b.className = 'bub'; const live = C(i).live; b.textContent = live ? txt : '« ' + txt + ' »'; if (live) { b.classList.add('sys'); const t = document.createElement('small'); t.textContent = 'Annonce du jeu'; b.prepend(t); } $('fx').append(b); G.bub[i] = b; S.fighters[i].talk = live ? 0 : Math.min(sec, 1.8); later(sec, () => { b.remove(); if (G && G.bub[i] === b) G.bub[i] = null; }); }
+  function say(i, txt, sec = 2.4, w = 0) { if (!G) return; const o = G.bub[i]; if (o) o.remove(); if (innerWidth < 700 && G.bub[1 - i]) { G.bub[1 - i].remove(); G.bub[1 - i] = null; } const b = document.createElement('div'); b.className = 'bub' + (w > 1 ? ' w' + w : ''); const live = C(i).live; b.textContent = live ? txt : nb('« ' + txt + ' »'); if (live) { b.classList.add('sys'); const t = document.createElement('small'); t.textContent = 'Annonce du jeu'; b.prepend(t); } $('fx').append(b); G.bub[i] = b; S.fighters[i].talk = live ? 0 : Math.min(sec, 1.8); later(sec, () => { b.remove(); if (G && G.bub[i] === b) G.bub[i] = null; }); }
   function flash(c, a) { const f = $('fl'); f.style.background = c; f.animate([{ opacity: a }, { opacity: 0 }], { duration: 260 }); }
   function cine(on) { document.querySelectorAll('.cine').forEach(c => { c.style.transform = on ? 'none' : ''; }); }
   function bars() { for (const i of [0, 1]) { const P = G.P[i], h = $('h' + i); h.querySelectorAll('.bar i').forEach(e => { e.style.transform = `scaleX(${P.hp / 100})`; }); h.classList.toggle('low', P.hp <= 30); h.querySelector('.gz i').style.transform = `scaleX(${P.gz / 100})`; h.querySelector('small').textContent = G.net ? G.net.names[i] : G.solo ? (i ? 'Ordinateur' : 'Toi') : 'Joueur ' + (i + 1); }
+    for (const i of [0, 1]) { const w = wl(i), e = document.querySelector('#h' + i + ' .lg'); e.className = 'lg z' + w; e.innerHTML = `Langue : <b>${LANGUE.niveaux[w]}</b> <i>${'▮'.repeat(w)}<s>${'▮'.repeat(4 - w)}</s></i>`; }
     const m = Math.min(G.P[0].hp, G.P[1].hp), l = m <= 25 ? 3 : m <= 50 ? 2 : m <= 80 ? 1 : 0; Sound.level(l); S.setHeat(l / 3); }
   // le mot que l'élève est en train d'écrire : radical + terminaisons choisies, ou homophone choisi
   const root2 = (q, e, s) => q.r + (e ? 'e' : '') + (s && !(q.r.endsWith('s') && !e) ? 's' : '');
@@ -48,13 +49,22 @@
   let face = false;
   function layout() { face = !!G && !G.solo && !G.net && innerWidth / innerHeight < .8; document.body.classList.toggle('face', face); }
   function frame() { const off = $('dock').classList.contains('off'), a = off ? 0 : ($('p0') || $('p1') || $('dock')).offsetHeight / innerHeight, b = off || !face ? 0 : $('p1').offsetHeight / innerHeight; const h = $('hud').offsetHeight / innerHeight * 1.25; S.lift(face ? a - b - h : Math.max(0, a - h), a + b); }
+  // Langue : elle dérape avec les points de vie perdus et les erreurs (soutenue → full wesh)
+  const wl = i => { const P = G.P[i]; return clamp(Math.floor((100 - P.hp + 12 * P.err) / 20), 0, 4); };
+  const wesh = (i, sec = 2.6) => { const w = wl(i); say(i, pick(LANGUE.dit['w' + w]), sec, w); };
+  // celui qui mène porte les lauriers, celui qui est loin derrière le bonnet d'âne (dessins d'origine)
+  const pose = i => { const d = G.P[i].hp - G.P[1 - i].hp; return d >= 15 ? 'victoire' : d <= -40 ? 'defaite' : 'repos'; };
+  const coach = q => LANGUE.coachs[q.t];
+  // l'explication après une bonne réponse : l'écrivain applaudit et rappelle la règle
+  function bravo(q, sec, i) { document.querySelectorAll('#ok').forEach(e => e.remove()); const c = coach(q), d = document.createElement('div'); d.id = 'ok'; if ($('dock').classList.contains('off')) d.style.bottom = '9vh'; d.innerHTML = `<img src="assets/${c.id}-bravo.webp" alt=""><div><small>${c.nm} : « ${esc(pick(c.ok))} »</small><div class="fam">${esc(q.g)}</div><p>${nb(esc(q.x))}</p></div>`; if (face) d.className = i ? 'up' : 'dn'; $('fx').append(d); later(sec, () => d.remove()); }
   const TH = ['Participe passé', 'Homophones'];
+  const pv = q => q.t === 'h' ? q.p && q.p[0] : RULE[q.k];
   function panel(i) {
     const P = G.P[i], e = $('p' + i); if (!e) return; const K = KY(i), R = P.par, q = P.q, w = word(P), kb = c => `<kbd>${lab(c)}</kbd>`;
     e.classList.toggle('lock', G.ph !== 'play' && !R || P.bound > 0 || !!P.pend); let h;
     if (R) { const n = R.res; h = `<div class="pr ${n}"><p><span class="fam">${n === 'ok' ? (R.auto ? 'Bloqué !' : R.perfect ? 'Renvoyé !' : 'Paré !') : n ? 'Raté !' : 'Pare le coup !'}</span><span>${n ? (R.bad < 0 ? 'Il n’y avait aucune faute.' : `Il fallait écrire « ${esc(R.q.g)} ».`) : 'Touche le mot fautif, s’il y en a un.'}</span></p>
       <div class="wd">${R.w.map((t, k) => `<button data-pr="${k}"${n && k === R.bad ? ' class="bad"' : ''}>${nb(esc(t))}${kb(K.pr[k])}</button>`).join('')}</div><button class="no" data-pr="-1">Aucune faute ${kb(K.go[0])}</button><div class="tm"><i></i></div></div>`; }
-    else if (P.rule) h = `<div class="rule"><h3>${P.rule.t}</h3><p class="sent">${fill(P.rule.q, P.rule.q.g)}</p><p class="x">${nb(esc(P.rule.q.x))}</p><button class="go" data-ok>J’ai compris ${kb(K.go[0])}</button></div>`;
+    else if (P.rule) h = `<div class="rule"><div class="co"><img src="assets/${coach(P.rule.q).id}-erreur.webp" alt=""><q><b>${coach(P.rule.q).nm}</b>« ${esc(P.rule.c)} »</q></div><h3>${P.rule.t}</h3><p class="sent">${fill(P.rule.q, P.rule.q.g)}</p><p class="x">${nb(esc(P.rule.q.x))}</p>${pv(P.rule.q) ? `<p class="pv">La preuve : ${nb(esc(pv(P.rule.q)))}</p>` : ''}${G.solo ? '<p class="pz">⏸ Combat en pause pendant que tu lis.</p>' : ''}<button class="go" data-ok>J’ai compris ${kb(K.go[0])}</button></div>`;
     else h = `<div class="top"><span class="tg">${P.back ? 'On y revient · ' : ''}${TH[q.t === 'p' ? 0 : 1]}</span><div class="act">
       <button data-m="0" aria-pressed="${!P.hv}">Rapide ${kb(K.m0)}</button><button data-m="1" aria-pressed="${!!P.hv}" ${P.pf ? '' : 'disabled'}>Lourd ${kb(K.m1)}</button>
       <button class="pw" data-pw ${P.gz < 100 ? 'disabled' : ''}>${C(i).pw[0]}<br>${P.gz < 100 ? P.gz + ' %' : 'Prêt !'} ${kb(K.pw)}</button></div></div><div class="bd"><p class="sent">${fill(q, w || (q.t === 'p' ? q.r + '…' : ''))}</p>` +
@@ -79,26 +89,27 @@
   function start(solo, gift = [], net = null) {
     Sound.init(); SND.ui(); q = []; clearFx();
     document.querySelectorAll('.hp .nm span').forEach((e, i) => { e.textContent = innerWidth < 600 ? C(i).sh : C(i).nm; });
-    G = { solo, net, inbox: [], ph: 'wait', bub: [], P: [0, 1].map(() => ({ hp: 100, gz: 0, hv: 0, due: [], seen: [], rule: null, stun: 0, bound: 0, guard: 0, boost: 0, msg: '', par: null, miss: [], ok: 0, pared: 0, best: 0, t0: 0, ai: 0 })) };
-    G.P.forEach(P => newQ(P));
+    G = { solo, net, inbox: [], ph: 'wait', bub: [], P: [0, 1].map(() => ({ hp: 100, gz: 0, hv: 0, err: 0, due: [], seen: [], rule: null, stun: 0, bound: 0, guard: 0, boost: 0, msg: '', par: null, miss: [], ok: 0, pared: 0, best: 0, t0: 0, ai: 0 })) };
+    G.P.forEach((P, i) => { newQ(P); if (gift[i]) P.gz = 25; });
     $('menu').hidden = $('end').hidden = $('online').hidden = true; $('hud').hidden = false; $('dock').className = 'off ' + (solo || net ? 'solo' : 'duo'); $('dock').innerHTML = [0, 1].filter(human).map(i => `<div class="pn p${i}" id="p${i}"></div>`).join('');
     for (const i of [0, 1]) { S.setPose(i, 'repos'); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0, stun: 0 }); S.setWord(i, ''); S.showWord(i, false); }
     layout(); bars(); panels(); Sound.play(true); cine(true);
     const D = 1; S.shot('close', 0, 2.6); later(.35 * D, () => say(0, C(0).say.intro, 2.2 * D)); later(2.6 * D, () => { S.shot('close', 1, 3.2); say(1, C(1).say.intro, 2.0 * D); });
     later(4.7 * D, () => { S.shot('base', 0, 4); cine(false); banner('Combat !', '', .9); SND.power(); S.shake(.5); }); later(5.3 * D, play);
   }
-  function play() { G.ph = 'play'; S.setWorld(1); cine(false); $('dock').classList.remove('off'); S.shot('base', 0, 3.2); for (const i of [0, 1]) { S.setPose(i, 'repos'); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0 }); shown(i); S.showWord(i, true); } if (G.solo && !G.P[1].ai) planAI(); panels(); if (G.net) drain(); }
+  function play() { G.ph = 'play'; S.setWorld(1); cine(false); $('dock').classList.remove('off'); S.shot('base', 0, 3.2); for (const i of [0, 1]) { S.setPose(i, pose(i)); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0 }); shown(i); S.showWord(i, true); } if (G.solo && !G.P[1].ai) planAI(); panels(); if (G.net) drain(); }
   const can = i => G && G.ph === 'play' && (human(i) || G.solo) && !G.P[i].pend && !G.P[i].rule && G.P[i].bound <= 0;
   function option(i, k) { if (!can(i)) return; const P = G.P[i]; if (P.q.t === 'p') { if (k > 2) return; if (k === 0) { P.fe = +!P.fe; P.inv = 0; } if (k === 1) { P.pl = +!P.pl; P.inv = 0; } if (k === 2) { P.inv = +!P.inv; P.fe = P.pl = 0; } } else { if (k >= P.o.length) return; P.sel = k; } SND.toggle(1); shown(i); panel(i); wordOut(i); }
   function proof(i, k) { if (!can(i) || !G.P[i].hv || k >= G.P[i].pf.length) return; G.P[i].pv = k; SND.toggle(1); panel(i); }
   function mode(i, h) { if (!can(i) || +G.P[i].hv === h || !G.P[i].pf) return; G.P[i].hv = h; G.P[i].pv = -1; SND.ui(); panel(i); }
-  function wrong(i, q, g, t) { const P = G.P[i]; P.miss.push([q, g]); P.due.push({ k: q.k, n: 2 }); P.rule = { q, t, at: clock }; }
+  function wrong(i, q, g, t) { const P = G.P[i]; P.miss.push([q, g]); P.due.push({ k: q.k, n: 2 }); P.rule = { q, t, at: clock, c: pick(coach(q).err) }; }
   function fire(i) {
     if (!can(i)) return; const P = G.P[i], w = word(P), q = P.q; if (!w || (P.hv && P.pv < 0)) return;
     const okW = w === q.g, okP = !P.hv || P.pf[P.pv].ok;
-    if (!okW || !okP) { S.fighters[i].stun = 1.1; S.fighters[i].vsq = -2; SND.err(); if (G.net) Net.send({ t: 'err' }); if (human(i)) { wrong(i, q, okW ? '' : w, okW ? 'Bon mot, mais ce n’est pas la bonne preuve' : `« ${esc(w)} » ne convient pas ici`); const f = $('p' + i); f.classList.remove('err'); void f.offsetWidth; f.classList.add('err'); } newQ(P); S.setWord(i, ''); wordOut(i); panel(i); return; }
+    if (!okW || !okP) { S.fighters[i].stun = 1.1; S.fighters[i].vsq = -2; SND.err(); oops(i); if (G.net) Net.send({ t: 'err' }); if (human(i)) { wrong(i, q, okW ? '' : w, okW ? 'Bon mot, mais ce n’est pas la bonne preuve' : `« ${esc(w)} » ne convient pas ici`); const f = $('p' + i); f.classList.remove('err'); void f.offsetWidth; f.classList.add('err'); } newQ(P); S.setWord(i, ''); wordOut(i); panel(i); return; }
     act(i, { k: 'atk', q: P.id, h: +!!P.hv });
   }
+  function oops(i) { G.P[i].err++; bars(); wesh(i); later(1.3, () => { if (G && G.ph === 'play') say(1 - i, pick(C(1 - i).say.miss), 2.4); }); }
   function gotIt(i) { const P = G && G.P[i]; if (!P || !P.rule || P.par || G.ph !== 'play' || clock - P.rule.at < .6) return; P.rule = null; SND.ui(); shown(i); panel(i); }
 
   // ------------------------------------------------------------ en ligne
@@ -118,7 +129,7 @@
     else if (m.t === 'ok' && G && G.net && G.net.mine) G.net.mine.ok = true;
     else if (m.t === 'res' && G && G.net) { if (G.net.mine) G.net.mine.ok = true; const r = { res: m.res === 'ok' ? 'ok' : 'ko', perfect: !!m.perfect, auto: m.auto ? 1 : 0 }; if (G.ph === 'par' && G.A && !human(G.A.d)) { Object.assign(G.P[G.A.d].par, r); G.A.resolve(G.P[G.A.d].par); } else G.early = r; }
     else if (m.t === 'w' && G && G.net && G.ph === 'play') S.setWord(1 - G.net.me, String(m.w || '').replace(/[^\p{L}’'-]/gu, ''));
-    else if (m.t === 'err' && G && G.net) { const F = S.fighters[1 - G.net.me]; F.stun = 1.1; F.vsq = -2; }
+    else if (m.t === 'err' && G && G.net) { const F = S.fighters[1 - G.net.me]; F.stun = 1.1; F.vsq = -2; if (G.ph === 'play') oops(1 - G.net.me); else { G.P[1 - G.net.me].err++; bars(); } }
     else Online.msg(m);
   }
   function settle(d, R) { if (G.net && human(d)) Net.send({ t: 'res', res: R.res, perfect: R.perfect, auto: R.auto }); G.A.resolve(R); }
@@ -152,10 +163,10 @@
         else { const g = s.w, last = k === sh.length - 1; tot += g; hurt(d, g, 1); if (S.fighters[d].pose !== 'touche') S.setPose(d, 'touche'); E.vsq = -3.4; E.dashT = -.55 - k * .05; E.tiltT = .06; E.fl = .22; E.gt = .1; S.burst(p, s.big ? 2 : .9); S.letters(p, s.big ? 0xffc860 : S.SIG[F.id], s.big ? 20 : 8, 5); S.spark(p, S.SIG[F.id], s.big ? 30 : 12, 8, .5, .17); S.light(p, 0xffc070, s.big ? 3 : 1.6, .3); SND.hit(s.big ? 1 : .5); S.shake(s.big ? .45 : .2); if (last) popup('-' + Math.round(tot), d, '#ffe7a6', .7, 0); freeze = last ? .11 : s.big ? .06 : .02; if (last) { S.ring(S.V3(E.x, .06, 0), S.GOLD, 5, true); S.ring(p, 0xffffff, 3.4); flash('#fff3d0', .16); } if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {} } }; }); });
       if (!ok) S.shot('impact', i, 9);
       const T = sh.length * gap + .25; later(T, () => {
-        banner(Q.g, nb(Q.x), 2.1, true); P.gz = Math.min(100, P.gz + (ok ? 6 : heavy ? 34 : 20)); if (!ok) D.gz = Math.min(100, D.gz + 10); P.best = Math.max(P.best, tot);
+        bravo(Q, 3.1, i); P.gz = Math.min(100, P.gz + (ok ? 6 : heavy ? 34 : 20)); if (!ok) D.gz = Math.min(100, D.gz + 10); P.best = Math.max(P.best, tot);
         if (per) { const p = S.V3(F.x, 1.9, .2), a = S.V3(E.x - E.side * .8, 1.9, .2); for (let k = 0; k < 40; k++) { const t = k / 40; S.spark(S.V3(a.x + (p.x - a.x) * t, 1.9, .2), 0x9fe8ff, 1, .6, .4, .2); } hurt(i, 8, 1); S.setPose(i, 'touche'); F.vsq = -3; F.fl = .8; F.dashT = -.4; S.burst(p, 2); S.letters(p, 0x9fe8ff, 18, 5); SND.hit(1); S.shake(.5); popup('Renvoi 8', i, '#bff2ff'); }
-        bars(); if (!ok) say(human(i) && G.solo ? d : i, pick(human(i) && G.solo ? C(d).say.hit : C(i).say.score), 2.3); });
-      later(T + (human(i) || !G.solo ? 1.9 : 1.4), () => { S.setShield(d, false); D.par = null; G.A = null; if (G.net && human(i)) G.net.mine = null; newQ(P); S.setWord(i, ''); if (D.rule) D.rule.at = clock; P.ai = 0; if (dead()) return; if (G.solo && i === 1) planAI(); play(); });
+        bars(); if (!ok) { D.err++; bars(); say(i, pick(C(i).say.score), 2.6); later(1.1, () => { if (innerWidth < 700 && G.bub[i]) { G.bub[i].remove(); G.bub[i] = null; } wesh(d, 2.8); }); } else say(d, pick(C(d).say.score), 2.2); });
+      later(T + 3, () => { S.setShield(d, false); D.par = null; G.A = null; if (G.net && human(i)) G.net.mine = null; newQ(P); S.setWord(i, ''); if (D.rule) D.rule.at = clock; P.ai = 0; if (dead()) return; if (G.solo && i === 1) planAI(); play(); });
     };
   }
   function hurt(i, g, big) { const P = G.P[i]; P.hp = Math.max(0, Math.round((P.hp - g) * 100) / 100); if (P.hp < .5) P.hp = 0; if (big) bars(); else bars(); }
@@ -164,10 +175,10 @@
     G.ph = 'end'; const E = S.fighters[l], W = S.fighters[1 - l]; $('dock').classList.add('off'); for (const i of [0, 1]) S.showWord(i, false); G.bub.forEach(b => b && b.remove()); cine(true);
     S.setPose(l, 'touche'); E.vsq = -4; E.fl = 1; S.shot('ko', l, 6); S.setWorld(.18); Sound.play(false); SND.ko(); S.shake(1); flash('#fff', .45); S.letters(S.V3(E.x, 1.9, .3), 0xffc860, 130, 9); S.ring(S.V3(E.x, 1.8, .2), 0xffffff, 6); S.burst(S.V3(E.x, 1.9, .3), 3.6); S.light(S.V3(E.x, 2.4, 1.4), 0xffc070, 8, 1.2);
     later(.9, () => { S.setPose(l, 'ko'); E.dashT = -.2; E.tiltT = 0; E.vsq = -3; S.setWorld(1); S.shake(.5); S.ring(S.V3(E.x, .06, 0), S.GOLD, 5, true); banner('K.O.', '', 1.5); });
-    later(2.6, () => { say(l, C(l).say.ko, 2.6); });
+    later(2.4, () => { G.last = pick(LANGUE.ko[cfg.c[l]] || LANGUE.dit.w4); say(l, G.last, 2.6, 4); });
     later(4.6, () => { S.shot('win', 1 - l, 2.5); S.setPose(1 - l, 'victoire'); W.dashT = .3; W.vsq = 3; SND.win(); for (let k = 0; k < 5; k++) later(k * .25, () => S.letters(S.V3(W.x + rnd(-1.5, 1.5), 3.4, 0), pick([0xffc860, S.PLAYER[1 - l]]), 26, 5)); });
     later(5.4, () => { cine(false); const w = 1 - l; $('et').textContent = G.net ? (w === G.net.me ? 'Victoire !' : `${G.net.names[w]} gagne`) : G.solo ? (w ? `${C(1).sh} gagne` : `${C(1).sh} est K.O. !`) : `${C(w).sh} gagne !`; const line = P => `${P.ok} réponse${P.ok > 1 ? 's' : ''} juste${P.ok > 1 ? 's' : ''}, ${P.pared} parade${P.pared > 1 ? 's' : ''}, meilleur coup ${Math.round(P.best)}`;
-      $('es').textContent = G.net ? line(G.P[G.net.me]) : G.solo ? line(G.P[0]) : `Joueur 1 : ${line(G.P[0])}. Joueur 2 : ${line(G.P[1])}.`; $('rev').innerHTML = '<li><b>À revoir</b></li>' + (G.net ? [G.P[G.net.me]] : G.P.slice(0, G.solo ? 1 : 2)).flatMap(P => P.miss).slice(-6).map(([q, g]) => `<li>${fill(q, q.g, 'b')}${g ? ` (pas <s>${esc(g)}</s>)` : ''}<small>${nb(esc(q.x))}</small></li>`).join('') || '<li>Rien à revoir. Bravo !</li>'; $('hud').hidden = true; document.body.classList.remove('face'); $('again').textContent = 'Revanche'; $('again').disabled = false; $('end').hidden = false; $('again').focus(); });
+      $('es').textContent = G.net ? line(G.P[G.net.me]) : G.solo ? line(G.P[0]) : `Joueur 1 : ${line(G.P[0])}. Joueur 2 : ${line(G.P[1])}.`; $('rev').innerHTML =  (G.net ? [G.P[G.net.me]] : G.P.slice(0, G.solo ? 1 : 2)).flatMap(P => P.miss).slice(-6).map(([q, g]) => `<li>${fill(q, q.g, 'b')}${g ? ` (pas <s>${esc(g)}</s>)` : ''}<small>${nb(esc(q.x))}</small></li>`).join('') || '<li>Rien à revoir. Bravo !</li>'; if ($('rev').querySelector('small')) $('rev').insertAdjacentHTML('afterbegin', '<li><b>À revoir</b></li>'); $('hud').hidden = true; document.body.classList.remove('face'); $('again').textContent = 'Revanche'; $('again').disabled = false; $('end').hidden = false; $('again').focus(); });
   }
   function power(i) { if (can(i) && G.P[i].gz >= 100) act(i, { k: 'pw' }); }
   function doPower(i) {
@@ -186,11 +197,13 @@
     later(3.3, () => { S.setShield(i, false); if (G.net && human(i)) G.net.mine = null; if (!dead()) play(); });
   }
   const snd = (n, v) => SND[n] && SND[n](v);
-  function again() { if (!G || G.ph !== 'end') return; if (G.net) { Online.again(); return; } start(G.solo); }
+  // Instagrammaire entre deux duels (pas en ligne) ; 3 posts sur 3 corrigés = 25 % de pouvoir au départ
+  function again() { if (!G || G.ph !== 'end') return; if (G.net) { Online.again(); return; } const solo = G.solo, l = G.P[0].hp <= 0 ? 0 : 1, miss = solo ? G.P[0].miss : [...G.P[0].miss, ...G.P[1].miss], lost = { id: cfg.c[l], nm: C(l).nm, txt: G.last || pick(LANGUE.dit.w4) }, won = { id: cfg.c[1 - l] }; G.ph = 'gram'; $('end').hidden = true; clearFx(); S.showPhone(true); S.shot('phone', 0, 4); SND.power();
+    later(1.1, () => Insta.open({ ids: IDS, snd, miss, lost, won, done: r => { S.showPhone(false); start(solo, r === 3 ? [1, solo ? 0 : 1] : []); } })); }
   // ordinateur : il écrit son mot sous tes yeux, se trompe parfois, et t'attend quand tu lis une règle
   function planAI() { const P = G.P[1], L = LV[cfg.lv]; P.aiH = P.pf && Math.random() < .25; P.aiT = P.ai = rnd(...L.t) * (P.aiH ? 1.3 : 1); P.aiErr = Math.random() < L.err; clearSel(P); S.setWord(1, ''); }
   function stepAI(dt) { const P = G.P[1]; if (!can(1) || G.P[0].rule) return; if (P.gz >= 100) { power(1); return; } P.ai -= dt; const q = P.q, g = q.g, n = clamp(Math.floor((1.15 - P.ai / P.aiT) * g.length), 0, g.length); if (n !== P.aiN) { P.aiN = n; S.setWord(1, g.slice(0, n), Math.max(0, n - g.length + big(q))); }
-    if (P.ai <= 0) { if (P.aiErr) { S.fighters[1].stun = 1.1; S.fighters[1].vsq = -2; SND.err(); popup('Raté', 1, '#ff9aa8', .8, 0); newQ(P); planAI(); P.aiErr = false; P.ai = P.aiT = 6; return; } act(1, { k: 'atk', q: P.id, h: +!!P.aiH }); } }
+    if (P.ai <= 0) { if (P.aiErr) { S.fighters[1].stun = 1.1; S.fighters[1].vsq = -2; SND.err(); oops(1); popup('Raté', 1, '#ff9aa8', .8, 0); newQ(P); planAI(); P.aiErr = false; P.ai = P.aiT = 6; return; } act(1, { k: 'atk', q: P.id, h: +!!P.aiH }); } }
   function answer(i, k) { const R = G && G.P[i].par; if (!R || R.res || G.ph !== 'par' || !human(i) || k >= R.w.length || R.t < .35) return; const ok = k === R.bad; R.res = ok ? 'ok' : 'ko'; R.perfect = ok && R.t < R.max * .32; if (!ok) SND.err(); settle(i, R); }
 
   // ------------------------------------------------------------ temps
@@ -201,12 +214,12 @@
       if (G.A) { G.A.step(dt); for (const s of G.A ? G.A.sh : []) if (s.fin) s.fin(); }
       if (G.ph === 'play') { for (const i of [0, 1]) { const P = G.P[i]; for (const k of ['bound']) if (P[k] > 0 && (P[k] -= dt) <= 0) panel(i); } if (G.solo) stepAI(dt); }
       if (G.ph === 'par') { const d = G.A.d, R = G.P[d].par; R.t += dt; const b = document.querySelector('#p' + d + ' .tm i'); if (b) b.style.transform = `scaleX(${Math.max(0, 1 - R.t / R.max)})`; if (G.net && !human(d)) {} else if (!human(d) && R.t >= R.ai) { R.res = R.aiOk ? 'ok' : 'ko'; R.perfect = R.aiOk && Math.random() < .15; G.A.resolve(R); } else if (R.t >= R.max && !R.res) { R.res = 'ko'; settle(d, R); } }
-      G.bub.forEach((b, i) => { if (b) { const p = S.project(S.fighters[i].x, S.C.tp.z < 6 ? 3.55 : 3.7), w = b.offsetWidth / 2 + 8; b.style.left = clamp(p.x, w, innerWidth - w) + 'px'; b.style.top = Math.max(p.y - 6, b.offsetHeight + $('hud').getBoundingClientRect().bottom + 4) + 'px'; } });
+      G.bub.forEach((b, i) => { if (b) { const p = S.project(S.fighters[i].x, S.C.tp.z < 6 ? 3.55 : 3.9), w = b.offsetWidth / 2 + 8; b.style.left = clamp(p.x, w, innerWidth - w) + 'px'; b.style.top = Math.max(p.y - 6, b.offsetHeight + $('hud').getBoundingClientRect().bottom + 4) + 'px'; } });
     }
     if (G && G.ph === 'play') { const k = G.P[0].bound > 0 ? 0 : G.P[1].bound > 0 ? 1 : -1; S.bind(Math.max(k, 0), k < 0 ? 0 : G.P[k].bound); }
     if (G) frame(); else S.lift(0, 0); S.step(dt); Sound.tick();
   }
-  function clearFx() { document.querySelectorAll('.dmg,.bub').forEach(e => e.remove()); $('ban').hidden = true; S.shots.forEach(s => { s.on = false; s.fin = null; }); S.setShield(0, false); S.bind(0, 0); S.setWorld(1); freeze = 0; cine(false); }
+  function clearFx() { S.showPhone(false); document.querySelectorAll('.dmg,.bub,#ok').forEach(e => e.remove()); $('ban').hidden = true; S.shots.forEach(s => { s.on = false; s.fin = null; }); S.setShield(0, false); S.bind(0, 0); S.setWorld(1); freeze = 0; cine(false); }
   function menu() { if (G && G.net) Online.quit(); document.body.classList.remove('face'); $('online').hidden = true; q = []; clearFx(); G = null; Sound.play(false); S.setHeat(0); for (const i of [0, 1]) { S.showWord(i, false); S.setPose(i, 'repos'); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0 }); } $('hud').hidden = $('end').hidden = true; $('dock').className = 'off'; $('menu').hidden = false; S.shot('menu', 0, 2.5); }
   function opts() { for (const k of ['lv', 'th']) $(k).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === +cfg[k]))); $('snd').textContent = cfg.mute ? 'Muet' : 'Son'; for (const i of [0, 1]) { $('c' + i).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cfg.c[i]))); $('w' + i).textContent = `${C(i).nm} · ${C(i).pw[0]} : ${C(i).pw[1].toLowerCase()}`; } }
 
@@ -216,13 +229,13 @@
     $('c' + i).onclick = async e => { const b = e.target.closest('button'); if (!b || b.dataset.c === cfg.c[i]) return; Sound.init(); SND.ui(); if (cfg.c[1 - i] === b.dataset.c) cfg.c[1 - i] = cfg.c[i]; cfg.c[i] = b.dataset.c; save(); opts(); sync(); }; }
   let ready = Promise.resolve(); function sync() { return ready = Promise.all([S.setChar(0, cfg.c[0]), S.setChar(1, cfg.c[1])]); }
   const go = solo => ready.then(() => { if (!G) start(solo); }).catch(() => { $('w0').textContent = 'Dessin introuvable : vérifie ta connexion, puis choisis à nouveau.'; ready = Promise.resolve(); });
-  Online.init({ cfg, CH, IDS, S, save, opts, menu, snd, alive: () => !!G, start: (c, net) => { cfg.keep = cfg.keep || cfg.c.slice(); cfg.c = c; return Promise.all([S.setChar(0, c[0]), S.setChar(1, c[1])]); }, go: net => start(false, [], net), restore: () => { if (cfg.keep) { cfg.c = cfg.keep; delete cfg.keep; sync(); } } });
+  Insta.init(); Online.init({ cfg, CH, IDS, S, save, opts, menu, snd, alive: () => !!G, start: (c, net) => { cfg.keep = cfg.keep || cfg.c.slice(); cfg.c = c; return Promise.all([S.setChar(0, c[0]), S.setChar(1, c[1])]); }, go: net => start(false, [], net), restore: () => { if (cfg.keep) { cfg.c = cfg.keep; delete cfg.keep; sync(); } } });
   Net.on = (e, m) => e === 'msg' ? netMsg(m) : Online.ev(e);
-  $('solo').onclick = () => { Sound.init(); go(true); }; $('duo').onclick = () => { Sound.init(); go(false); }; $('again').onclick = again; $('back').onclick = $('quit').onclick = menu; $('snd').onclick = () => { cfg.mute = !cfg.mute; Sound.mute(cfg.mute); save(); opts(); $('snd').blur(); };
+  $('solo').onclick = () => { Sound.init(); go(true); }; $('duo').onclick = () => { Sound.init(); go(false); }; $('again').onclick = again; $('insta').onclick = () => { Sound.init(); SND.ui(); Insta.open({ ids: IDS, snd, preview: true, done: () => {} }); }; $('back').onclick = $('quit').onclick = menu; $('snd').onclick = () => { cfg.mute = !cfg.mute; Sound.mute(cfg.mute); save(); opts(); $('snd').blur(); };
   $('dock').addEventListener('pointerdown', e => { const b = e.target.closest('button'), p = e.target.closest('.pn'); if (!b || !p) return; e.preventDefault(); const i = p.id === 'p1' ? 1 : 0, t = b.dataset; if (b.disabled) return; if (t.o) option(i, +t.o); else if (t.f) proof(i, +t.f); else if ('ok' in t) gotIt(i); else if (t.m) mode(i, +t.m); else if ('go' in t) fire(i); else if ('pw' in t) power(i); else if (t.pr) answer(i, +t.pr); });
   $('dock').addEventListener('click', e => { if (e.detail === 0) { const b = e.target.closest('button'); if (b) b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); } });
   addEventListener('keydown', e => {
-    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; const c = e.code; if (/INPUT/.test(e.target.tagName)) return; if (c === 'Escape' && G) { menu(); return; } if (!G || G.ph === 'end') return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; const c = e.code; if (/INPUT/.test(e.target.tagName)) return; if (c === 'Escape' && G) { menu(); return; } if (!G || G.ph === 'end' || G.ph === 'gram') return;
     if (['Space', 'Enter', 'NumpadEnter'].includes(c)) e.preventDefault();
     for (const i of [0, 1].filter(human)) { const K = KY(i), P = G.P[i], go = K.go.includes(c) || ((G.solo || G.net) && KEYS[1].go.includes(c)); let k;
       if (P.par) { if (P.par.res) continue; k = go ? -1 : K.pr.indexOf(c); if (go || k >= 0) { answer(i, k); return; } continue; }

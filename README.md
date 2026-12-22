@@ -12,6 +12,9 @@ Un combat en 3D sur le parvis de la cathédrale, à part du jeu principal : http
 - Coup rapide : la bonne réponse. Coup lourd : la bonne réponse et sa preuve.
 - Parade : relire une phrase et toucher le mot fautif, ou dire qu'il n'y a aucune faute.
 - Après une erreur, la règle reste affichée jusqu'à « J'ai compris », et la même règle revient deux questions plus tard.
+- La « Langue » dérape avec les coups reçus et les erreurs, de Soutenue à Full wesh.
+- Les écrivains expliquent : Hugo pour le participe passé, Molière pour les homophones.
+- Interlude Instagrammaire avant la revanche : photo du K.O., trois posts à corriger expliqués par un écrivain, puis sa story avec une méthode tirée des erreurs du combat. Trois sur trois donnent 25 % de pouvoir.
 - Deux thèmes pour commencer : participe passé et homophones (91 questions reprises du jeu). Six personnages, un pouvoir chacun.
 - Contre l'ordi, à 2 sur un écran (téléphone posé à plat ou un seul clavier), à 2 en ligne (code de 4 lettres, QR code ou lien).
 - En ligne : quatre relais MQTT publics utilisés en même temps. Ils sont publics : prendre un pseudo.
